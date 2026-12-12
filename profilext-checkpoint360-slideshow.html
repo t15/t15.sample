@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProfileXT ＆ CheckPoint 360｜人材アセスメント</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,300,0,0" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      rgb(15, 32, 62);
+      --blue:      rgb(28, 122, 172);
+      --white:     rgb(255, 255, 255);
+      --lightgray: rgb(224, 227, 233);
+      --navy-10:   rgba(15, 32, 62, 0.08);
+      --navy-20:   rgba(15, 32, 62, 0.15);
+      --blue-10:   rgba(28, 122, 172, 0.10);
+      --border:    rgba(15, 32, 62, 0.14);
+      --muted:     rgba(15, 32, 62, 0.50);
+      --amber:     rgb(180, 110, 20);
+      --mono: 'DM Mono', monospace;
+      --sans: 'Noto Sans JP', sans-serif;
+    }
+
+    html { background: var(--lightgray); }
+
+    body {
+      font-family: var(--sans);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem 1.5rem;
+      min-height: 100vh;
+    }
+
+    /* ════════════════════════════
+       全画面モード
+    ════════════════════════════ */
+    body.fullscreen-mode {
+      background: #000;
+      padding: 0;
+      justify-content: center;
+      align-items: center;
+    }
+    body.fullscreen-mode .slider { max-width: 100vw; padding: 0; }
+    body.fullscreen-mode .slider-track-outer { border-radius: 0; box-shadow: none; }
+
+    body.fullscreen-mode .controls {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      margin: 0;
+      padding: 0.6rem 1.5rem;
+      background: rgba(15,32,62,0.82);
+      backdrop-filter: blur(8px);
+      border-radius: 0;
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(100%);
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+    }
+    body.fullscreen-mode .controls.controls-visible,
+    body.fullscreen-mode .controls:focus-within {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    body.fullscreen-mode .btn-arrow { background: rgba(255,255,255,0.15); }
+    body.fullscreen-mode .btn-arrow:hover:not(:disabled) { background: var(--blue); }
+    body.fullscreen-mode .dot { background: rgba(255,255,255,0.3); }
+    body.fullscreen-mode .dot.active { background: var(--white); }
+
+    /* ════════════════════════════
+       全スライド一覧
+    ════════════════════════════ */
+    .all-slides-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15,32,62,0.92);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      overflow-y: auto;
+      padding: 2rem;
+    }
+    .all-slides-overlay.open { display: block; }
+    .all-slides-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+    .all-slides-header h3 {
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .btn-close-all {
+      background: none;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      font-size: 1.1rem;
+      width: 2rem; height: 2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s;
+    }
+    .btn-close-all:hover { background: rgba(255,255,255,0.15); }
+
+    .all-slides-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .thumb-item {
+      cursor: pointer;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      transition: border-color 0.18s, transform 0.18s;
+      position: relative;
+    }
+    .thumb-item:hover { transform: translateY(-3px); border-color: var(--blue); }
+    .thumb-item.active-thumb { border-color: var(--white); }
+    .thumb-preview {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--lightgray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--navy);
+      font-weight: 700;
+      padding: 0.6rem;
+      text-align: center;
+      line-height: 1.4;
+    }
+    .thumb-num {
+      position: absolute;
+      bottom: 0.35rem; right: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      color: rgba(255,255,255,0.7);
+      background: rgba(15,32,62,0.7);
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+    }
+
+    /* ════════════════════════════
+       ツールバー
+    ════════════════════════════ */
+    .toolbar { display: flex; gap: 0.5rem; }
+    .btn-tool {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      height: 2.3rem;
+      padding: 0 0.75rem;
+      font-size: 0.65rem;
+      font-family: var(--mono);
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      border-radius: 6px;
+      transition: background 0.18s;
+      white-space: nowrap;
+    }
+    .btn-tool:hover { background: var(--blue); }
+    .btn-tool svg { width: 13px; height: 13px; fill: currentColor; flex-shrink: 0; }
+    .btn-tool kbd {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 3px;
+      padding: 0.05rem 0.3rem;
+      margin-left: 0.15rem;
+      letter-spacing: 0;
+    }
+
+    /* ════════════════════════════
+       スライダー本体
+    ════════════════════════════ */
+    .slider { width: 100%; max-width: 960px; }
+
+    .slider-track-outer {
+      overflow: hidden;
+      border-radius: 10px;
+      background: var(--white);
+      box-shadow: 0 8px 40px rgba(15,32,62,0.18);
+      aspect-ratio: 16 / 9;
+      position: relative;
+    }
+
+    .slider-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    /* ── Slide base ── */
+    .slide {
+      flex: 0 0 100%;
+      height: 100%;
+      padding: 3.4rem 2.8rem 2.6rem;
+      display: flex;
+      flex-direction: column;
+      background: var(--white);
+      position: relative;
+    }
+    .slide.bg-gray { background: var(--lightgray); }
+
+    .slide-pagenum {
+      position: absolute;
+      bottom: 0.9rem; right: 1.3rem;
+      font-family: var(--mono);
+      font-size: 0.63rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* ── Label: absolute top-left ── */
+    .slide-label {
+      position: absolute;
+      top: 0; left: 0;
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      color: var(--white);
+      background: var(--navy);
+      padding: 0.28rem 0.9rem;
+      border-radius: 10px 0 6px 0;
+      text-transform: uppercase;
+    }
+
+    .slide-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+      flex-shrink: 0;
+    }
+    .slide-title {
+      font-size: clamp(0.85rem, 1.7vw, 1.1rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+    .slide-lead {
+      font-size: clamp(0.85rem, 1.7vw, 1.1rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.45;
+      padding-left: 0.1rem;
+    }
+    .slide-lead strong { color: var(--blue); font-weight: 700; }
+    .sep { color: var(--blue); margin: 0 0.4rem; font-weight: 400; }
+
+
+    /* ════════════════════════════
+       共通コンポーネント
+    ════════════════════════════ */
+    .body-col { display: flex; flex-direction: column; gap: 0.6rem; flex: 1; min-height: 0; }
+    .body-row { display: flex; gap: 0.8rem; flex: 1; min-height: 0; }
+
+    .lead-box {
+      font-size: 0.72rem;
+      color: var(--navy);
+      background: var(--blue-10);
+      border-left: 3px solid var(--blue);
+      padding: 0.55rem 1rem;
+      border-radius: 0 5px 5px 0;
+      line-height: 1.6;
+      flex-shrink: 0;
+    }
+    .lead-box strong { color: var(--blue); font-weight: 700; }
+
+    .insight-box {
+      background: var(--navy-10);
+      border-left: 3px solid var(--navy);
+      border-radius: 0 5px 5px 0;
+      padding: 0.5rem 1rem;
+      flex-shrink: 0;
+    }
+    .insight-box .i-label {
+      font-family: var(--mono);
+      font-size: 0.56rem;
+      letter-spacing: 0.1em;
+      color: var(--navy);
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+    .insight-box p { font-size: 0.68rem; color: var(--navy); line-height: 1.6; }
+    .insight-box strong { color: var(--blue); font-weight: 700; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.6rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      min-width: 0;
+    }
+    .slide:not(.bg-gray) .card { background: var(--lightgray); border-color: transparent; }
+    .card .c-label {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .card .c-head {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .card .c-head .material-symbols-outlined { margin: 0; font-size: 1.2rem; }
+    .card .c-count {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      font-weight: 500;
+      color: var(--blue);
+      background: var(--blue-10);
+      padding: 0.1rem 0.4rem;
+      border-radius: 3px;
+    }
+    .card p { font-size: 0.64rem; color: var(--navy); line-height: 1.6; }
+    .card p strong { color: var(--blue); }
+
+    .dot-list { list-style: none; display: flex; flex-direction: column; gap: 0.15rem; }
+    .dot-list li {
+      font-size: 0.62rem;
+      color: var(--navy);
+      line-height: 1.5;
+      padding-left: 0.85rem;
+      position: relative;
+    }
+    .dot-list li::before {
+      content: '●';
+      font-size: 0.34rem;
+      position: absolute;
+      left: 0; top: 0.34em;
+      color: var(--blue);
+    }
+    .dot-list li .en { color: var(--muted); font-family: var(--mono); font-size: 0.54rem; margin-left: 0.25rem; }
+
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+    .chip {
+      font-size: 0.58rem;
+      color: var(--navy);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 0.12rem 0.4rem;
+      line-height: 1.4;
+    }
+    .slide.bg-gray .chip { background: var(--lightgray); border-color: transparent; }
+
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 1.3rem;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: block;
+      white-space: nowrap;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+      color: var(--blue);
+    }
+
+    /* ════════════════════════════
+       Slide 1 — Overview（2ツール比較）
+    ════════════════════════════ */
+    .ov-grid {
+      display: grid;
+      grid-template-columns: 1fr 2.6rem 1fr;
+      gap: 0.5rem;
+      flex: 1;
+      min-height: 0;
+    }
+    .ov-mid {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.2rem;
+      font-family: var(--mono);
+      font-size: 0.5rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+    .ov-mid .plus {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--blue);
+      line-height: 1;
+    }
+    .ov-card .ov-q {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--blue);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.3rem;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 4.2rem 1fr;
+      gap: 0.25rem 0.5rem;
+      font-size: 0.62rem;
+      line-height: 1.5;
+      color: var(--navy);
+    }
+    .kv dt {
+      font-family: var(--mono);
+      font-size: 0.54rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      padding-top: 0.12rem;
+    }
+
+    /* ════════════════════════════
+       Slide 2 — PXT 3領域
+    ════════════════════════════ */
+    .pxt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 1fr;
+      gap: 0.6rem;
+      flex: 1;
+      min-height: 0;
+    }
+    .two-col-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.15rem 0.6rem; }
+    .learning-index {
+      margin-top: auto;
+      font-size: 0.6rem;
+      color: var(--navy);
+      background: var(--blue-10);
+      border-radius: 4px;
+      padding: 0.3rem 0.5rem;
+      line-height: 1.5;
+    }
+    .learning-index strong { color: var(--blue); }
+
+    /* ════════════════════════════
+       Slide 3 — ジョブマッチ（バンド図）
+    ════════════════════════════ */
+    .jm-left { flex: 1.25; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+    .jm-right { flex: 1; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+
+    .jm-chart {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.6rem 0.9rem 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+      flex: 1;
+      justify-content: center;
+    }
+    .jm-title {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 0.15rem;
+    }
+    .jm-row {
+      display: grid;
+      grid-template-columns: 5.2rem 1fr 2.2rem;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.6rem;
+      color: var(--navy);
+    }
+    .jm-row .jm-name { font-weight: 700; }
+    .jm-scale {
+      position: relative;
+      height: 0.95rem;
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 2px;
+    }
+    .jm-scale span { background: var(--lightgray); border-radius: 2px; }
+    .jm-band {
+      position: absolute;
+      top: -2px; bottom: -2px;
+      background: rgba(28, 122, 172, 0.22);
+      border: 1px solid var(--blue);
+      border-radius: 3px;
+    }
+    .jm-pt {
+      position: absolute;
+      top: 50%;
+      width: 0.62rem; height: 0.62rem;
+      margin-left: -0.31rem;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      background: var(--navy);
+      border: 2px solid var(--white);
+      box-shadow: 0 0 0 1px var(--navy);
+    }
+    .jm-pt.off { background: var(--white); box-shadow: 0 0 0 2px var(--navy); }
+    .jm-fit { font-family: var(--mono); font-size: 0.55rem; text-align: right; color: var(--blue); font-weight: 500; }
+    .jm-fit.off { color: var(--muted); }
+    .jm-axis {
+      display: grid;
+      grid-template-columns: 5.2rem 1fr 2.2rem;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.5rem;
+      color: var(--muted);
+    }
+    .jm-axis .ticks { display: flex; justify-content: space-between; }
+    .jm-legend {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      font-size: 0.55rem;
+      color: var(--muted);
+      padding-top: 0.2rem;
+    }
+    .jm-legend span { display: flex; align-items: center; gap: 0.3rem; }
+    .lg-band { width: 1rem; height: 0.5rem; background: rgba(28,122,172,0.22); border: 1px solid var(--blue); border-radius: 2px; }
+    .lg-pt { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--navy); }
+
+    .step-list { display: flex; flex-direction: column; gap: 0.35rem; }
+    .step-item {
+      display: grid;
+      grid-template-columns: 1.4rem 1fr;
+      gap: 0.5rem;
+      align-items: start;
+      background: var(--lightgray);
+      border-radius: 5px;
+      padding: 0.42rem 0.65rem;
+    }
+    .step-item .s-no {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--blue);
+      line-height: 1.4;
+    }
+    .step-item .s-title { font-size: 0.65rem; font-weight: 700; color: var(--navy); line-height: 1.4; }
+    .step-item .s-desc { font-size: 0.6rem; color: var(--muted); line-height: 1.5; }
+
+    /* ════════════════════════════
+       Slide 4 — CP360 8コンピテンシー
+    ════════════════════════════ */
+    .cp-left { flex: 1; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+    .cp-right { width: 31%; display: flex; flex-direction: column; gap: 0.5rem; flex-shrink: 0; }
+
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.4rem;
+      flex: 1;
+      min-height: 0;
+    }
+    .comp {
+      background: var(--white);
+      border-top: 3px solid var(--navy);
+      border-radius: 4px;
+      padding: 0.4rem 0.55rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+      min-width: 0;
+    }
+    .comp .comp-no { font-family: var(--mono); font-size: 0.5rem; color: var(--muted); letter-spacing: 0.08em; }
+    .comp .comp-name { font-size: 0.66rem; font-weight: 700; color: var(--navy); line-height: 1.3; }
+    .comp .comp-en { font-family: var(--mono); font-size: 0.5rem; color: var(--blue); margin-bottom: 0.1rem; }
+    .comp ul { list-style: none; display: flex; flex-direction: column; gap: 0.06rem; }
+    .comp li {
+      font-size: 0.55rem;
+      color: var(--navy);
+      line-height: 1.45;
+      padding-left: 0.6rem;
+      position: relative;
+    }
+    .comp li::before { content: '–'; position: absolute; left: 0; color: var(--muted); }
+
+    .rater {
+      background: var(--white);
+      border-radius: 6px;
+      padding: 0.6rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
+    }
+    .rater-title {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .rater-ring {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.35 / 1;
+      max-height: 8.6rem;
+      margin: 0 auto;
+    }
+    .rater-ring .center, .rater-ring .node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-radius: 50%;
+      line-height: 1.2;
+    }
+    .rater-ring .center {
+      left: 50%; top: 50%;
+      width: 3.3rem; height: 3.3rem;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.58rem;
+      font-weight: 700;
+    }
+    .rater-ring .node {
+      width: 2.7rem; height: 2.7rem;
+      background: var(--blue-10);
+      border: 1px solid var(--blue);
+      color: var(--navy);
+      font-size: 0.55rem;
+      font-weight: 700;
+    }
+    .rater-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .rater-ring line { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2 2; }
+    .rater-note { font-size: 0.58rem; color: var(--muted); line-height: 1.5; }
+
+    /* ════════════════════════════
+       Slide 5 — CP360 ギャップ分析
+    ════════════════════════════ */
+    .gap-left { flex: 1.2; display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+    .gap-right { flex: 1; display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+
+    .gap-table { width: 100%; border-collapse: collapse; font-size: 0.62rem; }
+    .gap-table th {
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--mono);
+      font-size: 0.54rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 0.4rem 0.45rem;
+      text-align: center;
+    }
+    .gap-table th:first-child { text-align: left; border-radius: 4px 0 0 0; }
+    .gap-table th:last-child { border-radius: 0 4px 0 0; }
+    .gap-table td {
+      padding: 0.36rem 0.45rem;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      color: var(--navy);
+      font-family: var(--mono);
+      font-size: 0.62rem;
+    }
+    .gap-table td:first-child { text-align: left; font-family: var(--sans); font-weight: 700; background: var(--lightgray); }
+    .gap-table td.gap-pos { color: var(--blue); font-weight: 700; }
+    .gap-table td.gap-neg { color: rgb(200, 50, 50); font-weight: 700; }
+    .gap-table tr.hl-blind td { background: rgba(200, 50, 50, 0.06); }
+    .gap-table tr.hl-blind td:first-child { background: rgba(200, 50, 50, 0.12); }
+    .gap-table tr.hl-hidden td { background: rgba(28, 122, 172, 0.07); }
+    .gap-table tr.hl-hidden td:first-child { background: rgba(28, 122, 172, 0.15); }
+    .gap-note { font-size: 0.54rem; color: var(--muted); text-align: right; }
+
+    .quad {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 0.35rem;
+      flex: 1;
+      min-height: 0;
+    }
+    .quad-cell {
+      background: var(--lightgray);
+      border-radius: 5px;
+      padding: 0.42rem 0.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+    }
+    .quad-cell .q-axis { font-family: var(--mono); font-size: 0.5rem; color: var(--muted); letter-spacing: 0.04em; }
+    .quad-cell .q-name { font-size: 0.66rem; font-weight: 700; color: var(--navy); }
+    .quad-cell .q-desc { font-size: 0.57rem; color: var(--navy); line-height: 1.45; }
+    .quad-cell.q-blind { border-left: 3px solid rgb(200, 50, 50); }
+    .quad-cell.q-blind .q-name { color: rgb(200, 50, 50); }
+    .quad-cell.q-hidden { border-left: 3px solid var(--blue); }
+    .quad-cell.q-hidden .q-name { color: var(--blue); }
+    .quad-cell.q-strength { border-left: 3px solid var(--navy); }
+    .quad-cell.q-dev { border-left: 3px solid var(--muted); }
+
+    /* ════════════════════════════
+       Slide 6 — 組み合わせ活用（ライフサイクル）
+    ════════════════════════════ */
+    .flow {
+      display: flex;
+      align-items: stretch;
+      flex-shrink: 0;
+    }
+    .flow-wrap { flex: 1; display: flex; min-width: 0; }
+    .flow-card {
+      flex: 1;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      padding: 0.55rem 1.3rem 0.5rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 0 100%, 13px 50%);
+    }
+    .flow-wrap:first-child .flow-card {
+      clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 0 100%);
+      padding-left: 0.9rem;
+    }
+    .flow-wrap:last-child .flow-card {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 13px 50%);
+    }
+    .flow-step { font-family: var(--mono); font-size: 0.48rem; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
+    .flow-name { font-size: 0.72rem; font-weight: 700; color: var(--navy); }
+    .flow-tools { display: flex; gap: 0.2rem; flex-wrap: wrap; }
+    .tool-tag {
+      font-family: var(--mono);
+      font-size: 0.5rem;
+      font-weight: 500;
+      padding: 0.08rem 0.35rem;
+      border-radius: 3px;
+      color: var(--white);
+      background: var(--navy);
+    }
+    .tool-tag.cp { background: var(--blue); }
+    .flow-desc { font-size: 0.57rem; color: var(--navy); line-height: 1.45; }
+
+    .combo-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; flex: 1; min-height: 0; }
+
+    /* ════════════════════════════
+       Slide 7 — 出典
+    ════════════════════════════ */
+    .citation-body { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    .citation-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+      flex: 1;
+      min-height: 0;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.6rem;
+    }
+    .citation-item {
+      background: var(--lightgray);
+      border-radius: 6px;
+      padding: 0.4rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+    }
+    .citation-item .c-org { font-family: var(--mono); font-size: 0.56rem; font-weight: 700; color: var(--blue); letter-spacing: 0.06em; }
+    .citation-item .c-title { font-size: 0.67rem; font-weight: 700; color: var(--navy); font-style: italic; }
+    .citation-item .c-title a {
+      color: var(--navy);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .citation-item .c-title a:hover { color: var(--blue); border-color: var(--blue); }
+    .citation-item .c-bullets { list-style: none; margin-top: 0.08rem; }
+    .citation-item .c-bullets li {
+      font-size: 0.6rem;
+      color: var(--muted);
+      line-height: 1.45;
+      padding-left: 0.85rem;
+      position: relative;
+    }
+    .citation-item .c-bullets li::before {
+      content: '●';
+      font-size: 0.34rem;
+      position: absolute;
+      left: 0; top: 0.32em;
+      color: var(--navy-20);
+    }
+    .citation-note {
+      font-size: 0.67rem;
+      color: var(--muted);
+      line-height: 1.7;
+      padding-left: 0.9rem;
+      border-left: 2px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    /* ── 余白調整 ── */
+    .ov-card { gap: 0.55rem; padding: 0.9rem 1.1rem; }
+    .ov-card .ov-q { font-size: 0.78rem; padding-bottom: 0.45rem; }
+    .ov-card .kv { font-size: 0.7rem; gap: 0.6rem 0.6rem; grid-template-columns: 4.8rem 1fr; }
+    .ov-card .kv dt { font-size: 0.58rem; }
+    .jm-chart { gap: 0.55rem; }
+    .jm-scale { height: 1.15rem; }
+    .jm-row { font-size: 0.64rem; }
+    .comp { padding: 0.55rem 0.65rem; gap: 0.25rem; }
+    .comp .comp-name { font-size: 0.72rem; }
+    .comp li { font-size: 0.62rem; line-height: 1.6; }
+    .quad-cell { justify-content: center; gap: 0.2rem; }
+    .quad-cell .q-desc { font-size: 0.62rem; line-height: 1.55; }
+    .combo-cols .card { padding: 0.75rem 1rem; gap: 0.45rem; }
+    .combo-cols .dot-list { gap: 0.4rem; }
+    .combo-cols .dot-list li { font-size: 0.68rem; line-height: 1.65; }
+
+    .comp li .sk-en { display: block; font-family: var(--mono); font-size: 0.48rem; color: var(--muted); line-height: 1.3; }
+    .comp-note { font-size: 0.52rem; color: var(--muted); text-align: right; margin-top: -0.25rem; }
+    .dot-list li > .en { white-space: nowrap; }
+    .citation-list { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: min-content; align-content: start; }
+    .citation-item .c-bullets li { font-size: 0.57rem; }
+
+    /* ════════════════════════════
+       コントロール
+    ════════════════════════════ */
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1rem;
+      padding: 0 0.2rem;
+    }
+
+    .btn-arrow {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      width: 2.3rem; height: 2.3rem;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      transition: background 0.18s;
+      font-family: inherit;
+      line-height: 1;
+    }
+    .btn-arrow:hover:not(:disabled) { background: var(--blue); }
+    .btn-arrow:disabled { opacity: 0.25; cursor: default; }
+
+    .pagination { display: flex; gap: 0.4rem; align-items: center; }
+    .dot {
+      width: 20px; height: 3px;
+      background: rgba(15,32,62,0.18);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      border-radius: 2px;
+      transition: background 0.22s, width 0.22s;
+    }
+    .dot.active { background: var(--navy); width: 32px; }
+
+    .slide-enter {
+      animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(7px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+
+    @media (max-width: 600px) {
+      .slider-track-outer { aspect-ratio: unset; min-height: 560px; }
+      .slide { padding: 3rem 1.2rem 2rem; }
+      .ov-grid, .pxt-grid, .combo-cols { grid-template-columns: 1fr; }
+      .ov-mid { display: none; }
+      .body-row { flex-direction: column; }
+      .cp-right { width: 100%; }
+      .comp-grid { grid-template-columns: repeat(2, 1fr); }
+      .flow { flex-wrap: wrap; gap: 0.4rem; }
+      .flow-wrap { flex: 0 0 calc(50% - 0.2rem); }
+      .flow-card { clip-path: none !important; border-radius: 6px; border: 1px solid var(--border); }
+      .all-slides-grid { grid-template-columns: repeat(2, 1fr); }
+      .btn-tool span { display: none; }
+      .btn-tool { padding: 0 0.55rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- 全スライド一覧オーバーレイ -->
+<div class="all-slides-overlay" id="allSlidesOverlay">
+  <div class="all-slides-header">
+    <h3>全スライド一覧</h3>
+    <button class="btn-close-all" id="btnCloseAll" aria-label="閉じる">✕</button>
+  </div>
+  <div class="all-slides-grid" id="thumbGrid"></div>
+</div>
+
+<div class="slider">
+  <div class="slider-track-outer">
+    <div class="slider-track" id="track">
+
+      <!-- ═══════════════════════════════════════
+           Slide 1｜2つのアセスメントの位置づけ
+      ═══════════════════════════════════════ -->
+      <div class="slide bg-gray">
+        <span class="slide-label">Overview</span>
+        <div class="slide-header">
+          <p class="slide-lead">ProfileXTは「その人の資質が職務に合うか」、CheckPoint 360は「その人が実際にどう行動しているか」を測る</p>
+        </div>
+        <div class="body-col">
+          <div class="ov-grid">
+            <div class="card ov-card">
+              <div class="c-label">Assessment 01</div>
+              <div class="c-head"><span class="material-symbols-outlined">person_search</span>ProfileXT<span class="c-count">PXT</span></div>
+              <div class="ov-q">Q. この人はこの職務にフィットするか？</div>
+              <dl class="kv">
+                <dt>測るもの</dt><dd>思考スタイル・行動特性・仕事への興味という<strong style="color:var(--blue)">潜在的な資質</strong></dd>
+                <dt>回答者</dt><dd>本人のみ（自己回答式のオンライン受検）</dd>
+                <dt>比較軸</dt><dd>職務ごとの<strong style="color:var(--blue)">パフォーマンスモデル</strong>（ジョブマッチ）</dd>
+                <dt>主な用途</dt><dd>採用選考・配置・後継者計画・コーチング</dd>
+              </dl>
+            </div>
+            <div class="ov-mid"><span class="plus">+</span>補完</div>
+            <div class="card ov-card">
+              <div class="c-label">Assessment 02</div>
+              <div class="c-head"><span class="material-symbols-outlined">groups</span>CheckPoint 360°<span class="c-count">CP360</span></div>
+              <div class="ov-q">Q. この人は周囲からどう見えているか？</div>
+              <dl class="kv">
+                <dt>測るもの</dt><dd>マネジメントにおける<strong style="color:var(--blue)">観察可能な行動</strong>（8コンピテンシー / 18スキル）</dd>
+                <dt>回答者</dt><dd>本人・上司・同僚・部下など（多面評価）</dd>
+                <dt>比較軸</dt><dd><strong style="color:var(--blue)">自己評価と他者評価のギャップ</strong></dd>
+                <dt>主な用途</dt><dd>管理職・リーダーの育成、育成計画の策定</dd>
+              </dl>
+            </div>
+          </div>
+          <div class="insight-box">
+            <div class="i-label">Key Point</div>
+            <p>PXTは<strong>「入口（なぜそう動くのか＝資質）」</strong>、CP360は<strong>「現在地（実際どう動いているか＝行動）」</strong>を見るツール。両者は代替ではなく補完関係にある。</p>
+          </div>
+        </div>
+        <div class="slide-pagenum">1</div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           Slide 2｜ProfileXTの3領域
+      ═══════════════════════════════════════ -->
+      <div class="slide">
+        <span class="slide-label">ProfileXT</span>
+        <div class="slide-header">
+          <p class="slide-lead">ProfileXTは、仕事の成果に影響する資質を<strong>3つの領域・計20指標</strong>で数値化する</p>
+        </div>
+        <div class="body-col">
+          <div class="lead-box">
+            能力の高低や性格の良し悪しを判定するものではなく、<strong>職務で求められる資質とどれだけ重なるか</strong>を見るための素材。各指標は他の受検者との比較で1〜10の数値で示される。
+          </div>
+          <div class="pxt-grid">
+            <div class="card">
+              <div class="c-label">Domain 1</div>
+              <div class="c-head"><span class="material-symbols-outlined">psychology</span>思考スタイル<span class="c-count">5指標</span></div>
+              <p>情報を処理し、学び、判断する傾向</p>
+              <ul class="dot-list">
+                <li>言語スキル<span class="en">Verbal Skill</span></li>
+                <li>言語的推理<span class="en">Verbal Reasoning</span></li>
+                <li>計算能力<span class="en">Numerical Ability</span></li>
+                <li>数的推理<span class="en">Numeric Reasoning</span></li>
+              </ul>
+              <div class="learning-index"><strong>ラーニング指標</strong><span class="en" style="font-family:var(--mono);font-size:0.54rem;color:var(--muted);margin-left:0.25rem">Learning Index</span><br>上記4指標の総合点。学習・推理・問題解決の潜在能力の目安</div>
+            </div>
+            <div class="card">
+              <div class="c-label">Domain 2</div>
+              <div class="c-head"><span class="material-symbols-outlined">directions_run</span>行動特性<span class="c-count">9指標</span></div>
+              <p>仕事の場面で表れやすい行動の傾向</p>
+              <ul class="dot-list two-col-list">
+                <li>エネルギー<span class="en">Energy Level</span></li>
+                <li>主張性<span class="en">Assertiveness</span></li>
+                <li>社交性<span class="en">Sociability</span></li>
+                <li>組織従順性<span class="en">Manageability</span></li>
+                <li>態度<span class="en">Attitude</span></li>
+                <li>決断性<span class="en">Decisiveness</span></li>
+                <li>協調性<span class="en">Accommodating</span></li>
+                <li>独立性<span class="en">Independence</span></li>
+                <li>判断の客観性<span class="en">Objective Judgment</span></li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="c-label">Domain 3</div>
+              <div class="c-head"><span class="material-symbols-outlined">interests</span>仕事への興味<span class="c-count">6指標</span></div>
+              <p>どんな種類の仕事に関心・意欲が向くか</p>
+              <ul class="dot-list">
+                <li>事業開発<span class="en">Enterprising</span></li>
+                <li>財務/事務管理<span class="en">Financial/Admin</span></li>
+                <li>人的サービス<span class="en">People Service</span></li>
+                <li>研究/分析<span class="en">Technical</span></li>
+                <li>機械/作業<span class="en">Mechanical</span></li>
+                <li>クリエイティブ<span class="en">Creative</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="insight-box">
+            <div class="i-label">Note</div>
+            <p>20指標とは別に、結果の信頼度を確認する<strong>歪曲尺度</strong>（Distortion）を持ち、自分をよく見せようとする回答傾向をチェックできる。</p>
+          </div>
+        </div>
+        <div class="slide-pagenum">2</div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           Slide 3｜ジョブマッチの考え方
+      ═══════════════════════════════════════ -->
+      <div class="slide bg-gray">
+        <span class="slide-label">Job Match</span>
+        <div class="slide-header">
+          <p class="slide-lead">ProfileXTの核は、<strong>職務ごとのパフォーマンスモデル</strong>と個人の結果を重ねる「ジョブマッチ」にある</p>
+        </div>
+        <div class="body-row">
+          <div class="jm-left">
+            <div class="jm-chart">
+              <div class="jm-title">Sample｜法人営業職モデル × Aさん（架空の例）</div>
+              <div class="jm-row"><span class="jm-name">主張性</span>
+                <div class="jm-scale"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  <div class="jm-band" style="left:50%;width:40%"></div><div class="jm-pt" style="left:75%"></div></div>
+                <span class="jm-fit">IN</span></div>
+              <div class="jm-row"><span class="jm-name">社交性</span>
+                <div class="jm-scale"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  <div class="jm-band" style="left:50%;width:40%"></div><div class="jm-pt" style="left:65%"></div></div>
+                <span class="jm-fit">IN</span></div>
+              <div class="jm-row"><span class="jm-name">決断性</span>
+                <div class="jm-scale"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  <div class="jm-band" style="left:40%;width:40%"></div><div class="jm-pt off" style="left:25%"></div></div>
+                <span class="jm-fit off">OUT</span></div>
+              <div class="jm-row"><span class="jm-name">数的推理</span>
+                <div class="jm-scale"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  <div class="jm-band" style="left:30%;width:40%"></div><div class="jm-pt" style="left:45%"></div></div>
+                <span class="jm-fit">IN</span></div>
+              <div class="jm-row"><span class="jm-name">事業開発（興味）</span>
+                <div class="jm-scale"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  <div class="jm-band" style="left:50%;width:50%"></div><div class="jm-pt" style="left:65%"></div></div>
+                <span class="jm-fit">IN</span></div>
+              <div class="jm-axis"><span></span><div class="ticks"><span>1</span><span>5</span><span>10</span></div><span></span></div>
+              <div class="jm-legend">
+                <span><i class="lg-band"></i>パフォーマンスモデルの範囲</span>
+                <span><i class="lg-pt"></i>個人のスコア</span>
+              </div>
+            </div>
+            <div class="insight-box">
+              <p>「決断性」がモデル範囲外 ＝ 不適格ではなく、<strong>面接で確認すべき論点・入社後の支援ポイント</strong>として扱う。</p>
+            </div>
+          </div>
+          <div class="jm-right">
+            <div class="step-list">
+              <div class="step-item"><span class="s-no">01</span><div><div class="s-title">パフォーマンスモデルを作る</div><div class="s-desc">対象職務のハイパフォーマーの受検結果や、職務を知る関係者の回答から、成果につながる指標の範囲を定める</div></div></div>
+              <div class="step-item"><span class="s-no">02</span><div><div class="s-title">個人の結果を重ねる</div><div class="s-desc">各指標がモデル範囲に入るかを確認し、全体の適合度（ジョブマッチ率）を算出する</div></div></div>
+              <div class="step-item"><span class="s-no">03</span><div><div class="s-title">ズレを「問い」に変える</div><div class="s-desc">範囲外の指標について、面接質問・配置後のマネジメント・コーチングの観点を用意する</div></div></div>
+            </div>
+            <div class="card" style="flex:1">
+              <div class="c-label">主なレポート活用場面</div>
+              <div class="chip-wrap">
+                <span class="chip">採用選考</span><span class="chip">面接ガイド</span><span class="chip">配置・異動</span>
+                <span class="chip">複数候補者の比較</span><span class="chip">後継者計画</span><span class="chip">上司向けコーチング</span><span class="chip">本人向けフィードバック</span>
+              </div>
+              <p style="margin-top:0.2rem">モデルは<strong>自社の職務定義</strong>に基づくため、作り方次第で結果の意味が変わる点に注意。</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-pagenum">3</div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           Slide 4｜CheckPoint 360の構成
+      ═══════════════════════════════════════ -->
+      <div class="slide">
+        <span class="slide-label">CheckPoint 360</span>
+        <div class="slide-header">
+          <p class="slide-lead">CheckPoint 360は、リーダーの行動を<strong>8つのコンピテンシーと18のスキルセット</strong>で多面的に評価する</p>
+        </div>
+        <div class="body-row">
+          <div class="cp-left">
+            <div class="comp-grid">
+              <div class="comp"><span class="comp-no">01</span><span class="comp-name">コミュニケーション</span><span class="comp-en">Communication</span>
+                <ul><li>人の話を聴く<span class="sk-en">Listens to Others</span></li><li>情報を処理する<span class="sk-en">Processes Information</span></li><li>効果的に伝える<span class="sk-en">Communicates Effectively</span></li></ul></div>
+              <div class="comp"><span class="comp-no">02</span><span class="comp-name">リーダーシップ</span><span class="comp-en">Leadership</span>
+                <ul><li>信頼を築く<span class="sk-en">Instills Trust</span></li><li>方向性を示す<span class="sk-en">Provides Direction</span></li><li>責任を委任する<span class="sk-en">Delegates Responsibility</span></li></ul></div>
+              <div class="comp"><span class="comp-no">03</span><span class="comp-name">適応性</span><span class="comp-en">Adaptability</span>
+                <ul><li>状況に適応する<span class="sk-en">Adjusts to Circumstances</span></li><li>創造的に考える<span class="sk-en">Thinks Creatively</span></li></ul></div>
+              <div class="comp"><span class="comp-no">04</span><span class="comp-name">対人関係</span><span class="comp-en">Relationships</span>
+                <ul><li>個人的な関係を築く<span class="sk-en">Builds Personal Relationships</span></li><li>チームの成功を促す<span class="sk-en">Facilitates Team Success</span></li></ul></div>
+              <div class="comp"><span class="comp-no">05</span><span class="comp-name">タスク管理</span><span class="comp-en">Task Management</span>
+                <ul><li>効率的に働く<span class="sk-en">Works Efficiently</span></li><li>的確に働く<span class="sk-en">Works Competently</span></li></ul></div>
+              <div class="comp"><span class="comp-no">06</span><span class="comp-name">成果創出</span><span class="comp-en">Production</span>
+                <ul><li>行動を起こす<span class="sk-en">Takes Action</span></li><li>結果を出す<span class="sk-en">Achieves Results</span></li></ul></div>
+              <div class="comp"><span class="comp-no">07</span><span class="comp-name">部下育成</span><span class="comp-en">Development of Others</span>
+                <ul><li>個々の才能を伸ばす<span class="sk-en">Cultivates Individual Talents</span></li><li>動機づけを行う<span class="sk-en">Motivates Successfully</span></li></ul></div>
+              <div class="comp"><span class="comp-no">08</span><span class="comp-name">自己開発</span><span class="comp-en">Personal Development</span>
+                <ul><li>コミットメントを示す<span class="sk-en">Displays Commitment</span></li><li>改善を追求する<span class="sk-en">Seeks Improvement</span></li></ul></div>
+            </div>
+            <div class="comp-note">※ コンピテンシー名はHRDグループ提供資料の表記。スキルの日本語は本スライドでの参考訳（英語が原典表記）</div>
+            <div class="insight-box">
+              <p>18スキルは<strong>70の具体的な行動項目</strong>（70問・所要約20〜30分）で測定される。性格ではなく「周囲から観察できる行動」を問うため、結果をそのまま育成テーマに落とし込みやすい。</p>
+            </div>
+          </div>
+          <div class="cp-right">
+            <div class="rater">
+              <div class="rater-title">Raters｜誰が評価するか</div>
+              <div class="rater-ring">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <line x1="50" y1="50" x2="50" y2="13"/><line x1="50" y1="50" x2="13" y2="42"/><line x1="50" y1="50" x2="87" y2="42"/>
+                  <line x1="50" y1="50" x2="50" y2="88"/>
+                </svg>
+                <div class="center">対象者</div>
+                <div class="node" style="left:50%;top:13%">上司</div>
+                <div class="node" style="left:13%;top:42%">同僚</div>
+                <div class="node" style="left:87%;top:42%">部下</div>
+                <div class="node" style="left:50%;top:88%">本人</div>
+              </div>
+              <div class="rater-note">本人の自己評価と、上司・同僚・部下など立場の異なる評価者グループの結果を並べて比較する。匿名性を保つため、他者評価はグループ単位で集計されるのが一般的。</div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-pagenum">4</div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           Slide 5｜CheckPoint 360の読み方
+      ═══════════════════════════════════════ -->
+      <div class="slide bg-gray">
+        <span class="slide-label">Deep Dive</span>
+        <div class="slide-header">
+          <p class="slide-lead">CheckPoint 360の読みどころは、スコアの高低よりも<strong>自己評価と他者評価のギャップ</strong>にある</p>
+        </div>
+        <div class="body-row">
+          <div class="gap-left">
+            <div class="lead-box">点数が低い項目＝弱みとは限らない。<strong>本人の認識とのズレ</strong>こそが、行動変容のきっかけになる。</div>
+            <table class="gap-table">
+              <thead><tr><th>コンピテンシー</th><th>本人</th><th>上司</th><th>同僚</th><th>部下</th><th>他者平均</th><th>ギャップ</th></tr></thead>
+              <tbody>
+                <tr class="hl-blind"><td>コミュニケーション</td><td>4.2</td><td>3.4</td><td>3.6</td><td>3.1</td><td>3.4</td><td class="gap-neg">−0.8</td></tr>
+                <tr><td>リーダーシップ</td><td>3.8</td><td>3.7</td><td>3.9</td><td>3.5</td><td>3.7</td><td>−0.1</td></tr>
+                <tr class="hl-hidden"><td>適応性</td><td>3.0</td><td>3.8</td><td>3.9</td><td>3.7</td><td>3.8</td><td class="gap-pos">+0.8</td></tr>
+                <tr class="hl-blind"><td>部下育成</td><td>4.0</td><td>3.2</td><td>3.5</td><td>2.9</td><td>3.2</td><td class="gap-neg">−0.8</td></tr>
+                <tr><td>成果創出</td><td>4.1</td><td>4.2</td><td>4.0</td><td>4.3</td><td>4.2</td><td>+0.1</td></tr>
+              </tbody>
+            </table>
+            <div class="gap-note">※ 架空のサンプル（5段階）。ギャップ＝他者平均 − 本人</div>
+            <div class="insight-box">
+              <p>この例では「部下育成」で<strong>部下の評価が最も低い</strong>。育成の受け手から見えていない点が、優先的に向き合うテーマになる。</p>
+            </div>
+          </div>
+          <div class="gap-right">
+            <div class="quad">
+              <div class="quad-cell q-strength"><span class="q-axis">本人 高 × 他者 高</span><span class="q-name">認識された強み</span><span class="q-desc">自他ともに認める強み。意識的に活かし、他者にも展開する</span></div>
+              <div class="quad-cell q-blind"><span class="q-axis">本人 高 × 他者 低</span><span class="q-name">盲点（Blind Spot）</span><span class="q-desc">本人はできているつもり。最優先で対話し、具体的な行動例を確認する</span></div>
+              <div class="quad-cell q-hidden"><span class="q-axis">本人 低 × 他者 高</span><span class="q-name">隠れた強み</span><span class="q-desc">周囲は評価しているのに本人が過小評価。自信につなげ、発揮の場を広げる</span></div>
+              <div class="quad-cell q-dev"><span class="q-axis">本人 低 × 他者 低</span><span class="q-name">認識された課題</span><span class="q-desc">自他ともに認める開発領域。育成計画に組み込みやすい</span></div>
+            </div>
+            <div class="card" style="flex-shrink:0">
+              <div class="c-label">読み解きのコツ</div>
+              <ul class="dot-list">
+                <li>全体平均だけでなく、<strong>評価者グループ間の差</strong>（上司と部下の見え方の違い）を見る</li>
+                <li>自由記述コメントで、数値の背景にある具体的な場面を補う</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="slide-pagenum">5</div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           Slide 6｜組み合わせ活用
+      ═══════════════════════════════════════ -->
+      <div class="slide">
+        <span class="slide-label">Practice</span>
+        <div class="slide-header">
+          <p class="slide-lead">人材ライフサイクルに沿って組み合わせると、<strong>「なぜ」（資質）と「何が」（行動）</strong>の両面から人を理解できる</p>
+        </div>
+        <div class="body-col">
+          <div class="flow">
+            <div class="flow-wrap"><div class="flow-card">
+              <span class="flow-step">Step 1</span><span class="flow-name">採用</span>
+              <div class="flow-tools"><span class="tool-tag">PXT</span></div>
+              <span class="flow-desc">ジョブマッチで候補者の適合度を確認し、面接の論点を絞る</span></div></div>
+            <div class="flow-wrap"><div class="flow-card">
+              <span class="flow-step">Step 2</span><span class="flow-name">配置・立ち上がり</span>
+              <div class="flow-tools"><span class="tool-tag">PXT</span></div>
+              <span class="flow-desc">上司が資質を理解し、関わり方・任せ方を調整する</span></div></div>
+            <div class="flow-wrap"><div class="flow-card">
+              <span class="flow-step">Step 3</span><span class="flow-name">リーダー育成</span>
+              <div class="flow-tools"><span class="tool-tag cp">CP360</span></div>
+              <span class="flow-desc">行動のギャップを可視化し、個別の育成計画を作る</span></div></div>
+            <div class="flow-wrap"><div class="flow-card">
+              <span class="flow-step">Step 4</span><span class="flow-name">後継者計画・再評価</span>
+              <div class="flow-tools"><span class="tool-tag">PXT</span><span class="tool-tag cp">CP360</span></div>
+              <span class="flow-desc">次の職務モデルへの適合と、現職での行動実績を併せて見る</span></div></div>
+          </div>
+          <div class="combo-cols">
+            <div class="card">
+              <div class="c-label">組み合わせて読む例</div>
+              <ul class="dot-list">
+                <li>CP360で「責任の委任」<span class="en">Delegates Responsibility</span>の他者評価が低い</li>
+                <li>PXTでは「独立性」が高く「協調性」が低め → 自分でやり切る方が楽、という資質が背景にある可能性</li>
+                <li>→ 「任せる力を伸ばせ」ではなく、<strong style="color:var(--blue)">資質に合った委譲の型</strong>（範囲と期限を明確にする等）を一緒に設計する</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="c-label">運用上の注意点</div>
+              <ul class="dot-list">
+                <li>アセスメント結果<strong>だけで合否や処遇を決めない</strong>。面接・実績など他の情報と併せて判断する</li>
+                <li>CP360は<strong>育成目的</strong>での利用を基本とし、評価・報酬と直結させると回答が歪みやすい</li>
+                <li>結果は本人にフィードバックし、利用目的・閲覧範囲・保管期間を事前に明示する</li>
+              </ul>
+            </div>
+          </div>
+          <div class="insight-box">
+            <div class="i-label">Key Point</div>
+            <p>PXTで<strong>「なぜその行動になりやすいか」</strong>、CP360で<strong>「実際にどう見えているか」</strong>。両方を手元に置くことで、本人が納得できる具体的な打ち手につながる。</p>
+          </div>
+        </div>
+        <div class="slide-pagenum">6</div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           Slide 7｜出典
+      ═══════════════════════════════════════ -->
+      <div class="slide bg-gray">
+        <span class="slide-label">Source</span>
+        <div class="slide-header">
+          <h2 class="slide-title">出典<span class="sep">|</span>References</h2>
+        </div>
+        <div class="citation-body">
+          <div class="citation-list">
+            <div class="citation-item" style="background:var(--white)">
+              <span class="c-org">プロファイルズ株式会社（HRDグループ）</span>
+              <div class="c-title"><a href="https://www.profiles.co.jp/dcms_media/other/PXT%E3%82%AF%E3%82%A4%E3%83%83%E3%82%AF%E5%8F%82%E7%85%A7%E3%82%AC%E3%82%A4%E3%83%89.pdf" target="_blank" rel="noopener">ProfileXT® クイック参照ガイド</a></div>
+              <ul class="c-bullets"><li>思考スタイル・行動特性の各指標の日本語名称と定義、1〜10の数値表記</li></ul>
+            </div>
+            <div class="citation-item" style="background:var(--white)">
+              <span class="c-org">プロファイルズ株式会社（HRDグループ）</span>
+              <div class="c-title"><a href="https://www.profiles.co.jp/dcms_media/other/pxt_20dimensions_script_ver2.pdf" target="_blank" rel="noopener">ProfileXT® 20指標フィードバック 解説スクリプト</a></div>
+              <ul class="c-bullets"><li>20指標の構成と、グラフレポートの読み方</li></ul>
+            </div>
+            <div class="citation-item" style="background:var(--white)">
+              <span class="c-org">プロファイルズ株式会社（HRDグループ）</span>
+              <div class="c-title"><a href="https://www.anuenue.biz/pdf/PXT_1st_2021.pdf" target="_blank" rel="noopener">戦略的人材アセスメント ProfileXT</a></div>
+              <ul class="c-bullets"><li>3領域・20指標の全体像と、仕事への興味6分類の日本語名称</li></ul>
+            </div>
+            <div class="citation-item" style="background:var(--white)">
+              <span class="c-org">HRD株式会社</span>
+              <div class="c-title"><a href="https://www.hrd-inc.co.jp/service/assessment/checkpoint360/" target="_blank" rel="noopener">CheckPoint360°™</a></div>
+              <ul class="c-bullets"><li>70の行動・18のスキルセット・8つのコンピテンシーという構成</li></ul>
+            </div>
+            <div class="citation-item" style="background:var(--white)">
+              <span class="c-org">G-ソリューション（イプロス掲載）</span>
+              <div class="c-title"><a href="https://www.ipros.com/product/detail/2000769782/" target="_blank" rel="noopener">リーダーシップサーベイ『CheckPoint360°(TM)』</a></div>
+              <ul class="c-bullets"><li>8つのコンピテンシーの日本語名称、評価者（本人・上司・同僚・部下）</li></ul>
+            </div>
+            <div class="citation-item" style="background:var(--white)">
+              <span class="c-org">ビジネスコーチ株式会社</span>
+              <div class="c-title"><a href="https://www.businesscoach.co.jp/service/checkpoint360.html" target="_blank" rel="noopener">360度サーベイ CheckPoint360</a></div>
+              <ul class="c-bullets"><li>設問数（70問）と所要時間（約20〜30分）</li></ul>
+            </div>
+            <div class="citation-item" style="background:var(--white)">
+              <span class="c-org">Profiles Asia Pacific</span>
+              <div class="c-title"><a href="https://profilesasiapacific.com/profilext" target="_blank" rel="noopener">ProfileXT®</a></div>
+              <ul class="c-bullets"><li>各指標の英語名称（Thinking Style / Behavioral Traits / Interests）</li></ul>
+            </div>
+            <div class="citation-item" style="background:var(--white)">
+              <span class="c-org">HR Source</span>
+              <div class="c-title"><a href="https://www.hrsource.org/MAIMIS/HRS/Training/CheckPoint_360.aspx" target="_blank" rel="noopener">CheckPoint 360°</a></div>
+              <ul class="c-bullets"><li>8つのユニバーサル・マネジメント・コンピテンシーの英語名称と多面評価の仕組み</li></ul>
+            </div>
+          </div>
+          <p class="citation-note">
+            本スライドは各資料をもとに要約・再構成したものです。指標・コンピテンシーの日本語名称は日本での提供元（HRDグループおよびライセンス提供先）の資料に準拠し、CheckPoint 360のスキル名の日本語のみ本スライドでの参考訳です。サンプルの数値はすべて架空です。正確な内容・最新の仕様は提供元の資料を参照してください。
+          </p>
+        </div>
+        <div class="slide-pagenum">7</div>
+      </div>
+
+    </div><!-- /track -->
+  </div><!-- /track-outer -->
+
+  <div class="controls">
+    <button class="btn-arrow" id="btnPrev" aria-label="前へ">&#8249;</button>
+    <div class="pagination" id="pagination"></div>
+    <button class="btn-arrow" id="btnNext" aria-label="次へ">&#8250;</button>
+    <div class="toolbar">
+      <button class="btn-tool" id="btnAllSlides" aria-label="全スライド表示" title="全スライド一覧 (G)">
+        <svg viewBox="0 0 16 16"><rect x="1" y="1" width="6" height="4" rx="1"/><rect x="9" y="1" width="6" height="4" rx="1"/><rect x="1" y="7" width="6" height="4" rx="1"/><rect x="9" y="7" width="6" height="4" rx="1"/><rect x="1" y="13" width="6" height="2" rx="1"/><rect x="9" y="13" width="6" height="2" rx="1"/></svg>
+        <span>一覧 <kbd>G</kbd></span>
+      </button>
+      <button class="btn-tool" id="btnFullscreen" aria-label="全画面表示" title="全画面 (F)">
+        <svg viewBox="0 0 16 16"><path d="M1 1h4v2H3v2H1V1zm10 0h4v4h-2V3h-2V1zM1 11h2v2h2v2H1v-4zm12 2h-2v-2h-2v2h-2v2h6v-4h-2v2z"/></svg>
+        <span>全画面 <kbd>F</kbd></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const track           = document.getElementById('track');
+  const btnPrev         = document.getElementById('btnPrev');
+  const btnNext         = document.getElementById('btnNext');
+  const pagination      = document.getElementById('pagination');
+  const btnFullscreen   = document.getElementById('btnFullscreen');
+  const btnAllSlides    = document.getElementById('btnAllSlides');
+  const allSlidesOverlay= document.getElementById('allSlidesOverlay');
+  const btnCloseAll     = document.getElementById('btnCloseAll');
+  const thumbGrid       = document.getElementById('thumbGrid');
+  const slides          = Array.from(track.children);
+  const total           = slides.length;
+  let current           = 0;
+
+  const slideTitles = [
+    'ProfileXTとCheckPoint 360の位置づけ',
+    'ProfileXT｜3領域・20指標',
+    'ProfileXT｜ジョブマッチの考え方',
+    'CheckPoint 360｜8コンピテンシー・18スキル',
+    'CheckPoint 360｜ギャップの読み方',
+    '組み合わせ活用｜人材ライフサイクル',
+    '出典 / References',
+  ];
+
+  // ── ページネーションドット生成 ──
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', `スライド ${i + 1}`);
+    dot.addEventListener('click', () => goTo(i));
+    pagination.appendChild(dot);
+  });
+
+  // ── サムネイルグリッド生成 ──
+  slides.forEach((_, i) => {
+    const item = document.createElement('div');
+    item.className = 'thumb-item' + (i === 0 ? ' active-thumb' : '');
+    item.innerHTML = `
+      <div class="thumb-preview">${slideTitles[i] || 'Slide ' + (i+1)}</div>
+      <span class="thumb-num">${i + 1}</span>
+    `;
+    item.addEventListener('click', () => {
+      goTo(i);
+      closeAllSlides();
+    });
+    thumbGrid.appendChild(item);
+  });
+
+  // ── スライド移動 ──
+  function goTo(index) {
+    track.style.transform = `translateX(-${index * 100}%)`;
+    slides[index].classList.remove('slide-enter');
+    void slides[index].offsetWidth;
+    slides[index].classList.add('slide-enter');
+    pagination.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === index));
+    thumbGrid.querySelectorAll('.thumb-item').forEach((t, i) => t.classList.toggle('active-thumb', i === index));
+    current = index;
+    btnPrev.disabled = current === 0;
+    btnNext.disabled = current === total - 1;
+  }
+
+  btnPrev.addEventListener('click', () => { if (current > 0) goTo(current - 1); });
+  btnNext.addEventListener('click', () => { if (current < total - 1) goTo(current + 1); });
+
+  // ── タッチスワイプ ──
+  let touchStartX = 0, touchStartY = 0;
+  track.addEventListener('touchstart', e => {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  track.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 30) {
+      if (dx < 0 && current < total - 1) goTo(current + 1);
+      if (dx > 0 && current > 0)         goTo(current - 1);
+    }
+  }, { passive: true });
+
+  // ── キーボード ──
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft'  && current > 0)         goTo(current - 1);
+    if (e.key === 'ArrowRight' && current < total - 1)  goTo(current + 1);
+    if (e.key === 'Escape') {
+      if (allSlidesOverlay.classList.contains('open')) closeAllSlides();
+      else if (document.body.classList.contains('fullscreen-mode')) exitFullscreen();
+    }
+    if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+    if (e.key === 'g' || e.key === 'G') toggleAllSlides();
+  });
+
+  // ── 全画面モード ──
+  function toggleFullscreen() {
+    document.fullscreenElement ? exitFullscreen() : enterFullscreen();
+  }
+  function enterFullscreen() {
+    const el = document.documentElement;
+    if (el.requestFullscreen) el.requestFullscreen();
+    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    document.body.classList.add('fullscreen-mode');
+    const sp = btnFullscreen.querySelector('span');
+    if (sp) sp.innerHTML = '解除 <kbd>F</kbd>';
+  }
+  function exitFullscreen() {
+    if (document.exitFullscreen && document.fullscreenElement) document.exitFullscreen();
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    document.body.classList.remove('fullscreen-mode');
+    const sp = btnFullscreen.querySelector('span');
+    if (sp) sp.innerHTML = '全画面 <kbd>F</kbd>';
+  }
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) {
+      document.body.classList.remove('fullscreen-mode');
+      const sp = btnFullscreen.querySelector('span');
+      if (sp) sp.innerHTML = '全画面 <kbd>F</kbd>';
+    }
+  });
+  btnFullscreen.addEventListener('click', toggleFullscreen);
+
+  // ── 全画面時: マウスが下部に来たときコントロール表示 ──
+  const controls = document.querySelector('.controls');
+  let hideControlsTimer = null;
+  document.addEventListener('mousemove', e => {
+    if (!document.body.classList.contains('fullscreen-mode')) return;
+    const threshold = window.innerHeight * 0.82;
+    if (e.clientY > threshold) {
+      controls.classList.add('controls-visible');
+      clearTimeout(hideControlsTimer);
+      hideControlsTimer = setTimeout(() => {
+        controls.classList.remove('controls-visible');
+      }, 2500);
+    }
+  });
+
+  // ── 全スライド一覧 ──
+  function toggleAllSlides() { allSlidesOverlay.classList.toggle('open'); }
+  function closeAllSlides()  { allSlidesOverlay.classList.remove('open'); }
+  btnAllSlides.addEventListener('click', toggleAllSlides);
+  btnCloseAll.addEventListener('click', closeAllSlides);
+  allSlidesOverlay.addEventListener('click', e => {
+    if (e.target === allSlidesOverlay) closeAllSlides();
+  });
+
+  goTo(0);
+</script>
+
+</body>
+</html>
