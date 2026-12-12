@@ -835,6 +835,12 @@
     .combo-cols .dot-list { gap: 0.4rem; }
     .combo-cols .dot-list li { font-size: 0.68rem; line-height: 1.65; }
 
+    .comp li .sk-en { display: block; font-family: var(--mono); font-size: 0.48rem; color: var(--muted); line-height: 1.3; }
+    .comp-note { font-size: 0.52rem; color: var(--muted); text-align: right; margin-top: -0.25rem; }
+    .dot-list li > .en { white-space: nowrap; }
+    .citation-list { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: min-content; align-content: start; }
+    .citation-item .c-bullets li { font-size: 0.57rem; }
+
     /* ════════════════════════════
        コントロール
     ════════════════════════════ */
@@ -932,7 +938,7 @@
               <div class="c-head"><span class="material-symbols-outlined">person_search</span>ProfileXT<span class="c-count">PXT</span></div>
               <div class="ov-q">Q. この人はこの職務にフィットするか？</div>
               <dl class="kv">
-                <dt>測るもの</dt><dd>思考スタイル・行動特性・職業興味という<strong style="color:var(--blue)">潜在的な資質</strong></dd>
+                <dt>測るもの</dt><dd>思考スタイル・行動特性・仕事への興味という<strong style="color:var(--blue)">潜在的な資質</strong></dd>
                 <dt>回答者</dt><dd>本人のみ（自己回答式のオンライン受検）</dd>
                 <dt>比較軸</dt><dd>職務ごとの<strong style="color:var(--blue)">パフォーマンスモデル</strong>（ジョブマッチ）</dd>
                 <dt>主な用途</dt><dd>採用選考・配置・後継者計画・コーチング</dd>
@@ -945,7 +951,7 @@
               <div class="ov-q">Q. この人は周囲からどう見えているか？</div>
               <dl class="kv">
                 <dt>測るもの</dt><dd>マネジメントにおける<strong style="color:var(--blue)">観察可能な行動</strong>（8コンピテンシー / 18スキル）</dd>
-                <dt>回答者</dt><dd>本人・上司・同僚・部下・その他（多面評価）</dd>
+                <dt>回答者</dt><dd>本人・上司・同僚・部下など（多面評価）</dd>
                 <dt>比較軸</dt><dd><strong style="color:var(--blue)">自己評価と他者評価のギャップ</strong></dd>
                 <dt>主な用途</dt><dd>管理職・リーダーの育成、育成計画の策定</dd>
               </dl>
@@ -965,58 +971,58 @@
       <div class="slide">
         <span class="slide-label">ProfileXT</span>
         <div class="slide-header">
-          <p class="slide-lead">ProfileXTは、仕事の成果に影響する資質を<strong>3つの領域・計19尺度</strong>で数値化する</p>
+          <p class="slide-lead">ProfileXTは、仕事の成果に影響する資質を<strong>3つの領域・計20指標</strong>で数値化する</p>
         </div>
         <div class="body-col">
           <div class="lead-box">
-            能力の高低や性格の良し悪しを判定するものではなく、<strong>職務で求められる資質とどれだけ重なるか</strong>を見るための素材。各尺度は1〜10の段階で示される。
+            能力の高低や性格の良し悪しを判定するものではなく、<strong>職務で求められる資質とどれだけ重なるか</strong>を見るための素材。各指標は他の受検者との比較で1〜10の数値で示される。
           </div>
           <div class="pxt-grid">
             <div class="card">
               <div class="c-label">Domain 1</div>
-              <div class="c-head"><span class="material-symbols-outlined">psychology</span>思考スタイル<span class="c-count">4尺度</span></div>
+              <div class="c-head"><span class="material-symbols-outlined">psychology</span>思考スタイル<span class="c-count">5指標</span></div>
               <p>情報を処理し、学び、判断する傾向</p>
               <ul class="dot-list">
-                <li>言語能力<span class="en">Verbal Skill</span></li>
-                <li>言語的推論<span class="en">Verbal Reasoning</span></li>
-                <li>数的能力<span class="en">Numerical Ability</span></li>
-                <li>数的推論<span class="en">Numeric Reasoning</span></li>
+                <li>言語スキル<span class="en">Verbal Skill</span></li>
+                <li>言語的推理<span class="en">Verbal Reasoning</span></li>
+                <li>計算能力<span class="en">Numerical Ability</span></li>
+                <li>数的推理<span class="en">Numeric Reasoning</span></li>
               </ul>
-              <div class="learning-index">4尺度を総合した<strong>学習指標（Learning Index）</strong>も算出される</div>
+              <div class="learning-index"><strong>ラーニング指標</strong><span class="en" style="font-family:var(--mono);font-size:0.54rem;color:var(--muted);margin-left:0.25rem">Learning Index</span><br>上記4指標の総合点。学習・推理・問題解決の潜在能力の目安</div>
             </div>
             <div class="card">
               <div class="c-label">Domain 2</div>
-              <div class="c-head"><span class="material-symbols-outlined">directions_run</span>行動特性<span class="c-count">9尺度</span></div>
+              <div class="c-head"><span class="material-symbols-outlined">directions_run</span>行動特性<span class="c-count">9指標</span></div>
               <p>仕事の場面で表れやすい行動の傾向</p>
               <ul class="dot-list two-col-list">
                 <li>エネルギー<span class="en">Energy Level</span></li>
                 <li>主張性<span class="en">Assertiveness</span></li>
                 <li>社交性<span class="en">Sociability</span></li>
-                <li>規律順守<span class="en">Manageability</span></li>
-                <li>楽観性<span class="en">Attitude</span></li>
+                <li>組織従順性<span class="en">Manageability</span></li>
+                <li>態度<span class="en">Attitude</span></li>
                 <li>決断性<span class="en">Decisiveness</span></li>
                 <li>協調性<span class="en">Accommodating</span></li>
-                <li>自立性<span class="en">Independence</span></li>
-                <li>客観的判断<span class="en">Objective Judgment</span></li>
+                <li>独立性<span class="en">Independence</span></li>
+                <li>判断の客観性<span class="en">Objective Judgment</span></li>
               </ul>
             </div>
             <div class="card">
               <div class="c-label">Domain 3</div>
-              <div class="c-head"><span class="material-symbols-outlined">interests</span>職業興味<span class="c-count">6尺度</span></div>
+              <div class="c-head"><span class="material-symbols-outlined">interests</span>仕事への興味<span class="c-count">6指標</span></div>
               <p>どんな種類の仕事に関心・意欲が向くか</p>
               <ul class="dot-list">
-                <li>企業家的<span class="en">Enterprising</span></li>
-                <li>財務・事務<span class="en">Financial/Admin</span></li>
-                <li>対人サービス<span class="en">People Service</span></li>
-                <li>技術<span class="en">Technical</span></li>
-                <li>機械<span class="en">Mechanical</span></li>
-                <li>創造<span class="en">Creative</span></li>
+                <li>事業開発<span class="en">Enterprising</span></li>
+                <li>財務/事務管理<span class="en">Financial/Admin</span></li>
+                <li>人的サービス<span class="en">People Service</span></li>
+                <li>研究/分析<span class="en">Technical</span></li>
+                <li>機械/作業<span class="en">Mechanical</span></li>
+                <li>クリエイティブ<span class="en">Creative</span></li>
               </ul>
             </div>
           </div>
           <div class="insight-box">
             <div class="i-label">Note</div>
-            <p>回答の率直さを確認する<strong>ディストーション（歪曲）尺度</strong>を持ち、自分をよく見せようとする回答傾向をチェックできる。日本語表記は提供元資料によって異なる場合がある。</p>
+            <p>20指標とは別に、結果の信頼度を確認する<strong>歪曲尺度</strong>（Distortion）を持ち、自分をよく見せようとする回答傾向をチェックできる。</p>
           </div>
         </div>
         <div class="slide-pagenum">2</div>
@@ -1046,11 +1052,11 @@
                 <div class="jm-scale"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
                   <div class="jm-band" style="left:40%;width:40%"></div><div class="jm-pt off" style="left:25%"></div></div>
                 <span class="jm-fit off">OUT</span></div>
-              <div class="jm-row"><span class="jm-name">数的推論</span>
+              <div class="jm-row"><span class="jm-name">数的推理</span>
                 <div class="jm-scale"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
                   <div class="jm-band" style="left:30%;width:40%"></div><div class="jm-pt" style="left:45%"></div></div>
                 <span class="jm-fit">IN</span></div>
-              <div class="jm-row"><span class="jm-name">企業家的（興味）</span>
+              <div class="jm-row"><span class="jm-name">事業開発（興味）</span>
                 <div class="jm-scale"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
                   <div class="jm-band" style="left:50%;width:50%"></div><div class="jm-pt" style="left:65%"></div></div>
                 <span class="jm-fit">IN</span></div>
@@ -1066,9 +1072,9 @@
           </div>
           <div class="jm-right">
             <div class="step-list">
-              <div class="step-item"><span class="s-no">01</span><div><div class="s-title">パフォーマンスモデルを作る</div><div class="s-desc">対象職務のハイパフォーマーの受検結果や、職務を知る関係者の回答から、成果につながる尺度の範囲を定める</div></div></div>
-              <div class="step-item"><span class="s-no">02</span><div><div class="s-title">個人の結果を重ねる</div><div class="s-desc">各尺度がモデル範囲に入るかを確認し、全体の適合度（ジョブマッチ率）を算出する</div></div></div>
-              <div class="step-item"><span class="s-no">03</span><div><div class="s-title">ズレを「問い」に変える</div><div class="s-desc">範囲外の尺度について、面接質問・配置後のマネジメント・コーチングの観点を用意する</div></div></div>
+              <div class="step-item"><span class="s-no">01</span><div><div class="s-title">パフォーマンスモデルを作る</div><div class="s-desc">対象職務のハイパフォーマーの受検結果や、職務を知る関係者の回答から、成果につながる指標の範囲を定める</div></div></div>
+              <div class="step-item"><span class="s-no">02</span><div><div class="s-title">個人の結果を重ねる</div><div class="s-desc">各指標がモデル範囲に入るかを確認し、全体の適合度（ジョブマッチ率）を算出する</div></div></div>
+              <div class="step-item"><span class="s-no">03</span><div><div class="s-title">ズレを「問い」に変える</div><div class="s-desc">範囲外の指標について、面接質問・配置後のマネジメント・コーチングの観点を用意する</div></div></div>
             </div>
             <div class="card" style="flex:1">
               <div class="c-label">主なレポート活用場面</div>
@@ -1095,24 +1101,25 @@
           <div class="cp-left">
             <div class="comp-grid">
               <div class="comp"><span class="comp-no">01</span><span class="comp-name">コミュニケーション</span><span class="comp-en">Communication</span>
-                <ul><li>人の話を聴く</li><li>情報を処理する</li><li>効果的に伝える</li></ul></div>
+                <ul><li>人の話を聴く<span class="sk-en">Listens to Others</span></li><li>情報を処理する<span class="sk-en">Processes Information</span></li><li>効果的に伝える<span class="sk-en">Communicates Effectively</span></li></ul></div>
               <div class="comp"><span class="comp-no">02</span><span class="comp-name">リーダーシップ</span><span class="comp-en">Leadership</span>
-                <ul><li>信頼を築く</li><li>方向性を示す</li><li>責任を委譲する</li></ul></div>
-              <div class="comp"><span class="comp-no">03</span><span class="comp-name">適応力</span><span class="comp-en">Adaptability</span>
-                <ul><li>状況に適応する</li><li>創造的に考える</li></ul></div>
-              <div class="comp"><span class="comp-no">04</span><span class="comp-name">関係構築</span><span class="comp-en">Relationships</span>
-                <ul><li>個人的な関係を築く</li><li>チームの成功を促す</li></ul></div>
+                <ul><li>信頼を築く<span class="sk-en">Instills Trust</span></li><li>方向性を示す<span class="sk-en">Provides Direction</span></li><li>責任を委任する<span class="sk-en">Delegates Responsibility</span></li></ul></div>
+              <div class="comp"><span class="comp-no">03</span><span class="comp-name">適応性</span><span class="comp-en">Adaptability</span>
+                <ul><li>状況に適応する<span class="sk-en">Adjusts to Circumstances</span></li><li>創造的に考える<span class="sk-en">Thinks Creatively</span></li></ul></div>
+              <div class="comp"><span class="comp-no">04</span><span class="comp-name">対人関係</span><span class="comp-en">Relationships</span>
+                <ul><li>個人的な関係を築く<span class="sk-en">Builds Personal Relationships</span></li><li>チームの成功を促す<span class="sk-en">Facilitates Team Success</span></li></ul></div>
               <div class="comp"><span class="comp-no">05</span><span class="comp-name">タスク管理</span><span class="comp-en">Task Management</span>
-                <ul><li>効率的に働く</li><li>的確に働く</li></ul></div>
+                <ul><li>効率的に働く<span class="sk-en">Works Efficiently</span></li><li>的確に働く<span class="sk-en">Works Competently</span></li></ul></div>
               <div class="comp"><span class="comp-no">06</span><span class="comp-name">成果創出</span><span class="comp-en">Production</span>
-                <ul><li>行動を起こす</li><li>結果を出す</li></ul></div>
-              <div class="comp"><span class="comp-no">07</span><span class="comp-name">他者育成</span><span class="comp-en">Development of Others</span>
-                <ul><li>個々の才能を伸ばす</li><li>動機づけを行う</li></ul></div>
+                <ul><li>行動を起こす<span class="sk-en">Takes Action</span></li><li>結果を出す<span class="sk-en">Achieves Results</span></li></ul></div>
+              <div class="comp"><span class="comp-no">07</span><span class="comp-name">部下育成</span><span class="comp-en">Development of Others</span>
+                <ul><li>個々の才能を伸ばす<span class="sk-en">Cultivates Individual Talents</span></li><li>動機づけを行う<span class="sk-en">Motivates Successfully</span></li></ul></div>
               <div class="comp"><span class="comp-no">08</span><span class="comp-name">自己開発</span><span class="comp-en">Personal Development</span>
-                <ul><li>コミットメントを示す</li><li>改善を追求する</li></ul></div>
+                <ul><li>コミットメントを示す<span class="sk-en">Displays Commitment</span></li><li>改善を追求する<span class="sk-en">Seeks Improvement</span></li></ul></div>
             </div>
+            <div class="comp-note">※ コンピテンシー名はHRDグループ提供資料の表記。スキルの日本語は本スライドでの参考訳（英語が原典表記）</div>
             <div class="insight-box">
-              <p>各スキルは<strong>約70の具体的な行動項目</strong>で質問される。性格ではなく「周囲から観察できる行動」を問うため、結果をそのまま育成テーマに落とし込みやすい。</p>
+              <p>18スキルは<strong>70の具体的な行動項目</strong>（70問・所要約20〜30分）で測定される。性格ではなく「周囲から観察できる行動」を問うため、結果をそのまま育成テーマに落とし込みやすい。</p>
             </div>
           </div>
           <div class="cp-right">
@@ -1121,16 +1128,15 @@
               <div class="rater-ring">
                 <svg viewBox="0 0 100 100" preserveAspectRatio="none">
                   <line x1="50" y1="50" x2="50" y2="13"/><line x1="50" y1="50" x2="13" y2="42"/><line x1="50" y1="50" x2="87" y2="42"/>
-                  <line x1="50" y1="50" x2="27" y2="88"/><line x1="50" y1="50" x2="73" y2="88"/>
+                  <line x1="50" y1="50" x2="50" y2="88"/>
                 </svg>
                 <div class="center">対象者</div>
                 <div class="node" style="left:50%;top:13%">上司</div>
                 <div class="node" style="left:13%;top:42%">同僚</div>
-                <div class="node" style="left:87%;top:42%">その他</div>
-                <div class="node" style="left:27%;top:88%">部下</div>
-                <div class="node" style="left:73%;top:88%">本人</div>
+                <div class="node" style="left:87%;top:42%">部下</div>
+                <div class="node" style="left:50%;top:88%">本人</div>
               </div>
-              <div class="rater-note">本人の自己評価と、立場の異なる評価者グループの結果を並べて比較する。匿名性を保つため、他者評価はグループ単位で集計されるのが一般的。</div>
+              <div class="rater-note">本人の自己評価と、上司・同僚・部下など立場の異なる評価者グループの結果を並べて比較する。匿名性を保つため、他者評価はグループ単位で集計されるのが一般的。</div>
             </div>
           </div>
         </div>
@@ -1153,14 +1159,14 @@
               <tbody>
                 <tr class="hl-blind"><td>コミュニケーション</td><td>4.2</td><td>3.4</td><td>3.6</td><td>3.1</td><td>3.4</td><td class="gap-neg">−0.8</td></tr>
                 <tr><td>リーダーシップ</td><td>3.8</td><td>3.7</td><td>3.9</td><td>3.5</td><td>3.7</td><td>−0.1</td></tr>
-                <tr class="hl-hidden"><td>適応力</td><td>3.0</td><td>3.8</td><td>3.9</td><td>3.7</td><td>3.8</td><td class="gap-pos">+0.8</td></tr>
-                <tr class="hl-blind"><td>他者育成</td><td>4.0</td><td>3.2</td><td>3.5</td><td>2.9</td><td>3.2</td><td class="gap-neg">−0.8</td></tr>
+                <tr class="hl-hidden"><td>適応性</td><td>3.0</td><td>3.8</td><td>3.9</td><td>3.7</td><td>3.8</td><td class="gap-pos">+0.8</td></tr>
+                <tr class="hl-blind"><td>部下育成</td><td>4.0</td><td>3.2</td><td>3.5</td><td>2.9</td><td>3.2</td><td class="gap-neg">−0.8</td></tr>
                 <tr><td>成果創出</td><td>4.1</td><td>4.2</td><td>4.0</td><td>4.3</td><td>4.2</td><td>+0.1</td></tr>
               </tbody>
             </table>
             <div class="gap-note">※ 架空のサンプル（5段階）。ギャップ＝他者平均 − 本人</div>
             <div class="insight-box">
-              <p>この例では「他者育成」で<strong>部下の評価が最も低い</strong>。育成の受け手から見えていない点が、優先的に向き合うテーマになる。</p>
+              <p>この例では「部下育成」で<strong>部下の評価が最も低い</strong>。育成の受け手から見えていない点が、優先的に向き合うテーマになる。</p>
             </div>
           </div>
           <div class="gap-right">
@@ -1213,8 +1219,8 @@
             <div class="card">
               <div class="c-label">組み合わせて読む例</div>
               <ul class="dot-list">
-                <li>CP360で「責任を委譲する」の他者評価が低い</li>
-                <li>PXTでは「自立性」が高く「協調性」が低め → 自分でやり切る方が楽、という資質が背景にある可能性</li>
+                <li>CP360で「責任の委任」<span class="en">Delegates Responsibility</span>の他者評価が低い</li>
+                <li>PXTでは「独立性」が高く「協調性」が低め → 自分でやり切る方が楽、という資質が背景にある可能性</li>
                 <li>→ 「任せる力を伸ばせ」ではなく、<strong style="color:var(--blue)">資質に合った委譲の型</strong>（範囲と期限を明確にする等）を一緒に設計する</li>
               </ul>
             </div>
@@ -1246,33 +1252,48 @@
         <div class="citation-body">
           <div class="citation-list">
             <div class="citation-item" style="background:var(--white)">
+              <span class="c-org">プロファイルズ株式会社（HRDグループ）</span>
+              <div class="c-title"><a href="https://www.profiles.co.jp/dcms_media/other/PXT%E3%82%AF%E3%82%A4%E3%83%83%E3%82%AF%E5%8F%82%E7%85%A7%E3%82%AC%E3%82%A4%E3%83%89.pdf" target="_blank" rel="noopener">ProfileXT® クイック参照ガイド</a></div>
+              <ul class="c-bullets"><li>思考スタイル・行動特性の各指標の日本語名称と定義、1〜10の数値表記</li></ul>
+            </div>
+            <div class="citation-item" style="background:var(--white)">
+              <span class="c-org">プロファイルズ株式会社（HRDグループ）</span>
+              <div class="c-title"><a href="https://www.profiles.co.jp/dcms_media/other/pxt_20dimensions_script_ver2.pdf" target="_blank" rel="noopener">ProfileXT® 20指標フィードバック 解説スクリプト</a></div>
+              <ul class="c-bullets"><li>20指標の構成と、グラフレポートの読み方</li></ul>
+            </div>
+            <div class="citation-item" style="background:var(--white)">
+              <span class="c-org">プロファイルズ株式会社（HRDグループ）</span>
+              <div class="c-title"><a href="https://www.anuenue.biz/pdf/PXT_1st_2021.pdf" target="_blank" rel="noopener">戦略的人材アセスメント ProfileXT</a></div>
+              <ul class="c-bullets"><li>3領域・20指標の全体像と、仕事への興味6分類の日本語名称</li></ul>
+            </div>
+            <div class="citation-item" style="background:var(--white)">
+              <span class="c-org">HRD株式会社</span>
+              <div class="c-title"><a href="https://www.hrd-inc.co.jp/service/assessment/checkpoint360/" target="_blank" rel="noopener">CheckPoint360°™</a></div>
+              <ul class="c-bullets"><li>70の行動・18のスキルセット・8つのコンピテンシーという構成</li></ul>
+            </div>
+            <div class="citation-item" style="background:var(--white)">
+              <span class="c-org">G-ソリューション（イプロス掲載）</span>
+              <div class="c-title"><a href="https://www.ipros.com/product/detail/2000769782/" target="_blank" rel="noopener">リーダーシップサーベイ『CheckPoint360°(TM)』</a></div>
+              <ul class="c-bullets"><li>8つのコンピテンシーの日本語名称、評価者（本人・上司・同僚・部下）</li></ul>
+            </div>
+            <div class="citation-item" style="background:var(--white)">
+              <span class="c-org">ビジネスコーチ株式会社</span>
+              <div class="c-title"><a href="https://www.businesscoach.co.jp/service/checkpoint360.html" target="_blank" rel="noopener">360度サーベイ CheckPoint360</a></div>
+              <ul class="c-bullets"><li>設問数（70問）と所要時間（約20〜30分）</li></ul>
+            </div>
+            <div class="citation-item" style="background:var(--white)">
               <span class="c-org">Profiles Asia Pacific</span>
               <div class="c-title"><a href="https://profilesasiapacific.com/profilext" target="_blank" rel="noopener">ProfileXT®</a></div>
-              <ul class="c-bullets"><li>思考スタイル・行動特性・職業興味の3領域と、ジョブマッチによる職務適合の考え方</li></ul>
-            </div>
-            <div class="citation-item" style="background:var(--white)">
-              <span class="c-org">日本の人事部</span>
-              <div class="c-title"><a href="https://jinjibu.jp/service/detl/17280/" target="_blank" rel="noopener">ProfileXT（サービス紹介）</a></div>
-              <ul class="c-bullets"><li>必要な人材像・適正人材を定量データで見える化する戦略的人材アセスメントとしての位置づけ</li></ul>
-            </div>
-            <div class="citation-item" style="background:var(--white)">
-              <span class="c-org">日本の人事部</span>
-              <div class="c-title"><a href="https://jinjibu.jp/service/detl/17279/" target="_blank" rel="noopener">CheckPoint 360°（サービス紹介）</a></div>
-              <ul class="c-bullets"><li>8つのコンピテンシー・18のスキルセット・70の具体的行動を数値化する構成</li></ul>
+              <ul class="c-bullets"><li>各指標の英語名称（Thinking Style / Behavioral Traits / Interests）</li></ul>
             </div>
             <div class="citation-item" style="background:var(--white)">
               <span class="c-org">HR Source</span>
               <div class="c-title"><a href="https://www.hrsource.org/MAIMIS/HRS/Training/CheckPoint_360.aspx" target="_blank" rel="noopener">CheckPoint 360°</a></div>
-              <ul class="c-bullets"><li>8つのユニバーサル・マネジメント・コンピテンシーの名称と、上司・同僚・部下などからの多面評価の仕組み</li></ul>
-            </div>
-            <div class="citation-item" style="background:var(--white)">
-              <span class="c-org">Wiley / PXT Select</span>
-              <div class="c-title"><a href="https://pxtselect.com/Solutions/Discover-Next-Generation-Leaders.aspx" target="_blank" rel="noopener">Assessments That Select and Develop</a></div>
-              <ul class="c-bullets"><li>選抜（PXT系）と育成（CheckPoint 360°）を組み合わせたリーダー育成の考え方</li></ul>
+              <ul class="c-bullets"><li>8つのユニバーサル・マネジメント・コンピテンシーの英語名称と多面評価の仕組み</li></ul>
             </div>
           </div>
           <p class="citation-note">
-            本スライドは各資料をもとに要約・再構成したものです。尺度・項目の日本語訳は本スライド独自の表記を含み、サンプルの数値はすべて架空です。正確な内容・最新の仕様は提供元の資料を参照してください。
+            本スライドは各資料をもとに要約・再構成したものです。指標・コンピテンシーの日本語名称は日本での提供元（HRDグループおよびライセンス提供先）の資料に準拠し、CheckPoint 360のスキル名の日本語のみ本スライドでの参考訳です。サンプルの数値はすべて架空です。正確な内容・最新の仕様は提供元の資料を参照してください。
           </p>
         </div>
         <div class="slide-pagenum">7</div>
@@ -1314,7 +1335,7 @@
 
   const slideTitles = [
     'ProfileXTとCheckPoint 360の位置づけ',
-    'ProfileXT｜3領域・19尺度',
+    'ProfileXT｜3領域・20指標',
     'ProfileXT｜ジョブマッチの考え方',
     'CheckPoint 360｜8コンピテンシー・18スキル',
     'CheckPoint 360｜ギャップの読み方',
