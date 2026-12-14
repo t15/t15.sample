@@ -6,14 +6,16 @@
 <title>認知バイアス</title>
 <style>
   :root {
-    --bg: #f7f5f1;
-    --surface: #fffefb;
-    --line: #e5e0d7;
-    --line-strong: #d3ccc0;
-    --ink: #2e2c29;
-    --sub: #67625a;
-    --mute: #9d978d;
-    --accent: #5b7083;
+    /* 北欧ミニマルの余白・罫線はそのまま、色味だけ日本の人口推移のネイビー系に寄せる */
+    --bg: #f6f6f3;
+    --surface: #fdfdfb;
+    --line: #e2e4e3;
+    --line-strong: #c9d0d6;
+    --ink: #1f2b38;
+    --navy: #1b3a5c;
+    --accent: #3f6a95;
+    --sub: #586472;
+    --mute: #98a1aa;
   }
   *, *::before, *::after { box-sizing: border-box; }
 
@@ -37,12 +39,13 @@
     font-size: 0.7rem;
     letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: var(--mute);
+    color: var(--accent);
   }
   header h1 {
     margin: 0;
     font-size: 2rem;
     font-weight: 500;
+    color: var(--navy);
     letter-spacing: 0.08em;
   }
   header .lead {
@@ -62,12 +65,12 @@
     margin-bottom: 36px;
     font-size: 0.9rem;
     line-height: 2;
-    color: #4a463f;
+    color: #3e4955;
   }
   .intro p { margin: 0 0 10px; }
   .intro p:last-child { margin-bottom: 0; }
-  .intro strong { font-weight: 600; color: var(--ink); }
-  .caution-inline { color: #9a7b3c; }
+  .intro strong { font-weight: 600; color: var(--navy); }
+  .caution-inline { color: #b4643c; }
 
   /* ────── 操作 ────── */
   .controls { margin-bottom: 48px; }
@@ -99,11 +102,11 @@
     cursor: pointer;
     transition: all 0.2s;
   }
-  .chip:hover { border-color: var(--line-strong); color: var(--ink); }
-  .chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip:hover { border-color: var(--line-strong); color: var(--navy); }
+  .chip.active { background: var(--navy); border-color: var(--navy); color: #fff; }
   .chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
   .chip .count { color: var(--mute); font-size: 0.7rem; }
-  .chip.active .count { color: #bdb7ad; }
+  .chip.active .count { color: #a9b8c8; }
   .control-row {
     display: flex;
     justify-content: space-between;
@@ -122,7 +125,7 @@
     cursor: pointer;
     padding: 4px 0 4px 16px;
   }
-  .control-row button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .control-row button:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
 
   /* ────── カテゴリ見出し ────── */
   .cat-block { margin-bottom: 56px; }
@@ -133,7 +136,7 @@
     margin: 0 0 6px;
   }
   .cat-head .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
-  .cat-head h2 { margin: 0; font-size: 1.1rem; font-weight: 500; letter-spacing: 0.06em; }
+  .cat-head h2 { margin: 0; font-size: 1.1rem; font-weight: 500; color: var(--navy); letter-spacing: 0.06em; }
   .cat-head span.n { font-size: 0.72rem; color: var(--mute); letter-spacing: 0.08em; }
   .cat-desc { font-size: 0.82rem; color: var(--sub); margin: 0 0 20px 19px; line-height: 1.8; }
 
@@ -172,7 +175,7 @@
     background: var(--c);
   }
   .card-title { flex: 1; min-width: 0; }
-  .card-ja { font-size: 1rem; font-weight: 600; line-height: 1.5; letter-spacing: 0.02em; }
+  .card-ja { font-size: 1rem; font-weight: 600; color: var(--navy); line-height: 1.5; letter-spacing: 0.02em; }
   .card-en { font-size: 0.72rem; color: var(--mute); margin-top: 2px; letter-spacing: 0.02em; }
   .card-toggle {
     color: var(--mute);
@@ -182,14 +185,14 @@
     padding-top: 2px;
     transition: transform 0.25s, color 0.2s;
   }
-  .card:hover .card-toggle { color: var(--ink); }
+  .card:hover .card-toggle { color: var(--navy); }
   .card.open .card-toggle { transform: rotate(45deg); }
-  .card-summary { font-size: 0.86rem; color: #45413b; line-height: 1.8; margin: 12px 0 0; }
+  .card-summary { font-size: 0.86rem; color: #3e4955; line-height: 1.8; margin: 12px 0 0; }
   .tag-caution {
     display: inline-block;
     font-size: 0.68rem;
-    color: #9a7b3c;
-    border: 1px solid #e6d6b2;
+    color: #b4643c;
+    border: 1px solid #ecd3c4;
     border-radius: 999px;
     padding: 1px 10px;
     margin-top: 12px;
@@ -202,7 +205,7 @@
     padding: 4px 0 20px;
     font-size: 0.84rem;
     line-height: 1.85;
-    color: #4a463f;
+    color: #3e4955;
     border-top: 1px solid var(--line);
   }
   .card.open .card-body { display: block; }
@@ -217,14 +220,14 @@
   .card-body .sources { margin: 0; padding-left: 1.1em; font-size: 0.76rem; color: var(--sub); line-height: 1.7; }
   .card-body .sources li { margin: 4px 0; }
   .card-body .note {
-    background: #f5efe2;
+    background: #f7eee8;
     padding: 10px 12px;
     font-size: 0.78rem;
-    color: #6b5427;
+    color: #7a4a30;
     border-radius: 4px;
   }
   .card-body .example {
-    background: #eef1f2;
+    background: #edf1f5;
     padding: 10px 12px;
     border-radius: 4px;
   }
@@ -233,7 +236,7 @@
 
   /* ────── 参考文献 ────── */
   .refs { border-top: 1px solid var(--line); padding-top: 36px; margin-top: 24px; }
-  .refs h2 { font-size: 1.05rem; font-weight: 500; letter-spacing: 0.06em; margin: 0 0 16px; }
+  .refs h2 { font-size: 1.05rem; font-weight: 500; color: var(--navy); letter-spacing: 0.06em; margin: 0 0 16px; }
   .refs ul { margin: 0; padding-left: 1.2em; font-size: 0.8rem; line-height: 1.8; color: var(--sub); }
   .refs li { margin: 6px 0; }
   .refs .small { font-size: 0.76rem; color: var(--mute); margin-top: 20px; line-height: 1.8; }
@@ -299,17 +302,17 @@
 // カテゴリ
 // ─────────────────────────────────────────────
 const CATEGORIES = [
-  { key: "social",    name: "人を見るとき", color: "#9089ab",
+  { key: "social",    name: "人を見るとき", color: "#6c84a6",
     desc: "他人の行動の解釈や、集団の中での判断に関するもの。採用や評価など、人事の場面にも深く関係します。" },
-  { key: "info",      name: "情報を集める・解釈するとき", color: "#7f9c86",
+  { key: "info",      name: "情報を集める・解釈するとき", color: "#7f9a8e",
     desc: "どの情報に目を向け、どう解釈するかの段階で生じるもの。" },
-  { key: "decision",  name: "選ぶとき・決めるとき", color: "#c4906f",
+  { key: "decision",  name: "選ぶとき・決めるとき", color: "#c38a6b",
     desc: "損得の感じ方や時間の捉え方によって、選択が合理的な基準からずれるもの。行動経済学の中心的なテーマです。" },
-  { key: "self",      name: "自分を評価するとき", color: "#b88d97",
+  { key: "self",      name: "自分を評価するとき", color: "#988fae",
     desc: "自分の能力・将来・知識の見積もりに関するもの。" },
-  { key: "memory",    name: "思い出すとき", color: "#b5a06a",
+  { key: "memory",    name: "思い出すとき", color: "#b8a477",
     desc: "何がどう記憶に残るか、記憶がどう書き換わるかに関するもの。" },
-  { key: "heuristic", name: "数や確率を見積もるとき", color: "#6b88a3",
+  { key: "heuristic", name: "数や確率を見積もるとき", color: "#34506e",
     desc: "数量や確率を見積もるとき、手軽な手がかり（ヒューリスティック）に頼ることで生じるもの。「認知バイアス」という考え方の出発点になった、Tversky と Kahneman の研究に由来する項目が中心です。" }
 ];
 
@@ -530,7 +533,7 @@ function matches(b, q) {
 
 function renderChips() {
   const chips = document.getElementById("chips");
-  const all = [{ key: "all", name: "すべて", color: "#2e2c29" }, ...CATEGORIES];
+  const all = [{ key: "all", name: "すべて", color: "#1b3a5c" }, ...CATEGORIES];
   chips.innerHTML = all.map(c => {
     const active = activeCat === c.key;
     const dot = c.key === "all" ? "" : '<span class="dot"></span>';
