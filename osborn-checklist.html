@@ -4,41 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>オズボーンのチェックリスト</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    /* 認知バイアスページと共通のトンマナ（日本の人口推移パレットがベース） */
-    --bg: #f1f4f8;
-    --surface: #ffffff;
-    --line: #dde4ed;
-    --line-strong: #b9c7d8;
-    --ink: #0d1b2a;
+    /* 認知バイアスページと共通：北欧ミニマルの構成 × 日本の人口推移のネイビー系 */
+    --bg: #f6f6f3;
+    --surface: #fdfdfb;
+    --line: #e2e4e3;
+    --line-strong: #c9d0d6;
+    --ink: #1f2b38;
     --navy: #1b3a5c;
-    --navy-mid: #2e6da4;
-    --navy-lt: #5b9bd5;
-    --orange: #e05c1a;
-    --sub: #4a5d72;
-    --mute: #8394a6;
+    --accent: #3f6a95;
+    --sub: #586472;
+    --mute: #98a1aa;
   }
   *, *::before, *::after { box-sizing: border-box; }
 
   body {
-    font-family: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif;
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
     background: var(--bg);
     color: var(--ink);
     margin: 0;
-    padding: 0;
-    min-height: 100vh;
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
-  }
-  body::before {
-    content: '';
-    position: fixed; inset: 0;
-    background:
-      radial-gradient(ellipse 80% 50% at 5% 0%, rgba(43,90,150,0.07) 0%, transparent 55%),
-      radial-gradient(ellipse 50% 50% at 95% 100%, rgba(30,70,120,0.05) 0%, transparent 55%);
-    pointer-events: none; z-index: -1;
   }
 
   /* ────── ヘッダー ────── */
@@ -48,25 +35,18 @@
     padding: 72px 24px 32px;
   }
   header .eyebrow {
-    margin: 0 0 10px;
-    font-family: 'DM Sans', sans-serif;
+    margin: 0 0 12px;
     font-size: 0.7rem;
-    letter-spacing: 0.4em;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: var(--navy-mid);
+    color: var(--accent);
   }
   header h1 {
     margin: 0;
     font-size: 2rem;
-    font-weight: 700;
+    font-weight: 500;
     color: var(--navy);
-    letter-spacing: 0.06em;
-  }
-  .header-rule {
-    width: 44px; height: 3px;
-    margin-top: 14px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, var(--navy), var(--navy-lt));
+    letter-spacing: 0.08em;
   }
   header .lead {
     margin: 12px 0 0;
@@ -75,11 +55,7 @@
     letter-spacing: 0.04em;
   }
 
-  .container {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 0 24px 96px;
-  }
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px 96px; }
 
   /* ────── 説明 ────── */
   .intro {
@@ -89,67 +65,48 @@
     margin-bottom: 36px;
     font-size: 0.9rem;
     line-height: 2;
-    color: #33475c;
+    color: #3e4955;
   }
   .intro strong { font-weight: 600; color: var(--navy); }
 
   /* ────── テーマ入力 ────── */
-  .theme-section {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 22px 24px 20px;
-    margin-bottom: 40px;
-    box-shadow: 0 2px 12px rgba(0,40,80,0.04);
-    position: relative;
-    overflow: hidden;
-  }
-  .theme-section::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-    background: linear-gradient(90deg, var(--navy) 0%, var(--navy-mid) 55%, var(--navy-lt) 100%);
-  }
+  .theme-section { margin-bottom: 48px; }
   .theme-section label {
     display: block;
-    font-size: 0.72rem;
-    color: var(--sub);
-    margin-bottom: 8px;
-    font-weight: 500;
-    letter-spacing: 0.16em;
+    font-size: 0.7rem;
+    color: var(--mute);
+    margin-bottom: 10px;
+    letter-spacing: 0.18em;
   }
-  .theme-row {
-    display: flex;
-    gap: 10px;
-  }
+  .theme-row { display: flex; gap: 10px; }
   .theme-row input {
     flex: 1;
-    padding: 10px 16px;
+    padding: 12px 18px;
+    background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 6px;
-    background: var(--bg);
-    font-size: 0.95rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
     font-family: inherit;
     color: var(--ink);
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color 0.2s;
   }
   .theme-row input::placeholder { color: var(--mute); }
-  .theme-row input:focus { border-color: var(--navy-mid); box-shadow: 0 0 0 3px rgba(46,109,164,0.12); }
+  .theme-row input:focus { border-color: var(--accent); }
   .theme-row button {
-    padding: 10px 22px;
+    padding: 10px 24px;
     background: var(--navy);
     color: #fff;
-    border: none;
-    border-radius: 6px;
-    font-size: 0.85rem;
+    border: 1px solid var(--navy);
+    border-radius: 999px;
+    font-size: 0.82rem;
     font-family: inherit;
-    font-weight: 500;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     cursor: pointer;
     white-space: nowrap;
-    transition: background 0.18s, transform 0.1s;
+    transition: background 0.2s, border-color 0.2s;
   }
-  .theme-row button:hover { background: var(--navy-mid); }
-  .theme-row button:active { transform: scale(0.97); }
+  .theme-row button:hover { background: var(--accent); border-color: var(--accent); }
 
   /* ────── チェックリスト ────── */
   .checklist-grid {
@@ -157,25 +114,19 @@
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 16px;
     align-items: start;
-    margin-bottom: 48px;
+    margin-bottom: 56px;
   }
 
   .card {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 8px;
-    box-shadow: 0 2px 12px rgba(0,40,80,0.04);
+    border-radius: 6px;
     overflow: hidden;
-    position: relative;
     display: flex;
     flex-direction: column;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color 0.2s;
   }
-  .card::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-    background: var(--navy-mid);
-  }
-  .card:hover, .card.open { border-color: var(--line-strong); box-shadow: 0 4px 20px rgba(0,40,80,0.08); }
+  .card:hover, .card.open { border-color: var(--line-strong); }
   .card-header {
     display: flex;
     align-items: flex-start;
@@ -186,29 +137,24 @@
   }
   .card-no {
     flex-shrink: 0;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.74rem;
-    font-weight: 600;
-    color: var(--navy-mid);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    color: var(--mute);
     letter-spacing: 0.08em;
     font-variant-numeric: tabular-nums;
     padding-top: 4px;
   }
+  .card-no::before {
+    content: "";
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
   .card-title-block { flex: 1; min-width: 0; }
-  .card-ja {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--navy);
-    line-height: 1.5;
-    letter-spacing: 0.02em;
-  }
-  .card-en {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.72rem;
-    color: var(--mute);
-    margin-top: 2px;
-    letter-spacing: 0.02em;
-  }
+  .card-ja { font-size: 1rem; font-weight: 600; color: var(--navy); line-height: 1.5; letter-spacing: 0.02em; }
+  .card-en { font-size: 0.72rem; color: var(--mute); margin-top: 2px; letter-spacing: 0.02em; }
   .card-toggle {
     color: var(--mute);
     font-size: 1.1rem;
@@ -217,123 +163,91 @@
     padding-top: 2px;
     transition: transform 0.25s, color 0.2s;
   }
-  .card:hover .card-toggle { color: var(--navy-mid); }
+  .card:hover .card-toggle { color: var(--navy); }
   .card.open .card-toggle { transform: rotate(45deg); }
 
   .card-desc {
-    font-size: 0.84rem;
-    color: #33475c;
-    margin: 0 20px;
-    padding: 14px 0 12px;
-    line-height: 1.85;
     display: none;
+    margin: 0 20px;
+    padding: 16px 0 4px;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #3e4955;
     border-top: 1px solid var(--line);
   }
   .card.open .card-desc { display: block; }
   .card-example {
     display: block;
     margin-top: 10px;
-    padding: 8px 12px;
-    background: rgba(43,109,164,0.07);
-    border-left: 3px solid var(--navy-mid);
-    border-radius: 0 4px 4px 0;
+    padding: 10px 12px;
+    background: #edf1f5;
+    border-radius: 4px;
     font-size: 0.78rem;
-    color: var(--navy);
+    color: var(--sub);
   }
 
-  .card-prompts {
-    padding: 4px 20px 14px;
-    display: none;
-  }
+  .card-prompts { display: none; padding: 4px 20px 20px; }
   .card.open .card-prompts { display: block; }
 
-  .prompt-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    margin: 12px 0 4px;
-  }
-  .prompt-q {
-    font-size: 0.8rem;
-    color: var(--sub);
-    line-height: 1.6;
-    flex: 1;
-  }
+  .prompt-item { margin: 16px 0 6px; }
+  .prompt-q { font-size: 0.8rem; color: var(--sub); line-height: 1.7; }
   .prompt-q em { font-style: normal; color: var(--mute); }
-  .prompt-q .theme-highlight { color: var(--orange); font-weight: 600; }
+  .prompt-q .theme-highlight { color: var(--navy); font-weight: 600; }
 
   .idea-input {
     width: 100%;
     padding: 8px 12px;
     border: 1px solid var(--line);
-    border-radius: 6px;
+    border-radius: 4px;
     background: var(--bg);
     font-size: 0.84rem;
     color: var(--ink);
     resize: vertical;
     min-height: 54px;
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    transition: border-color 0.2s, background 0.2s;
     font-family: inherit;
   }
-  .idea-input:focus { border-color: var(--navy-mid); background: #fff; box-shadow: 0 0 0 3px rgba(46,109,164,0.12); }
+  .idea-input::placeholder { color: var(--mute); }
+  .idea-input:focus { border-color: var(--accent); background: var(--surface); }
 
   /* ────── まとめ ────── */
-  .summary-section {
-    border-top: 1px solid var(--line);
-    padding-top: 36px;
-  }
+  .summary-section { border-top: 1px solid var(--line); padding-top: 36px; }
   .summary-section h2 {
     margin: 0 0 16px;
-    font-size: 1.1rem;
-    font-weight: 700;
+    font-size: 1.05rem;
+    font-weight: 500;
     color: var(--navy);
     letter-spacing: 0.06em;
   }
-  #summary-list {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 20px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-  }
+  #summary-list { list-style: none; padding: 0; margin: 0 0 20px; }
   #summary-list li {
-    padding: 12px 18px;
+    padding: 10px 0;
     border-bottom: 1px solid var(--line);
     font-size: 0.86rem;
     line-height: 1.6;
-    color: #33475c;
+    color: #3e4955;
   }
-  #summary-list li:last-child { border-bottom: none; }
   .summary-label {
-    display: inline-block;
     font-size: 0.7rem;
-    color: var(--navy-mid);
-    border: 1px solid rgba(46,109,164,0.3);
-    border-radius: 999px;
-    padding: 0 10px;
-    letter-spacing: 0.04em;
-    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.06em;
     margin-right: 10px;
   }
-  .empty-msg {
-    color: var(--mute);
-    font-size: 0.85rem;
-  }
+  .empty-msg { color: var(--mute); font-size: 0.85rem; }
   .btn-clear {
-    padding: 7px 18px;
+    padding: 6px 16px;
     background: transparent;
     color: var(--sub);
     border: 1px solid var(--line);
     border-radius: 999px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-family: inherit;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     cursor: pointer;
     transition: all 0.2s;
   }
-  .btn-clear:hover { border-color: var(--orange); color: var(--orange); }
+  .btn-clear:hover { border-color: var(--line-strong); color: var(--ink); }
 
   .citation {
     margin-top: 36px;
@@ -356,7 +270,6 @@
 <header>
   <p class="eyebrow">Osborn's Checklist</p>
   <h1>オズボーンのチェックリスト</h1>
-  <div class="header-rule"></div>
   <p class="lead">9つの視点でアイデアを広げる発想法</p>
 </header>
 
