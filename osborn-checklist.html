@@ -4,57 +4,117 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>オズボーンのチェックリスト</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
+  :root {
+    /* 認知バイアスページと共通のトンマナ（日本の人口推移パレットがベース） */
+    --bg: #f1f4f8;
+    --surface: #ffffff;
+    --line: #dde4ed;
+    --line-strong: #b9c7d8;
+    --ink: #0d1b2a;
+    --navy: #1b3a5c;
+    --navy-mid: #2e6da4;
+    --navy-lt: #5b9bd5;
+    --orange: #e05c1a;
+    --sub: #4a5d72;
+    --mute: #8394a6;
+  }
   *, *::before, *::after { box-sizing: border-box; }
 
   body {
-    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
-    background: #f5f4f0;
-    color: #222;
+    font-family: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
     margin: 0;
     padding: 0;
     min-height: 100vh;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 5% 0%, rgba(43,90,150,0.07) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 50% at 95% 100%, rgba(30,70,120,0.05) 0%, transparent 55%);
+    pointer-events: none; z-index: -1;
   }
 
+  /* ────── ヘッダー ────── */
   header {
-    background: #1a1a2e;
-    color: #fff;
-    padding: 28px 24px 20px;
-    text-align: center;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 72px 24px 32px;
+  }
+  header .eyebrow {
+    margin: 0 0 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--navy-mid);
   }
   header h1 {
-    margin: 0 0 6px;
-    font-size: 1.5rem;
-    letter-spacing: 0.04em;
-  }
-  header p {
     margin: 0;
-    font-size: 0.85rem;
-    color: #aaa;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.06em;
+  }
+  .header-rule {
+    width: 44px; height: 3px;
+    margin-top: 14px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--navy), var(--navy-lt));
+  }
+  header .lead {
+    margin: 12px 0 0;
+    font-size: 0.9rem;
+    color: var(--sub);
+    letter-spacing: 0.04em;
   }
 
   .container {
-    max-width: 860px;
+    max-width: 960px;
     margin: 0 auto;
-    padding: 24px 16px 60px;
+    padding: 0 24px 96px;
   }
+
+  /* ────── 説明 ────── */
+  .intro {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 28px 0;
+    margin-bottom: 36px;
+    font-size: 0.9rem;
+    line-height: 2;
+    color: #33475c;
+  }
+  .intro strong { font-weight: 600; color: var(--navy); }
 
   /* ────── テーマ入力 ────── */
   .theme-section {
-    background: #fff;
-    border-radius: 10px;
-    padding: 20px 24px;
-    margin-bottom: 24px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 22px 24px 20px;
+    margin-bottom: 40px;
+    box-shadow: 0 2px 12px rgba(0,40,80,0.04);
+    position: relative;
+    overflow: hidden;
+  }
+  .theme-section::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--navy-mid) 55%, var(--navy-lt) 100%);
   }
   .theme-section label {
     display: block;
-    font-size: 0.8rem;
-    color: #666;
-    margin-bottom: 6px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: 0.72rem;
+    color: var(--sub);
+    margin-bottom: 8px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
   }
   .theme-row {
     display: flex;
@@ -62,104 +122,127 @@
   }
   .theme-row input {
     flex: 1;
-    padding: 10px 14px;
-    border: 1.5px solid #ddd;
-    border-radius: 7px;
-    font-size: 1rem;
+    padding: 10px 16px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--ink);
     outline: none;
-    transition: border-color 0.15s;
+    transition: border-color 0.2s, box-shadow 0.2s;
   }
-  .theme-row input:focus { border-color: #4f6ef7; }
+  .theme-row input::placeholder { color: var(--mute); }
+  .theme-row input:focus { border-color: var(--navy-mid); box-shadow: 0 0 0 3px rgba(46,109,164,0.12); }
   .theme-row button {
-    padding: 10px 18px;
-    background: #4f6ef7;
+    padding: 10px 22px;
+    background: var(--navy);
     color: #fff;
     border: none;
-    border-radius: 7px;
-    font-size: 0.9rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-family: inherit;
+    font-weight: 500;
+    letter-spacing: 0.08em;
     cursor: pointer;
     white-space: nowrap;
-    transition: background 0.15s;
+    transition: background 0.18s, transform 0.1s;
   }
-  .theme-row button:hover { background: #3a56d4; }
-
-  /* ────── 説明パネル ────── */
-  .intro {
-    background: #eef2ff;
-    border-left: 4px solid #4f6ef7;
-    border-radius: 0 8px 8px 0;
-    padding: 14px 18px;
-    margin-bottom: 24px;
-    font-size: 0.88rem;
-    line-height: 1.7;
-    color: #333;
-  }
-  .intro strong { color: #1a1a2e; }
+  .theme-row button:hover { background: var(--navy-mid); }
+  .theme-row button:active { transform: scale(0.97); }
 
   /* ────── チェックリスト ────── */
   .checklist-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 16px;
-    margin-bottom: 28px;
+    align-items: start;
+    margin-bottom: 48px;
   }
 
   .card {
-    background: #fff;
-    border-radius: 10px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0,40,80,0.04);
     overflow: hidden;
+    position: relative;
     display: flex;
     flex-direction: column;
+    transition: border-color 0.2s, box-shadow 0.2s;
   }
+  .card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--navy-mid);
+  }
+  .card:hover, .card.open { border-color: var(--line-strong); box-shadow: 0 4px 20px rgba(0,40,80,0.08); }
   .card-header {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 14px 16px 12px;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 20px 20px 18px;
     cursor: pointer;
     user-select: none;
-    border-bottom: 1.5px solid #f0f0f0;
   }
-  .card-header:hover { background: #fafafa; }
-  .card-icon {
-    font-size: 1.4rem;
-    width: 36px;
-    text-align: center;
+  .card-no {
     flex-shrink: 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--navy-mid);
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    padding-top: 4px;
   }
   .card-title-block { flex: 1; min-width: 0; }
-  .card-en {
-    font-size: 0.7rem;
-    color: #999;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
   .card-ja {
     font-size: 1rem;
     font-weight: 700;
-    color: #1a1a2e;
+    color: var(--navy);
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+  }
+  .card-en {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    color: var(--mute);
+    margin-top: 2px;
+    letter-spacing: 0.02em;
   }
   .card-toggle {
-    font-size: 0.75rem;
-    color: #aaa;
-    transition: transform 0.2s;
+    color: var(--mute);
+    font-size: 1.1rem;
+    font-weight: 300;
+    line-height: 1;
+    padding-top: 2px;
+    transition: transform 0.25s, color 0.2s;
   }
-  .card.open .card-toggle { transform: rotate(180deg); }
+  .card:hover .card-toggle { color: var(--navy-mid); }
+  .card.open .card-toggle { transform: rotate(45deg); }
 
   .card-desc {
-    font-size: 0.8rem;
-    color: #555;
-    padding: 0 16px 12px;
-    line-height: 1.6;
+    font-size: 0.84rem;
+    color: #33475c;
+    margin: 0 20px;
+    padding: 14px 0 12px;
+    line-height: 1.85;
     display: none;
-    border-bottom: 1.5px solid #f0f0f0;
+    border-top: 1px solid var(--line);
   }
   .card.open .card-desc { display: block; }
+  .card-example {
+    display: block;
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: rgba(43,109,164,0.07);
+    border-left: 3px solid var(--navy-mid);
+    border-radius: 0 4px 4px 0;
+    font-size: 0.78rem;
+    color: var(--navy);
+  }
 
   .card-prompts {
-    padding: 10px 16px 6px;
+    padding: 4px 20px 14px;
     display: none;
   }
   .card.open .card-prompts { display: block; }
@@ -168,94 +251,113 @@
     display: flex;
     align-items: flex-start;
     gap: 8px;
-    margin-bottom: 8px;
+    margin: 12px 0 4px;
   }
   .prompt-q {
-    font-size: 0.78rem;
-    color: #444;
-    line-height: 1.5;
+    font-size: 0.8rem;
+    color: var(--sub);
+    line-height: 1.6;
     flex: 1;
   }
-  .prompt-q .theme-highlight { color: #4f6ef7; font-weight: 600; }
+  .prompt-q em { font-style: normal; color: var(--mute); }
+  .prompt-q .theme-highlight { color: var(--orange); font-weight: 600; }
 
   .idea-input {
     width: 100%;
-    padding: 7px 10px;
-    margin-top: 4px;
-    border: 1.5px solid #e0e0e0;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
     border-radius: 6px;
-    font-size: 0.82rem;
+    background: var(--bg);
+    font-size: 0.84rem;
+    color: var(--ink);
     resize: vertical;
     min-height: 54px;
     outline: none;
-    transition: border-color 0.15s;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     font-family: inherit;
   }
-  .idea-input:focus { border-color: #4f6ef7; }
+  .idea-input:focus { border-color: var(--navy-mid); background: #fff; box-shadow: 0 0 0 3px rgba(46,109,164,0.12); }
 
   /* ────── まとめ ────── */
   .summary-section {
-    background: #fff;
-    border-radius: 10px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-    padding: 20px 24px;
+    border-top: 1px solid var(--line);
+    padding-top: 36px;
   }
   .summary-section h2 {
-    margin: 0 0 14px;
-    font-size: 1rem;
-    color: #1a1a2e;
+    margin: 0 0 16px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.06em;
   }
   #summary-list {
     list-style: none;
     padding: 0;
-    margin: 0 0 16px;
+    margin: 0 0 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
   }
   #summary-list li {
-    padding: 8px 0;
-    border-bottom: 1px solid #f0f0f0;
-    font-size: 0.85rem;
-    line-height: 1.5;
-    color: #333;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: #33475c;
   }
   #summary-list li:last-child { border-bottom: none; }
   .summary-label {
+    display: inline-block;
     font-size: 0.7rem;
-    color: #999;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-weight: 600;
-    margin-right: 6px;
+    color: var(--navy-mid);
+    border: 1px solid rgba(46,109,164,0.3);
+    border-radius: 999px;
+    padding: 0 10px;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+    margin-right: 10px;
   }
   .empty-msg {
-    color: #bbb;
+    color: var(--mute);
     font-size: 0.85rem;
-    font-style: italic;
   }
   .btn-clear {
-    padding: 8px 16px;
-    background: #f0f0f0;
-    color: #555;
-    border: none;
-    border-radius: 7px;
-    font-size: 0.85rem;
+    padding: 7px 18px;
+    background: transparent;
+    color: var(--sub);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-family: inherit;
+    letter-spacing: 0.04em;
     cursor: pointer;
-    transition: background 0.15s;
+    transition: all 0.2s;
   }
-  .btn-clear:hover { background: #e0e0e0; }
+  .btn-clear:hover { border-color: var(--orange); color: var(--orange); }
 
   .citation {
-    margin-top: 28px;
-    font-size: 0.75rem;
-    color: #aaa;
+    margin-top: 36px;
+    font-size: 0.76rem;
+    color: var(--mute);
     text-align: right;
+    letter-spacing: 0.03em;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 48px 20px 24px; }
+    header h1 { font-size: 1.6rem; }
+    .container { padding: 0 20px 72px; }
+    .theme-row { flex-direction: column; }
   }
 </style>
 </head>
 <body>
 
 <header>
+  <p class="eyebrow">Osborn's Checklist</p>
   <h1>オズボーンのチェックリスト</h1>
-  <p>9つの視点でアイデアを広げる発想法</p>
+  <div class="header-rule"></div>
+  <p class="lead">9つの視点でアイデアを広げる発想法</p>
 </header>
 
 <div class="container">
@@ -277,7 +379,7 @@
   <div class="checklist-grid" id="cards"></div>
 
   <div class="summary-section">
-    <h2>💡 出てきたアイデア一覧</h2>
+    <h2>出てきたアイデア一覧</h2>
     <ul id="summary-list"><li class="empty-msg">アイデアを入力すると、ここにまとめて表示されます</li></ul>
     <button class="btn-clear" onclick="clearAll()">すべてリセット</button>
   </div>
@@ -427,14 +529,14 @@ function renderCards() {
 
     card.innerHTML = `
       <div class="card-header" onclick="toggleCard(this)">
-        <div class="card-icon">${c.icon}</div>
+        <div class="card-no">${String(i + 1).padStart(2, "0")}</div>
         <div class="card-title-block">
-          <div class="card-en">${c.en}</div>
           <div class="card-ja">${c.ja}</div>
+          <div class="card-en">${c.en}</div>
         </div>
-        <span class="card-toggle">▼</span>
+        <span class="card-toggle">+</span>
       </div>
-      <div class="card-desc">${c.desc}<br><span style="color:#4f6ef7;font-size:0.78rem;">${c.example}</span></div>
+      <div class="card-desc">${c.desc}<span class="card-example">${c.example}</span></div>
       <div class="card-prompts">
         ${c.questions.map((q, qi) => {
           const label = formatQ(q);
