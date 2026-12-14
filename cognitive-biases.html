@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>認知バイアス</title>
+<style>
+  :root {
+    --bg: #f7f5f1;
+    --surface: #fffefb;
+    --line: #e5e0d7;
+    --line-strong: #d3ccc0;
+    --ink: #2e2c29;
+    --sub: #67625a;
+    --mute: #9d978d;
+    --accent: #5b7083;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ────── ヘッダー ────── */
+  header {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 72px 24px 32px;
+  }
+  header .eyebrow {
+    margin: 0 0 12px;
+    font-size: 0.7rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+  header h1 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+  header .lead {
+    margin: 12px 0 0;
+    font-size: 0.9rem;
+    color: var(--sub);
+    letter-spacing: 0.04em;
+  }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px 96px; }
+
+  /* ────── 説明 ────── */
+  .intro {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 28px 0;
+    margin-bottom: 36px;
+    font-size: 0.9rem;
+    line-height: 2;
+    color: #4a463f;
+  }
+  .intro p { margin: 0 0 10px; }
+  .intro p:last-child { margin-bottom: 0; }
+  .intro strong { font-weight: 600; color: var(--ink); }
+  .caution-inline { color: #9a7b3c; }
+
+  /* ────── 操作 ────── */
+  .controls { margin-bottom: 48px; }
+  .controls input[type="search"] {
+    width: 100%;
+    padding: 12px 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.92rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .controls input[type="search"]::placeholder { color: var(--mute); }
+  .controls input[type="search"]:focus { border-color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--sub);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .chip:hover { border-color: var(--line-strong); color: var(--ink); }
+  .chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+  .chip .count { color: var(--mute); font-size: 0.7rem; }
+  .chip.active .count { color: #bdb7ad; }
+  .control-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    font-size: 0.76rem;
+    color: var(--mute);
+    letter-spacing: 0.03em;
+  }
+  .control-row button {
+    background: none;
+    border: none;
+    color: var(--sub);
+    font-size: 0.76rem;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    padding: 4px 0 4px 16px;
+  }
+  .control-row button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ────── カテゴリ見出し ────── */
+  .cat-block { margin-bottom: 56px; }
+  .cat-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 6px;
+  }
+  .cat-head .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
+  .cat-head h2 { margin: 0; font-size: 1.1rem; font-weight: 500; letter-spacing: 0.06em; }
+  .cat-head span.n { font-size: 0.72rem; color: var(--mute); letter-spacing: 0.08em; }
+  .cat-desc { font-size: 0.82rem; color: var(--sub); margin: 0 0 20px 19px; line-height: 1.8; }
+
+  /* ────── カード ────── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .card:hover, .card.open { border-color: var(--line-strong); }
+  .card-header { padding: 20px 20px 18px; cursor: pointer; user-select: none; }
+  .card-top { display: flex; align-items: flex-start; gap: 12px; }
+  .card-no {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    color: var(--mute);
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    padding-top: 4px;
+  }
+  .card-no::before {
+    content: "";
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--c);
+  }
+  .card-title { flex: 1; min-width: 0; }
+  .card-ja { font-size: 1rem; font-weight: 600; line-height: 1.5; letter-spacing: 0.02em; }
+  .card-en { font-size: 0.72rem; color: var(--mute); margin-top: 2px; letter-spacing: 0.02em; }
+  .card-toggle {
+    color: var(--mute);
+    font-size: 1.1rem;
+    font-weight: 300;
+    line-height: 1;
+    padding-top: 2px;
+    transition: transform 0.25s, color 0.2s;
+  }
+  .card:hover .card-toggle { color: var(--ink); }
+  .card.open .card-toggle { transform: rotate(45deg); }
+  .card-summary { font-size: 0.86rem; color: #45413b; line-height: 1.8; margin: 12px 0 0; }
+  .tag-caution {
+    display: inline-block;
+    font-size: 0.68rem;
+    color: #9a7b3c;
+    border: 1px solid #e6d6b2;
+    border-radius: 999px;
+    padding: 1px 10px;
+    margin-top: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  .card-body {
+    display: none;
+    margin: 0 20px;
+    padding: 4px 0 20px;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #4a463f;
+    border-top: 1px solid var(--line);
+  }
+  .card.open .card-body { display: block; }
+  .card-body h3 {
+    font-size: 0.66rem;
+    color: var(--mute);
+    letter-spacing: 0.18em;
+    margin: 16px 0 6px;
+    font-weight: 500;
+  }
+  .card-body p { margin: 0; }
+  .card-body .sources { margin: 0; padding-left: 1.1em; font-size: 0.76rem; color: var(--sub); line-height: 1.7; }
+  .card-body .sources li { margin: 4px 0; }
+  .card-body .note {
+    background: #f5efe2;
+    padding: 10px 12px;
+    font-size: 0.78rem;
+    color: #6b5427;
+    border-radius: 4px;
+  }
+  .card-body .example {
+    background: #eef1f2;
+    padding: 10px 12px;
+    border-radius: 4px;
+  }
+
+  .empty { text-align: center; color: var(--mute); padding: 48px 0; font-size: 0.88rem; }
+
+  /* ────── 参考文献 ────── */
+  .refs { border-top: 1px solid var(--line); padding-top: 36px; margin-top: 24px; }
+  .refs h2 { font-size: 1.05rem; font-weight: 500; letter-spacing: 0.06em; margin: 0 0 16px; }
+  .refs ul { margin: 0; padding-left: 1.2em; font-size: 0.8rem; line-height: 1.8; color: var(--sub); }
+  .refs li { margin: 6px 0; }
+  .refs .small { font-size: 0.76rem; color: var(--mute); margin-top: 20px; line-height: 1.8; }
+
+  em { font-style: italic; }
+
+  @media (max-width: 600px) {
+    header { padding: 48px 20px 24px; }
+    header h1 { font-size: 1.6rem; }
+    .container { padding: 0 20px 72px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Cognitive Biases</p>
+  <h1>認知バイアス</h1>
+  <p class="lead">身近な場面でよく出会うものから、いくつかを抜き出して</p>
+</header>
+
+<div class="container">
+
+  <div class="intro">
+    <p><strong>認知バイアス</strong>とは、判断や意思決定が、論理・確率・統計の基準から<strong>一定の方向に系統的にずれる</strong>傾向のことです。多くは、少ない労力で素早く判断するための「経験則（ヒューリスティック）」の副作用として生じると考えられています（Tversky &amp; Kahneman, 1974）。</p>
+    <p>数え方や分け方は資料によってさまざまで、100を超える名前が挙げられることもあります。ここではその中から、<strong>日常や職場でよく出会うもの</strong>を中心にいくつかを抜き出し、「どんな場面で起きるか」ごとに並べました。</p>
+    <p>考え方としての「認知バイアス」が広まったのは、1970年代の Tversky と Kahneman による「ヒューリスティックとバイアス」研究からです。ただし、ハロー効果（1920年）や同調（1950年代）のように、それ以前から知られていた現象も含まれています。</p>
+    <p>ヒューリスティックは多くの場面で役に立つ近道でもあり（Gigerenzer et al., 1999）、バイアスを知る目的は「直感を捨てること」ではなく、<strong>ずれやすい場面に気付いて立ち止まれるようになること</strong>です。</p>
+    <p>カードをクリックすると、説明と出典（原典となった論文など）が表示されます。<span class="caution-inline">異論あり</span> の項目は、効果の大きさや解釈に議論があるものです。</p>
+  </div>
+
+  <div class="controls">
+    <input type="search" id="search" placeholder="キーワードで絞り込み（例：アンカリング、記憶、人事、Kahneman）">
+    <div class="chips" id="chips"></div>
+    <div class="control-row">
+      <span id="hit-count"></span>
+      <span>
+        <button type="button" onclick="setAllOpen(true)">すべて開く</button>
+        <button type="button" onclick="setAllOpen(false)">すべて閉じる</button>
+      </span>
+    </div>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="refs">
+    <h2>参考文献・入門書</h2>
+    <ul>
+      <li>Tversky, A., &amp; Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. <em>Science, 185</em>(4157), 1124–1131.</li>
+      <li>Kahneman, D. (2011). <em>Thinking, Fast and Slow</em>. Farrar, Straus and Giroux.（邦訳：ダニエル・カーネマン『ファスト＆スロー』村井章子訳, 早川書房, 2012）</li>
+      <li>Gilovich, T., Griffin, D., &amp; Kahneman, D. (Eds.). (2002). <em>Heuristics and Biases: The Psychology of Intuitive Judgment</em>. Cambridge University Press.</li>
+      <li>Thaler, R. H., &amp; Sunstein, C. R. (2008). <em>Nudge: Improving Decisions about Health, Wealth, and Happiness</em>. Yale University Press.（邦訳：『実践 行動経済学』遠藤真美訳, 日経BP, 2009）</li>
+      <li>Gigerenzer, G., Todd, P. M., &amp; the ABC Research Group. (1999). <em>Simple Heuristics That Make Us Smart</em>. Oxford University Press.</li>
+      <li>Open Science Collaboration. (2015). Estimating the reproducibility of psychological science. <em>Science, 349</em>(6251), aac4716.</li>
+    </ul>
+    <p class="small">※ 心理学の研究結果には、追試で効果が小さくなったり再現されなかったりするものもあります（Open Science Collaboration, 2015）。ここに挙げたバイアスは広く知られたものですが、原典の数値は「その実験での結果」として読むのが安全です。</p>
+  </div>
+
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+// カテゴリ
+// ─────────────────────────────────────────────
+const CATEGORIES = [
+  { key: "social",    name: "人を見るとき", color: "#9089ab",
+    desc: "他人の行動の解釈や、集団の中での判断に関するもの。採用や評価など、人事の場面にも深く関係します。" },
+  { key: "info",      name: "情報を集める・解釈するとき", color: "#7f9c86",
+    desc: "どの情報に目を向け、どう解釈するかの段階で生じるもの。" },
+  { key: "decision",  name: "選ぶとき・決めるとき", color: "#c4906f",
+    desc: "損得の感じ方や時間の捉え方によって、選択が合理的な基準からずれるもの。行動経済学の中心的なテーマです。" },
+  { key: "self",      name: "自分を評価するとき", color: "#b88d97",
+    desc: "自分の能力・将来・知識の見積もりに関するもの。" },
+  { key: "memory",    name: "思い出すとき", color: "#b5a06a",
+    desc: "何がどう記憶に残るか、記憶がどう書き換わるかに関するもの。" },
+  { key: "heuristic", name: "数や確率を見積もるとき", color: "#6b88a3",
+    desc: "数量や確率を見積もるとき、手軽な手がかり（ヒューリスティック）に頼ることで生じるもの。「認知バイアス」という考え方の出発点になった、Tversky と Kahneman の研究に由来する項目が中心です。" }
+];
+
+// ─────────────────────────────────────────────
+// バイアス（抜粋）
+//   summary : 一言でいうと
+//   desc    : 概要
+//   sources : 出典（原典・代表的な文献）
+//   caution : 異論・注意点（任意）
+//   example : 具体例（今後追加予定。入れると「具体例」欄が表示される）
+// ─────────────────────────────────────────────
+const BIASES = [
+  // ── 人を見るとき ──
+  { cat: "social", ja: "ハロー効果", en: "Halo effect",
+    summary: "目立つ一つの特徴が、ほかの特徴の評価にまで影響してしまう。",
+    desc: "Thorndike は、軍の上官による部下の評価で、知性・体格・リーダーシップなど本来は別々のはずの評価項目どうしが強く相関していることを指摘しました。人事評価や採用面接で特に注意が必要とされます。",
+    sources: ["Thorndike, E. L. (1920). A constant error in psychological ratings. <em>Journal of Applied Psychology, 4</em>(1), 25–29."] },
+
+  { cat: "social", ja: "同調（バンドワゴン効果）", en: "Conformity / Bandwagon effect",
+    summary: "多数派の意見や行動に、自分の判断を合わせてしまう。",
+    desc: "Asch の線分の長さを比べる実験では、周囲のサクラ全員が明らかに誤った答えを言うと、参加者の回答の約3分の1がそれに同調しました。",
+    sources: ["Asch, S. E. (1956). Studies of independence and conformity: I. A minority of one against a unanimous majority. <em>Psychological Monographs: General and Applied, 70</em>(9), 1–70."] },
+
+  { cat: "social", ja: "根本的な帰属の誤り", en: "Fundamental attribution error",
+    summary: "他人の行動の原因を、状況よりもその人の性格や能力に求めがち。",
+    desc: "Jones と Harris の実験では、エッセイの立場が書き手に指定されたものだと知らされていても、参加者はその内容を書き手の本心だと見なす傾向がありました。Ross はこの傾向を「根本的な帰属の誤り」と名付けました。",
+    sources: ["Jones, E. E., & Harris, V. A. (1967). The attribution of attitudes. <em>Journal of Experimental Social Psychology, 3</em>(1), 1–24.",
+              "Ross, L. (1977). The intuitive psychologist and his shortcomings: Distortions in the attribution process. <em>Advances in Experimental Social Psychology, 10</em>, 173–220."] },
+
+  { cat: "social", ja: "内集団バイアス", en: "In-group bias",
+    summary: "自分が属する集団（内集団）のメンバーを、そうでない人より好意的に扱う。",
+    desc: "Tajfel らの「最小条件集団」実験では、絵画の好みといった些細な基準でグループ分けされただけでも、参加者は自分のグループのメンバーに多くの報酬を配分しました。",
+    sources: ["Tajfel, H., Billig, M. G., Bundy, R. P., & Flament, C. (1971). Social categorization and intergroup behaviour. <em>European Journal of Social Psychology, 1</em>(2), 149–178."] },
+
+  { cat: "social", ja: "偽の合意効果", en: "False consensus effect",
+    summary: "自分の意見や行動は、他人にも広く共有されていると思い込む。",
+    desc: "Ross らの実験では、「宣伝用の看板を体の前後に下げて学内を歩く」依頼を引き受けた人は他の人も引き受けるだろうと予想し、断った人は他の人も断るだろうと予想しました。",
+    sources: ["Ross, L., Greene, D., & House, P. (1977). The \"false consensus effect\": An egocentric bias in social perception and attribution processes. <em>Journal of Experimental Social Psychology, 13</em>(3), 279–301."] },
+
+  // ── 情報を集める・解釈するとき ──
+  { cat: "info", ja: "確証バイアス", en: "Confirmation bias",
+    summary: "自分の仮説や信念を支持する情報ばかり探し、重視してしまう。",
+    desc: "反証となる情報を探さない・軽視する・都合よく解釈する、といった形で現れます。Wason の「2-4-6課題」では、参加者は自分の仮説に合う例ばかりを確かめ、誤った規則を正しいと思い込みやすいことが示されました。",
+    sources: ["Wason, P. C. (1960). On the failure to eliminate hypotheses in a conceptual task. <em>Quarterly Journal of Experimental Psychology, 12</em>(3), 129–140.",
+              "Nickerson, R. S. (1998). Confirmation bias: A ubiquitous phenomenon in many guises. <em>Review of General Psychology, 2</em>(2), 175–220."] },
+
+  { cat: "info", ja: "後知恵バイアス", en: "Hindsight bias",
+    summary: "結果を知った後で「最初からそうなると思っていた」と感じてしまう。",
+    desc: "結果を知ることで、「当時その結果をどれくらい予測できたか」の評価が書き換わります。失敗事例の振り返りで、当時の判断者を過度に責めてしまう原因になります。",
+    sources: ["Fischhoff, B. (1975). Hindsight ≠ foresight: The effect of outcome knowledge on judgment under uncertainty. <em>Journal of Experimental Psychology: Human Perception and Performance, 1</em>(3), 288–299."] },
+
+  { cat: "info", ja: "生存者バイアス", en: "Survivorship bias",
+    summary: "生き残った（成功した）事例だけを見て、全体を判断してしまう。",
+    desc: "脱落・失敗した事例はデータに残りにくいため、成功の要因を見誤りやすくなります。第二次世界大戦中、統計学者エイブラハム・ウォールドは、帰還した爆撃機の損傷データから「撃たれても帰還できた箇所」を推定し、帰還できなかった機体の存在を考慮した分析を行いました。",
+    sources: ["Wald, A. (1943). <em>A Method of Estimating Plane Vulnerability Based on Damage of Survivors</em>. Statistical Research Group, Columbia University.（1980年に Center for Naval Analyses より CRC 432 として再刊）",
+              "Mangel, M., & Samaniego, F. J. (1984). Abraham Wald's work on aircraft survivability. <em>Journal of the American Statistical Association, 79</em>(386), 259–267."] },
+
+  { cat: "info", ja: "フレーミング効果", en: "Framing effect",
+    summary: "同じ内容でも、表現の仕方（枠組み）によって選択が変わる。",
+    desc: "「600人中200人が助かる」と「600人中400人が死亡する」は同じ結果ですが、「助かる」と表現するとリスクを避ける選択が、「死亡する」と表現するとリスクを取る選択が多くなりました（「アジアの疾病問題」）。",
+    sources: ["Tversky, A., & Kahneman, D. (1981). The framing of decisions and the psychology of choice. <em>Science, 211</em>(4481), 453–458."] },
+
+  { cat: "info", ja: "錯誤相関", en: "Illusory correlation",
+    summary: "実際には関係がない（または弱い）2つの事柄に、関係があると思い込む。",
+    desc: "もともとの予想に合う組み合わせや、珍しい事柄どうしの組み合わせが記憶に残りやすいことで生じます。少数派の集団についてのステレオタイプが形成される一因とも考えられています。",
+    sources: ["Chapman, L. J. (1967). Illusory correlation in observational report. <em>Journal of Verbal Learning and Verbal Behavior, 6</em>(1), 151–155.",
+              "Hamilton, D. L., & Gifford, R. K. (1976). Illusory correlation in interpersonal perception: A cognitive basis of stereotypic judgments. <em>Journal of Experimental Social Psychology, 12</em>(4), 392–407."] },
+
+  // ── 選ぶとき・決めるとき ──
+  { cat: "decision", ja: "サンクコスト効果（コンコルド効果）", en: "Sunk cost effect",
+    summary: "取り戻せない過去の投資を理由に、やめるべきことを続けてしまう。",
+    desc: "本来は「これからの損得」だけで判断すべきところ、「ここまで投資したのだから」と撤退できなくなります。英仏の超音速旅客機の事例から「コンコルド効果」とも呼ばれます。Arkes と Blumer の実験では、劇場のシーズンチケットを正規料金で買った人は、割引価格で買った人よりも（シーズン前半に）多く観劇しました。",
+    sources: ["Arkes, H. R., & Blumer, C. (1985). The psychology of sunk cost. <em>Organizational Behavior and Human Decision Processes, 35</em>(1), 124–140."] },
+
+  { cat: "decision", ja: "現状維持バイアス", en: "Status quo bias",
+    summary: "変えるより、今のまま（何もしない選択）を好んでしまう。",
+    desc: "選択肢の中身とは関係なく、「現状」として示された選択肢が選ばれやすくなります。初期設定（デフォルト）がそのまま使われ続ける現象とも関係が深く、臓器提供の意思表示の方式（オプトイン／オプトアウト）で同意率が大きく異なることが知られています。",
+    sources: ["Samuelson, W., & Zeckhauser, R. (1988). Status quo bias in decision making. <em>Journal of Risk and Uncertainty, 1</em>(1), 7–59.",
+              "Johnson, E. J., & Goldstein, D. (2003). Do defaults save lives? <em>Science, 302</em>(5649), 1338–1339."] },
+
+  { cat: "decision", ja: "損失回避", en: "Loss aversion",
+    summary: "同じ金額なら、得をする喜びより損をする痛みの方を大きく感じる。",
+    desc: "プロスペクト理論の中心となる考え方です。人は損得を「基準点からの変化」として評価し、損失の側の感じ方は利得の側より急になります。損を確定させたくないために、不利な状況でも手を引けない行動などを説明します。",
+    sources: ["Kahneman, D., & Tversky, A. (1979). Prospect theory: An analysis of decision under risk. <em>Econometrica, 47</em>(2), 263–291.",
+              "Tversky, A., & Kahneman, D. (1991). Loss aversion in riskless choice: A reference-dependent model. <em>Quarterly Journal of Economics, 106</em>(4), 1039–1061."],
+    caution: "損失回避がどの程度一般的に成り立つか、その大きさについては議論があります（例：Gal, D., & Rucker, D. D. (2018). The loss of loss aversion: Will it loom larger than its gain? <em>Journal of Consumer Psychology, 28</em>(3), 497–516）。" },
+
+  { cat: "decision", ja: "現在バイアス（双曲割引）", en: "Present bias / Hyperbolic discounting",
+    summary: "将来の大きな利益より、目の前の小さな利益を優先してしまう。",
+    desc: "時間が近いほど「待つこと」を強く嫌うため、「今日は楽をして明日から頑張る」という計画が繰り返し先送りされます。先延ばしや貯蓄不足、ダイエットの挫折などの説明に用いられます。",
+    sources: ["Laibson, D. (1997). Golden eggs and hyperbolic discounting. <em>Quarterly Journal of Economics, 112</em>(2), 443–477.",
+              "O'Donoghue, T., & Rabin, M. (1999). Doing it now or later. <em>American Economic Review, 89</em>(1), 103–124."] },
+
+  { cat: "decision", ja: "計画錯誤", en: "Planning fallacy",
+    summary: "作業にかかる時間やコストを、過去の経験に反して楽観的に見積もってしまう。",
+    desc: "自分の計画の具体的な筋書き（内部の視点）に注目し、似た案件の実績（外部の視点）を参照しないことで生じます。Buehler らの研究では、学生の卒業論文の完成は予測（平均約34日）より大幅に遅れました（実際は平均約56日）。",
+    sources: ["Kahneman, D., & Tversky, A. (1979). Intuitive prediction: Biases and corrective procedures. <em>TIMS Studies in Management Science, 12</em>, 313–327.",
+              "Buehler, R., Griffin, D., & Ross, M. (1994). Exploring the \"planning fallacy\": Why people underestimate their task completion times. <em>Journal of Personality and Social Psychology, 67</em>(3), 366–381."] },
+
+  { cat: "decision", ja: "おとり効果", en: "Decoy effect (Asymmetric dominance)",
+    summary: "明らかに見劣りする選択肢（おとり）が加わると、特定の選択肢が選ばれやすくなる。",
+    desc: "選択肢Aよりすべての点で劣るが、選択肢Bとは比べにくい「おとり」を加えると、Aを選ぶ人が増えます（非対称優位効果）。価格プランやメニューの設計でよく見られます。",
+    sources: ["Huber, J., Payne, J. W., & Puto, C. (1982). Adding asymmetrically dominated alternatives: Violations of regularity and the similarity hypothesis. <em>Journal of Consumer Research, 9</em>(1), 90–98."] },
+
+  { cat: "decision", ja: "保有効果", en: "Endowment effect",
+    summary: "自分が持っているものを、持っていないときより高く評価してしまう。",
+    desc: "マグカップを使った実験では、マグカップをもらった人が手放すときに求める価格が、持っていない人が払ってもよいと考える価格のおおむね2倍以上になりました。損失回避との関連が指摘されています。",
+    sources: ["Thaler, R. (1980). Toward a positive theory of consumer choice. <em>Journal of Economic Behavior & Organization, 1</em>(1), 39–60.",
+              "Kahneman, D., Knetsch, J. L., & Thaler, R. H. (1990). Experimental tests of the endowment effect and the Coase theorem. <em>Journal of Political Economy, 98</em>(6), 1325–1348."],
+    caution: "実験の手続きを工夫すると差が小さくなる、という報告もあります（Plott, C. R., & Zeiler, K. (2005). <em>American Economic Review, 95</em>(3), 530–545）。" },
+
+  // ── 自分を評価するとき ──
+  { cat: "self", ja: "平均以上効果（過信）", en: "Better-than-average effect / Overconfidence",
+    summary: "自分の能力や性質を「平均より上」と評価してしまう。",
+    desc: "Svenson の調査では、米国の学生の約9割が、自分の運転技能は（調査参加者の）平均以上だと評価しました。全員が平均以上ということは統計的にありえません。",
+    sources: ["Svenson, O. (1981). Are we all less risky and more skillful than our fellow drivers? <em>Acta Psychologica, 47</em>(2), 143–148."] },
+
+  { cat: "self", ja: "楽観バイアス", en: "Optimism bias",
+    summary: "自分には悪いことは起こりにくく、良いことは起こりやすいと考えてしまう。",
+    desc: "Weinstein の研究では、大学生は、自分が良い出来事を経験する可能性を他の学生より高く、悪い出来事を経験する可能性を低く見積もりました。",
+    sources: ["Weinstein, N. D. (1980). Unrealistic optimism about future life events. <em>Journal of Personality and Social Psychology, 39</em>(5), 806–820."] },
+
+  { cat: "self", ja: "自己奉仕バイアス", en: "Self-serving bias",
+    summary: "成功は自分のおかげ、失敗は状況や他人のせいと考えがち。",
+    desc: "自尊心を守ろうとする動機による説明と、「期待どおりの結果は自分に、予想外の結果は外部に原因を求めやすい」といった認知的な要因による説明があり、Miller と Ross がその論点を整理しました。",
+    sources: ["Miller, D. T., & Ross, M. (1975). Self-serving biases in the attribution of causality: Fact or fiction? <em>Psychological Bulletin, 82</em>(2), 213–225."] },
+
+  { cat: "self", ja: "知識の呪い", en: "Curse of knowledge",
+    summary: "知っている人は、知らない人の立場で考えることが難しくなる。",
+    desc: "情報を持っている側は、持っていない側の判断を予測するときに、自分の知識を差し引いて考えることができません。専門家の説明やマニュアルが初心者にとって分かりにくくなる原因になります。",
+    sources: ["Camerer, C., Loewenstein, G., & Weber, M. (1989). The curse of knowledge in economic settings: An experimental analysis. <em>Journal of Political Economy, 97</em>(5), 1232–1254."] },
+
+  { cat: "self", ja: "ダニング＝クルーガー効果", en: "Dunning–Kruger effect",
+    summary: "能力が低い人ほど、自分の能力を過大に評価しやすい。",
+    desc: "ユーモア・論理的推論・文法のテストで、成績下位の人は自分の成績を大きく過大評価し、上位の人はやや過小評価しました。能力が低いと、自分の誤りに気付くための能力（メタ認知）も不足するため、と説明されています。",
+    sources: ["Kruger, J., & Dunning, D. (1999). Unskilled and unaware of it: How difficulties in recognizing one's own incompetence lead to inflated self-assessments. <em>Journal of Personality and Social Psychology, 77</em>(6), 1121–1134."],
+    caution: "結果の一部は平均への回帰などの統計的な現象で説明できる、という批判があります（例：Gignac, G. E., & Zajenkowski, M. (2020). <em>Intelligence, 80</em>, 101449）。また、ネットでよく見る「馬鹿の山」の曲線グラフは原論文に載っているものではありません。" },
+
+  { cat: "self", ja: "バイアスの盲点", en: "Bias blind spot",
+    summary: "他人のバイアスには気付くのに、自分は偏っていないと考えてしまう。",
+    desc: "Pronin らの研究では、人々はさまざまなバイアスについて、自分は平均的な他者よりも影響を受けにくいと評価しました。バイアスを学ぶときに、いちばん意識しておきたい傾向の一つです。",
+    sources: ["Pronin, E., Lin, D. Y., & Ross, L. (2002). The bias blind spot: Perceptions of bias in self versus others. <em>Personality and Social Psychology Bulletin, 28</em>(3), 369–381."] },
+
+  // ── 思い出すとき ──
+  { cat: "memory", ja: "系列位置効果（初頭効果・親近効果）", en: "Serial position effect (Primacy / Recency)",
+    summary: "並んだ情報のうち、最初と最後のものが記憶に残りやすい。",
+    desc: "単語リストを覚えて思い出す実験で、最初の方（初頭効果）と最後の方（親近効果）の単語がよく思い出されることが示されました。人事評価では、評価期間の終わり頃の出来事が評価に強く影響する「期末誤差（直近効果）」として知られています。",
+    sources: ["Murdock, B. B., Jr. (1962). The serial position effect of free recall. <em>Journal of Experimental Psychology, 64</em>(5), 482–488."] },
+
+  { cat: "memory", ja: "ピーク・エンドの法則", en: "Peak–end rule",
+    summary: "経験の記憶は、最も強烈な瞬間（ピーク）と最後（エンド）の印象で決まりやすい。",
+    desc: "冷たい水に手を浸す実験では、60秒の苦痛のあとに、水温を少しだけ上げた30秒を加えた「長い方」の試行が、もう一度やるなら好まれました。経験の長さは、記憶上の評価にあまり反映されません（持続時間の無視）。",
+    sources: ["Kahneman, D., Fredrickson, B. L., Schreiber, C. A., & Redelmeier, D. A. (1993). When more pain is preferred to less: Adding a better end. <em>Psychological Science, 4</em>(6), 401–405."] },
+
+  { cat: "memory", ja: "単純接触効果", en: "Mere exposure effect",
+    summary: "繰り返し接するだけで、その対象への好感が高まる。",
+    desc: "Zajonc の実験では、意味の分からない単語や漢字のような文字、人の顔写真について、見せた回数が多いものほど好意的に評価されました。",
+    sources: ["Zajonc, R. B. (1968). Attitudinal effects of mere exposure. <em>Journal of Personality and Social Psychology, 9</em>(2, Pt.2), 1–27."] },
+
+  { cat: "memory", ja: "誤情報効果", en: "Misinformation effect",
+    summary: "出来事のあとに与えられた情報によって、記憶そのものが変わってしまう。",
+    desc: "Loftus と Palmer の実験では、交通事故の映像を見たあと「激突した（smashed）とき」と質問された人は「ぶつかった（hit）とき」と質問された人より速度を高く見積もり、1週間後には実際にはなかった割れたガラスを「見た」と答える人も多くなりました。",
+    sources: ["Loftus, E. F., & Palmer, J. C. (1974). Reconstruction of automobile destruction: An example of the interaction between language and memory. <em>Journal of Verbal Learning and Verbal Behavior, 13</em>(5), 585–589."] },
+
+  // ── 数や確率を見積もるとき ──
+  { cat: "heuristic", ja: "アンカリング効果", en: "Anchoring effect",
+    summary: "最初に示された数値（アンカー）に、その後の見積もりが引きずられる。",
+    desc: "最初の数値を起点に調整しようとしますが、その調整が不十分になりやすいことで生じます。無関係な数値でも影響します。Tversky と Kahneman の実験では、ルーレットで出た数字が「国連加盟国に占めるアフリカ諸国の割合」の推定値に影響しました。",
+    sources: ["Tversky, A., & Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. <em>Science, 185</em>(4157), 1124–1131."] },
+
+  { cat: "heuristic", ja: "利用可能性ヒューリスティック", en: "Availability heuristic",
+    summary: "思い出しやすいものほど、よく起こる・起こりやすいと判断してしまう。",
+    desc: "頭に浮かびやすさ（想起の容易さ）を、実際の頻度や確率の手がかりとして使うことで生じます。報道で目立つ事故や事件のリスクを過大に、目立たないリスクを過小に評価しやすくなります。",
+    sources: ["Tversky, A., & Kahneman, D. (1973). Availability: A heuristic for judging frequency and probability. <em>Cognitive Psychology, 5</em>(2), 207–232."] },
+
+  { cat: "heuristic", ja: "代表性ヒューリスティック", en: "Representativeness heuristic",
+    summary: "「いかにも典型的なイメージに似ているか」で確率を判断してしまう。",
+    desc: "「いかにも〜らしい」という類似性に引っ張られ、母集団の割合（基準率）やサンプルの大きさを考慮しにくくなります。下の「基準率の無視」「連言錯誤」「ギャンブラーの誤謬」の背景にある代表的なヒューリスティックです。",
+    sources: ["Kahneman, D., & Tversky, A. (1972). Subjective probability: A judgment of representativeness. <em>Cognitive Psychology, 3</em>(3), 430–454.",
+              "Tversky, A., & Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. <em>Science, 185</em>(4157), 1124–1131."] },
+
+  { cat: "heuristic", ja: "基準率の無視", en: "Base rate neglect",
+    summary: "個別の情報に注目し、もともとの割合（基準率）を軽視してしまう。",
+    desc: "「この人物はエンジニアか弁護士か」を判断させる実験で、人物描写の印象が重視され、集団内の人数比はほとんど考慮されないことが示されました。検査で陽性が出たときの実際の確率を見積もる場面などで問題になります。",
+    sources: ["Kahneman, D., & Tversky, A. (1973). On the psychology of prediction. <em>Psychological Review, 80</em>(4), 237–251.",
+              "Bar-Hillel, M. (1980). The base-rate fallacy in probability judgments. <em>Acta Psychologica, 44</em>(3), 211–233."] },
+
+  { cat: "heuristic", ja: "連言錯誤（リンダ問題）", en: "Conjunction fallacy",
+    summary: "「AかつB」を、「A」だけの場合より起こりやすいと判断してしまう。",
+    desc: "論理的には、複数の条件が重なる事象の確率は、単独の事象の確率を超えません。しかし具体的でもっともらしい筋書きほど確からしく感じられます。人物描写を読んだ後、「銀行員」より「銀行員でフェミニスト運動に参加している」方が確率が高いと答えてしまう「リンダ問題」で有名です。",
+    sources: ["Tversky, A., & Kahneman, D. (1983). Extensional versus intuitive reasoning: The conjunction fallacy in probability judgment. <em>Psychological Review, 90</em>(4), 293–315."] },
+
+  { cat: "heuristic", ja: "ギャンブラーの誤謬", en: "Gambler's fallacy",
+    summary: "独立した出来事なのに「そろそろ逆が出るはず」と考えてしまう。",
+    desc: "コイン投げで表が続くと次は裏が出やすいと感じるなど、少ない回数の中でも確率どおりのバランスが成り立つはずだと思い込む傾向です。Tversky と Kahneman はこれを「少数の法則」への信念と呼びました。",
+    sources: ["Tversky, A., & Kahneman, D. (1971). Belief in the law of small numbers. <em>Psychological Bulletin, 76</em>(2), 105–110."] }
+];
+
+// ─────────────────────────────────────────────
+// 描画
+// ─────────────────────────────────────────────
+let activeCat = "all";
+const openSet = new Set();
+
+BIASES.forEach((b, i) => { b.no = i + 1; });
+
+function plain(html) {
+  return html.replace(/<[^>]+>/g, "");
+}
+
+function matches(b, q) {
+  if (!q) return true;
+  const cat = CATEGORIES.find(c => c.key === b.cat);
+  const hay = [b.ja, b.en, b.summary, b.desc, b.caution || "", b.example || "", cat.name, ...b.sources]
+    .map(plain).join(" ").toLowerCase();
+  return q.toLowerCase().split(/\s+/).filter(Boolean).every(t => hay.includes(t));
+}
+
+function renderChips() {
+  const chips = document.getElementById("chips");
+  const all = [{ key: "all", name: "すべて", color: "#2e2c29" }, ...CATEGORIES];
+  chips.innerHTML = all.map(c => {
+    const active = activeCat === c.key;
+    const dot = c.key === "all" ? "" : '<span class="dot"></span>';
+    return `<button type="button" class="chip${active ? " active" : ""}" style="--c:${c.color}" data-key="${c.key}">${dot}${c.name}</button>`;
+  }).join("");
+  chips.querySelectorAll(".chip").forEach(el => {
+    el.addEventListener("click", () => { activeCat = el.dataset.key; renderChips(); renderList(); });
+  });
+}
+
+function cardHtml(b, color) {
+  const open = openSet.has(b.no);
+  return `
+  <div class="card${open ? " open" : ""}" style="--c:${color}" data-no="${b.no}">
+    <div class="card-header" onclick="toggleCard(${b.no})">
+      <div class="card-top">
+        <div class="card-no">${String(b.no).padStart(2, "0")}</div>
+        <div class="card-title">
+          <div class="card-ja">${b.ja}</div>
+          <div class="card-en">${b.en}</div>
+        </div>
+        <span class="card-toggle">+</span>
+      </div>
+      <p class="card-summary">${b.summary}</p>
+      ${b.caution ? '<span class="tag-caution">異論あり</span>' : ""}
+    </div>
+    <div class="card-body">
+      <h3>概要</h3>
+      <p>${b.desc}</p>
+      ${b.example ? `<h3>具体例</h3><div class="example">${b.example}</div>` : ""}
+      ${b.caution ? `<h3>注意・異論</h3><div class="note">${b.caution}</div>` : ""}
+      <h3>出典</h3>
+      <ul class="sources">${b.sources.map(s => `<li>${s}</li>`).join("")}</ul>
+    </div>
+  </div>`;
+}
+
+function renderList() {
+  const q = document.getElementById("search").value.trim();
+  const list = document.getElementById("list");
+  let total = 0;
+  const html = CATEGORIES
+    .filter(c => activeCat === "all" || activeCat === c.key)
+    .map(c => {
+      const items = BIASES.filter(b => b.cat === c.key && matches(b, q));
+      if (!items.length) return "";
+      total += items.length;
+      return `
+      <section class="cat-block">
+        <div class="cat-head" style="--c:${c.color}"><span class="dot"></span><h2>${c.name}</h2></div>
+        <p class="cat-desc">${c.desc}</p>
+        <div class="grid">${items.map(b => cardHtml(b, c.color)).join("")}</div>
+      </section>`;
+    }).join("");
+  list.innerHTML = html || '<p class="empty">該当するバイアスがありません</p>';
+  document.getElementById("hit-count").textContent = q ? `${total} 件が該当` : "";
+}
+
+function toggleCard(no) {
+  if (openSet.has(no)) openSet.delete(no); else openSet.add(no);
+  const el = document.querySelector(`.card[data-no="${no}"]`);
+  if (el) el.classList.toggle("open");
+}
+
+function setAllOpen(open) {
+  document.querySelectorAll(".card").forEach(el => {
+    const no = Number(el.dataset.no);
+    if (open) openSet.add(no); else openSet.delete(no);
+    el.classList.toggle("open", open);
+  });
+}
+
+document.getElementById("search").addEventListener("input", renderList);
+renderChips();
+renderList();
+</script>
+</body>
+</html>
