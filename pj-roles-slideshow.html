@@ -119,6 +119,7 @@
   }
   .card:hover { box-shadow: 0 10px 30px rgba(15, 32, 62, 0.12); transform: translateY(-2px); }
 
+  .meta { display: none; }
   .card-head { display: flex; align-items: center; gap: 18px; height: 46px; }
   .role { font-size: 38px; font-weight: 700; letter-spacing: 0.04em; }
   .chip {
@@ -214,6 +215,16 @@
     .colhead, .rowhead { display: none; }
     .card { padding: 14px 16px; }
     .row2 { margin-top: 0; }
+    .meta {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate);
+      letter-spacing: 0.05em;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--lightgray);
+    }
     .card-head { height: auto; gap: 10px; }
     .role { font-size: 20px; }
     .chip { font-size: 12px; padding: 2px 10px 3px; }
@@ -243,6 +254,7 @@
       <div class="rowhead row2" style="grid-column:1">中身を<br>担う</div>
 
       <section class="card row1" style="grid-column:2">
+        <p class="meta">技術側 ／ 全体を統制する</p>
         <div class="card-head"><h2 class="role">アーキ</h2><span class="chip arch">どう組むか</span></div>
         <p class="lead">全体の構造と技術方針を決め、ぶれずに保つ</p>
         <div class="acts">
@@ -257,6 +269,7 @@
       </section>
 
       <section class="card row1" style="grid-column:3">
+        <p class="meta">業務・進行側 ／ 全体を統制する</p>
         <div class="card-head"><h2 class="role">PM</h2><span class="chip pm">どう進めるか</span></div>
         <p class="lead">計画・体制・進め方を決め、QCDを守り切る</p>
         <div class="acts">
@@ -271,6 +284,7 @@
       </section>
 
       <section class="card row2" style="grid-column:2">
+        <p class="meta">技術側 ／ 中身を担う</p>
         <div class="card-head"><h2 class="role">実装者</h2><span class="chip dev">どう書くか</span></div>
         <p class="lead">担当機能を自分の手でつくり、壊れず動かす</p>
         <div class="acts">
@@ -285,6 +299,7 @@
       </section>
 
       <section class="card row2" style="grid-column:3">
+        <p class="meta">業務・進行側 ／ 中身を担う</p>
         <div class="card-head"><h2 class="role">業務</h2><span class="chip biz">何をつくるか</span></div>
         <p class="lead">業務の要求を仕様に落とし、仕様の最終判断を握る</p>
         <div class="acts">
