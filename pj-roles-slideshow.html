@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PJの4つのロール</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -19,6 +19,7 @@
     --text:      rgb(52, 62, 80);
     --muted:     rgb(104, 114, 132);
     --slate:     rgb(70, 84, 107);
+    --mono: 'DM Mono', monospace;
     --sans: 'Noto Sans JP', sans-serif;
   }
 
@@ -49,39 +50,38 @@
     padding: 0 69px 0 71px;
   }
 
+  /* ラベルとメッセージラインは他のスライド（.slide-label / .slide-title）の書式を
+     1920px キャンバス用に2倍した値 */
   .tab {
     position: absolute;
-    top: 2px;
-    left: 9px;
-    height: 50px;
-    padding: 0 38px;
-    display: flex;
-    align-items: center;
-    background: var(--navy);
+    top: 0;
+    left: 0;
+    font-family: var(--mono);
+    font-size: 18.5px;
+    letter-spacing: 0.14em;
     color: var(--white);
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    border-radius: 6px 22px 0 6px;
+    background: var(--navy);
+    padding: 9px 29px;
+    border-radius: 0 0 12px 0;
+    text-transform: uppercase;
   }
 
   h1 {
     position: absolute;
-    top: 66px;
-    left: 75px;
-    font-size: 58px;
-    font-weight: 900;
-    letter-spacing: 0.04em;
-    line-height: 1.2;
+    top: 86px;
+    left: 71px;
+    font-size: 35px;
+    font-weight: 700;
+    line-height: 1.35;
   }
 
   .grid {
     position: absolute;
-    top: 200px;
+    top: 170px;
     left: 71px;
     display: grid;
     grid-template-columns: 155px 776px 777px;
-    grid-template-rows: 46px 329px 372px;
+    grid-template-rows: 46px 344px 387px;
     column-gap: 36px;
   }
 
@@ -209,8 +209,8 @@
     body { overflow: auto; }
     .viewport { position: static; display: block; }
     .stage { width: auto; height: auto; transform: none !important; padding: 64px 16px 24px; }
-    .tab { font-size: 13px; height: 30px; padding: 0 16px; left: 0; top: 0; border-radius: 0 0 14px 0; }
-    h1 { position: static; font-size: 22px; margin-bottom: 20px; }
+    .tab { font-size: 10px; padding: 5px 14px; }
+    h1 { position: static; font-size: 18px; margin-bottom: 18px; }
     .grid { position: static; display: flex; flex-direction: column; gap: 12px; }
     .colhead, .rowhead { display: none; }
     .card { padding: 14px 16px; }
@@ -243,7 +243,7 @@
 <body>
 <div class="viewport">
   <div class="stage" id="stage">
-    <div class="tab">PJの4つのロール</div>
+    <div class="tab">Roles</div>
     <h1>ロールは「どの問いに責任を持つか」で分ける</h1>
 
     <div class="grid">
