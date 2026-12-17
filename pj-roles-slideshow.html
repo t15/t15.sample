@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PJの4つのロール</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:      rgb(15, 32, 62);
+    --blue:      rgb(28, 122, 172);
+    --white:     rgb(255, 255, 255);
+    --lightgray: rgb(224, 227, 233);
+    --rowhead:   rgb(210, 215, 224);
+    --rule:      rgb(122, 133, 152);
+    --text:      rgb(52, 62, 80);
+    --muted:     rgb(104, 114, 132);
+    --slate:     rgb(70, 84, 107);
+    --mono: 'DM Mono', monospace;
+    --sans: 'Noto Sans JP', sans-serif;
+  }
+
+  html, body { height: 100%; }
+  body {
+    background: var(--lightgray);
+    font-family: var(--sans);
+    color: var(--navy);
+    overflow: hidden;
+  }
+  body.fullscreen-mode { background: #000; }
+
+  /* ── 1920×1080 の固定キャンバスを画面に合わせて拡縮 ── */
+  .viewport {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stage {
+    width: 1920px;
+    height: 1080px;
+    flex-shrink: 0;
+    position: relative;
+    background: var(--lightgray);
+    transform-origin: center center;
+    padding: 0 69px 0 71px;
+  }
+
+  /* ラベルとメッセージラインは他のスライド（.slide-label / .slide-title）の書式を
+     1920px キャンバス用に2倍した値 */
+  .tab {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-family: var(--mono), var(--sans);
+    font-size: 18.5px;
+    letter-spacing: 0.14em;
+    color: var(--white);
+    background: var(--navy);
+    padding: 9px 29px;
+    border-radius: 0 0 12px 0;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    position: absolute;
+    top: 86px;
+    left: 71px;
+    font-size: 35px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .grid {
+    position: absolute;
+    top: 170px;
+    left: 71px;
+    display: grid;
+    grid-template-columns: 155px 776px 777px;
+    grid-template-rows: 46px 344px 387px;
+    column-gap: 36px;
+  }
+
+  .colhead {
+    grid-row: 1;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--slate);
+    letter-spacing: 0.03em;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--rule);
+    height: 43px;
+  }
+  .rowhead {
+    background: var(--rowhead);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+  }
+  .row1 { grid-row: 2; }
+  .row2 { grid-row: 3; margin-top: 43px; }
+
+  .card {
+    background: var(--white);
+    padding: 12px 20px 14px 20px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .card:hover { box-shadow: 0 10px 30px rgba(15, 32, 62, 0.12); transform: translateY(-2px); }
+
+  .meta { display: none; }
+  .card-head { display: flex; align-items: center; gap: 18px; height: 46px; }
+  .role { font-size: 38px; font-weight: 700; letter-spacing: 0.04em; }
+  .chip {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 4px 16px 6px;
+    border-radius: 22px;
+  }
+  .chip.arch { background: rgb(218, 234, 243); color: var(--blue); }
+  .chip.pm   { background: rgb(220, 226, 236); color: var(--slate); }
+  .chip.dev  { background: var(--slate); color: var(--white); }
+  .chip.biz  { background: rgb(240, 231, 218); color: rgb(122, 90, 52); }
+
+  .lead {
+    margin-top: 20px;
+    font-size: 26px;
+    color: var(--text);
+    letter-spacing: 0.06em;
+  }
+
+  .acts { display: flex; margin-top: 26px; }
+  .label {
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--blue);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .acts .label { width: 152px; flex-shrink: 0; line-height: 34px; }
+  .acts ul { list-style: none; }
+  .acts li {
+    position: relative;
+    padding-left: 26px;
+    font-size: 25px;
+    line-height: 34px;
+    color: var(--text);
+    letter-spacing: 0.07em;
+  }
+  .acts li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 15px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--navy);
+  }
+
+  .out { margin-top: auto; display: flex; align-items: baseline; gap: 22px; }
+  .out p { font-size: 25px; color: var(--text); letter-spacing: 0.04em; }
+
+  .note {
+    position: absolute;
+    left: 72px;
+    top: 982px;
+    font-size: 22px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── 全画面ボタン ── */
+  .btn-fs {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    z-index: 10;
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font: 500 12px var(--sans);
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    opacity: 0.55;
+    transition: opacity 0.2s, background 0.2s;
+  }
+  .btn-fs:hover { opacity: 1; background: var(--blue); }
+  .btn-fs kbd { font: inherit; margin-left: 6px; padding: 0 4px; border: 1px solid rgba(255,255,255,0.35); border-radius: 3px; }
+  body.fullscreen-mode .btn-fs { opacity: 0; }
+  body.fullscreen-mode .btn-fs:hover { opacity: 0.8; }
+
+  /* ── 狭い画面: 拡縮をやめて縦1列に組み替える ── */
+  @media (max-width: 760px) {
+    body { overflow: auto; }
+    .viewport { position: static; display: block; }
+    .stage { width: auto; height: auto; transform: none !important; padding: 64px 16px 24px; }
+    .tab { font-size: 10px; padding: 5px 14px; }
+    h1 { position: static; font-size: 18px; margin-bottom: 18px; }
+    .grid { position: static; display: flex; flex-direction: column; gap: 12px; }
+    .colhead, .rowhead { display: none; }
+    .card { padding: 14px 16px; }
+    .row2 { margin-top: 0; }
+    .meta {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate);
+      letter-spacing: 0.05em;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--lightgray);
+    }
+    .card-head { height: auto; gap: 10px; }
+    .role { font-size: 20px; }
+    .chip { font-size: 12px; padding: 2px 10px 3px; }
+    .lead { font-size: 14px; margin-top: 8px; }
+    .acts { flex-direction: column; margin-top: 12px; }
+    .acts .label, .out .label { font-size: 13px; line-height: 1.6; width: auto; }
+    .acts li { font-size: 13px; line-height: 1.7; padding-left: 16px; }
+    .acts li::before { width: 6px; height: 6px; top: 9px; }
+    .out { margin-top: 12px; flex-direction: column; gap: 2px; }
+    .out p { font-size: 13px; }
+    .note { position: static; font-size: 12px; margin-top: 16px; }
+    .btn-fs { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="viewport">
+  <div class="stage" id="stage">
+    <div class="tab">PJの4つのロール</div>
+    <h1>ロールは「どの問いに責任を持つか」で分ける</h1>
+
+    <div class="grid">
+      <div class="colhead" style="grid-column:2">技術側（どうつくるか）</div>
+      <div class="colhead" style="grid-column:3">業務・進行側（何を・どう進めるか）</div>
+
+      <div class="rowhead row1" style="grid-column:1">全体を<br>統制する</div>
+      <div class="rowhead row2" style="grid-column:1">中身を<br>担う</div>
+
+      <section class="card row1" style="grid-column:2">
+        <p class="meta">技術側 ／ 全体を統制する</p>
+        <div class="card-head"><h2 class="role">アーキ</h2><span class="chip arch">どう組むか</span></div>
+        <p class="lead">全体の構造と技術方針を決め、ぶれずに保つ</p>
+        <div class="acts">
+          <span class="label">主な活動</span>
+          <ul>
+            <li>方式・技術を選び、「なぜそれか」を説明する</li>
+            <li>設計崩れを早めに見つけ、手戻しさせる</li>
+            <li>機能をまたいだ作りをすり合わせる</li>
+          </ul>
+        </div>
+        <div class="out"><span class="label">主な成果物</span><p>方式設計書・構成図／設計・実装規約</p></div>
+      </section>
+
+      <section class="card row1" style="grid-column:3">
+        <p class="meta">業務・進行側 ／ 全体を統制する</p>
+        <div class="card-head"><h2 class="role">PM</h2><span class="chip pm">どう進めるか</span></div>
+        <p class="lead">計画・体制・進め方を決め、QCDを守り切る</p>
+        <div class="acts">
+          <span class="label">主な活動</span>
+          <ul>
+            <li>遅延タスクを追い回す</li>
+            <li>課題・リスクをあぶり出し、早めに上げる</li>
+            <li>レビューや会議体の「回し方」を決める</li>
+          </ul>
+        </div>
+        <div class="out"><span class="label">主な成果物</span><p>計画書・WBS／課題・リスク管理表／進捗報告</p></div>
+      </section>
+
+      <section class="card row2" style="grid-column:2">
+        <p class="meta">技術側 ／ 中身を担う</p>
+        <div class="card-head"><h2 class="role">実装者</h2><span class="chip dev">どう書くか</span></div>
+        <p class="lead">担当機能を自分の手でつくり、壊れず動かす</p>
+        <div class="acts">
+          <span class="label">主な活動</span>
+          <ul>
+            <li>仕様の行間を読みながら書く</li>
+            <li>詰まったバグを切り分ける</li>
+            <li>動いたあとに「壊してないか」を確かめる</li>
+          </ul>
+        </div>
+        <div class="out"><span class="label">主な成果物</span><p>ソースコード／テストコード・テスト結果</p></div>
+      </section>
+
+      <section class="card row2" style="grid-column:3">
+        <p class="meta">業務・進行側 ／ 中身を担う</p>
+        <div class="card-head"><h2 class="role">業務</h2><span class="chip biz">何をつくるか</span></div>
+        <p class="lead">業務の要求を仕様に落とし、仕様の最終判断を握る</p>
+        <div class="acts">
+          <span class="label">主な活動</span>
+          <ul>
+            <li>業務部門の本当の困りごとを聞き出す</li>
+            <li>要望を「つくれる仕様」に翻訳する</li>
+            <li>開発からの仕様の質問に即答する</li>
+          </ul>
+        </div>
+        <div class="out"><span class="label">主な成果物</span><p>要件定義書・仕様書／仕様Q&amp;A／受入れ基準</p></div>
+      </section>
+    </div>
+
+    <p class="note">※ 1人が1ロールではなく、複数のロールを比重を変えて持つ前提</p>
+  </div>
+</div>
+
+<button class="btn-fs" id="btnFs" aria-label="全画面表示">全画面<kbd>F</kbd></button>
+
+<script>
+  const stage = document.getElementById('stage');
+  const narrow = window.matchMedia('(max-width: 760px)');
+
+  function fit() {
+    if (narrow.matches) { stage.style.transform = ''; return; }
+    const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = `scale(${s})`;
+  }
+  window.addEventListener('resize', fit);
+  narrow.addEventListener('change', fit);
+  document.fonts.ready.then(fit);
+  fit();
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  }
+  document.getElementById('btnFs').addEventListener('click', toggleFullscreen);
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey) toggleFullscreen();
+  });
+  document.addEventListener('fullscreenchange', () => {
+    document.body.classList.toggle('fullscreen-mode', !!document.fullscreenElement);
+    fit();
+  });
+</script>
+</body>
+</html>
