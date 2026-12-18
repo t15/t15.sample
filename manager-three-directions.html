@@ -106,14 +106,14 @@
 <div class="container">
 
 <nav class="toc">
-  <a href="#map">概念図</a><a href="#core">中心：Discipline</a><a href="#down">縦・下り：Breakdown</a><a href="#up">縦・上り：Perform Up</a><a href="#side">横：Throughput Up</a><a href="#base">土台：Relation / Engagement</a>
+  <a href="#map">概念図</a><a href="#core">中心：Discipline</a><a href="#down">上から下へ：Breakdown</a><a href="#up">下：Perform Up</a><a href="#side">横：Throughput Up</a><a href="#base">土台：Relation / Engagement</a>
 </nav>
 
 <section id="map">
   <h2>概念図</h2>
   <p class="desc">各要素を押すと解説に移る。</p>
   <svg viewBox="0 0 760 540" role="img" aria-labelledby="fig-t">
-    <title id="fig-t">概念図。中心にマネージャー（Discipline）。上位者から左を通ってチーム全体へ下りる Breakdown の流れ。チーム全体の下に引いた線から外側を回って上位者へ戻る Perform Up の流れ。右には複数の他チームとの Throughput Up があり、矢印はその先の組織まで続く。全体を Relation / Engagement の土台が囲む。</title>
+    <title id="fig-t">概念図。中心にマネージャー（Discipline）。上位者から左を通ってチーム全体へ下りる Breakdown の流れ。チーム全体の下に引いた線から上へ向かう Perform Up（チームの力の底上げ）。右には複数の他チームとの Throughput Up があり、矢印はその先の組織まで続く。全体を Relation / Engagement の土台が囲む。</title>
     <defs>
       <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b4643c"/></marker>
       <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#fdfdfb"/><line x1="0" y1="0" x2="0" y2="9" stroke="#1b3a5c" stroke-width="2.2" opacity=".35"/></pattern>
@@ -172,9 +172,9 @@
       <text class="tag2" x="146" y="189">チームに実行させる</text>
     </a>
 
-    <!-- Perform Up：チーム全体から上へ -->
+    <!-- Perform Up：チーム全体を下から引き上げる -->
     <a href="#up">
-      <path class="flow" d="M592 480 H96 V44 H336" marker-end="url(#ar)"/>
+      <path class="flow" d="M592 480 H96 V378" marker-end="url(#ar)"/>
       <line class="flow" x1="208" y1="474" x2="208" y2="486"/>
       <line class="flow" x1="592" y1="474" x2="592" y2="486"/>
       <text class="tag" x="112" y="510">Perform Up ↑</text>
@@ -184,8 +184,8 @@
 
   <ul class="key">
     <li><a href="#core"><b>中心</b><span class="en">Discipline</span><span class="t">相反して見える判断を、ぶれない軸で一貫させる</span></a></li>
-    <li><a href="#down"><b>縦・下り</b><span class="en">Breakdown</span><span class="t">上位の意思を噛み砕き、実行させる</span></a></li>
-    <li><a href="#up"><b>縦・上り</b><span class="en">Perform Up</span><span class="t">個人とチームの環境を整え、力を引き上げる</span></a></li>
+    <li><a href="#down"><b>上から下へ</b><span class="en">Breakdown</span><span class="t">上位の意思を噛み砕き、実行させる</span></a></li>
+    <li><a href="#up"><b>下</b><span class="en">Perform Up</span><span class="t">個人とチームの環境を整え、力を引き上げる</span></a></li>
     <li><a href="#side"><b>横</b><span class="en">Throughput Up</span><span class="t">他チームとその先まで、流れをつなぐ</span></a></li>
     <li><a href="#base"><b>土台</b><span class="en">Relation / Engagement</span><span class="t">どの矢印も、信頼と関与で支える</span></a></li>
   </ul>
@@ -218,10 +218,10 @@
     </div>
   </article>
 
-  <!-- 縦・下り -->
+  <!-- 上から下へ -->
   <article class="el" id="down">
     <div class="side">
-      <p class="pos">縦・下り　上位者 → 自分 → チーム</p>
+      <p class="pos">上から下へ　上位者 → 自分 → チーム</p>
       <h3>Breakdown<span class="ja">上位の意思を噛み砕き、実行させる</span></h3>
       <span class="face">上位の意思の代理人</span>
     </div>
@@ -243,10 +243,10 @@
     </div>
   </article>
 
-  <!-- 縦・上り -->
+  <!-- 下 -->
   <article class="el" id="up">
     <div class="side">
-      <p class="pos">縦・上り　チーム → 自分 → 上位者</p>
+      <p class="pos">下　チーム（一人ひとりと場）</p>
       <h3>Perform Up<span class="ja">環境を整え、力を引き上げる</span></h3>
       <span class="face">メンバーの下僕</span>
     </div>
