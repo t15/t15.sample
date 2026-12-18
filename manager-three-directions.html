@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>マネージャーの三方向</title>
-<meta name="claude:search" content="中間管理職の仕事を、中心の規律ある意思決定と、上から下への意思の展開、下から上への力の引き上げ、横の連携の三方向、それを支える関係とエンゲージメントで捉える学習ページ。関係図、各要素の解説、偏ったときの失敗、野中郁次郎やサーバント・リーダーシップ、制約理論、コッターなど既存理論との対応、セルフチェックを載せている。">
+<meta name="claude:search" content="中間管理職の仕事を、中心の規律ある意思決定、上から下への意思の展開、メンバーとチームの環境づくり、横の連携の三方向、それを支える関係とエンゲージメントで捉える学習ページ。概念図と、野中郁次郎、サーバント・リーダーシップ、心理的安全性、制約理論、コッターなどの理論を踏まえた要素ごとの解説を載せている。">
 <style>
   :root {
     --bg: #f6f6f3;
@@ -40,15 +40,13 @@
   nav.toc a { color: var(--sub); text-decoration: none; padding: 6px 0; }
   nav.toc a:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
 
-  section { margin-bottom: 64px; }
   h2 { margin: 0 0 6px; font-size: 1.25rem; font-weight: 500; color: var(--navy); letter-spacing: 0.06em; }
   .desc { font-size: 0.88rem; color: var(--sub); margin: 0 0 24px; }
   p { margin: 0 0 12px; }
 
-  /* ────── 図 ────── */
-  .figure { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 32px; align-items: center; }
-  @media (max-width: 780px) { .figure { grid-template-columns: minmax(0, 1fr); } }
-  svg { width: 100%; height: auto; display: block; }
+  /* ────── 概念図 ────── */
+  #map { margin-bottom: 72px; }
+  svg { width: 100%; max-width: 820px; height: auto; display: block; margin: 0 auto 24px; }
   svg text { font-family: inherit; }
   .node { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
   .lbl { fill: var(--ink); font-size: 15px; text-anchor: middle; }
@@ -61,384 +59,274 @@
   .mid { text-anchor: middle; }
   svg a:hover .node, svg a:focus-visible .node { stroke-width: 3.5; }
 
-  .point { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
-  .point li { padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .point b { display: block; color: var(--navy); font-weight: 600; }
-  .point span { font-size: 0.88rem; color: var(--sub); }
+  .key { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 0 20px; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+  .key li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .key a { text-decoration: none; color: inherit; display: block; }
+  .key b { display: block; color: var(--navy); font-weight: 600; }
+  .key .en { font-size: 0.8rem; color: var(--pen); }
+  .key span.t { display: block; font-size: 0.86rem; color: var(--sub); margin-top: 4px; }
+  .key a:hover b { text-decoration: underline; text-underline-offset: 3px; }
 
-  /* ────── 中心 ────── */
-  .core { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 28px; }
-  @media (max-width: 700px) { .core { grid-template-columns: minmax(0, 1fr); } }
-  .big { font-size: 1.9rem; color: var(--navy); line-height: 1.25; margin: 0; font-weight: 500; letter-spacing: 0.04em; }
-  .big small { display: block; font-size: 0.95rem; color: var(--pen); letter-spacing: 0.02em; margin-top: 6px; }
-  .core ol { margin: 0; padding-left: 1.4em; }
-  .core li { margin: 6px 0; }
-  .core li b { color: var(--navy); }
+  /* ────── 解説 ────── */
+  .el { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 32px; padding: 40px 0; border-top: 1px solid var(--line-strong); }
+  @media (max-width: 760px) { .el { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+  .el .side { font-size: 0.85rem; color: var(--sub); }
+  .el .pos { font-size: 0.8rem; color: var(--accent); margin: 0 0 4px; }
+  .el h3 { margin: 0; font-size: 1.6rem; font-weight: 500; color: var(--navy); line-height: 1.25; letter-spacing: 0.03em; }
+  .el .ja { display: block; font-size: 0.95rem; color: var(--pen); margin-top: 6px; }
+  .el .face { display: inline-block; font-size: 0.8rem; color: #fff; background: var(--navy); border-radius: 999px; padding: 1px 10px; margin-top: 12px; }
+  .el .body > p:first-child { font-size: 1.02rem; color: var(--navy); font-weight: 600; }
+  .el h4 { margin: 22px 0 6px; font-size: 0.9rem; color: var(--navy); font-weight: 600; }
+  .el ul, .el ol { margin: 0 0 8px; padding-left: 1.3em; }
+  .el li { margin: 4px 0; }
+  .el li b { color: var(--navy); }
+  .theory { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; margin: 18px 0 4px; font-size: 0.9rem; }
+  .theory p { margin: 0 0 10px; }
+  .theory p:last-child { margin: 0; }
+  .theory b { color: var(--navy); }
+  .twin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 6px; }
+  @media (max-width: 600px) { .twin { grid-template-columns: minmax(0, 1fr); } }
+  .twin div { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; font-size: 0.9rem; }
+  .twin b { display: block; color: var(--navy); }
+  .miss { margin-top: 16px; font-size: 0.9rem; border-left: 3px solid var(--pen); padding: 2px 0 2px 14px; }
+  .miss b { color: var(--pen); margin-right: 6px; }
+  .refs { margin-top: 14px; font-size: 0.78rem; color: var(--sub); }
 
-  /* ────── カード ────── */
-  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 22px 22px 18px; }
-  .card .who { font-size: 0.8rem; color: var(--accent); margin: 0 0 2px; }
-  .card h3 { margin: 0; font-size: 1.1rem; font-weight: 600; color: var(--navy); letter-spacing: 0.03em; }
-  .card .en { font-size: 0.82rem; color: var(--pen); margin: 2px 0 12px; }
-  .card p { font-size: 0.9rem; }
-  .card ul { margin: 0 0 4px; padding-left: 1.2em; font-size: 0.9rem; }
-  .card li { margin: 4px 0; }
-  .card .sub { font-weight: 600; color: var(--navy); font-size: 0.85rem; margin: 14px 0 4px; }
-  .face { display: inline-block; font-size: 0.8rem; color: #fff; background: var(--navy); border-radius: 999px; padding: 1px 10px; margin-bottom: 10px; }
-  .loop { margin-top: 16px; font-size: 0.9rem; color: var(--sub); border-left: 3px solid var(--pen); padding: 2px 0 2px 14px; }
-
-  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
-  @media (max-width: 700px) { .split { grid-template-columns: minmax(0, 1fr); } }
-
-  /* ────── 偏り ────── */
-  .bias { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 0 16px; border-top: 1px solid var(--line-strong); }
-  .bias div { padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .bias b { display: block; color: var(--navy); font-weight: 600; }
-  .bias .lean { font-size: 0.8rem; color: var(--pen); }
-  .bias p { font-size: 0.86rem; color: var(--sub); margin: 6px 0 0; }
-
-  /* ────── 比較 ────── */
-  .group { margin-bottom: 28px; }
-  .group h3 { margin: 0 0 4px; font-size: 1rem; color: var(--navy); font-weight: 600; }
-  .group h3 span { font-size: 0.8rem; color: var(--pen); font-weight: 500; margin-left: 8px; }
-  .cmp { border-top: 1px solid var(--line-strong); }
-  .row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr) minmax(0, 1.5fr); gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 0.88rem; }
-  .row b { color: var(--navy); font-weight: 600; display: block; }
-  .row .src { font-size: 0.78rem; color: var(--sub); }
-  .row .map { color: var(--ink); }
-  .cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr) minmax(0, 1.5fr); gap: 20px; font-size: 0.78rem; color: var(--sub); padding: 0 0 6px; }
-  @media (max-width: 700px) {
-    .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-    .cols { display: none; }
-  }
-  .takeaway { margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
-  .takeaway div { border-left: 3px solid var(--navy); padding: 4px 0 4px 16px; font-size: 0.9rem; }
-  .takeaway div.add { border-left-color: var(--pen); }
-  .takeaway b { display: block; color: var(--navy); margin-bottom: 4px; }
-
-  /* ────── セルフチェック ────── */
-  .check { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px; }
-  .check fieldset { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); margin: 0; padding: 16px 18px; }
-  .check legend { font-weight: 600; color: var(--navy); padding: 0 6px; font-size: 0.95rem; }
-  .check label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; font-size: 0.88rem; cursor: pointer; }
-  .check input { width: 18px; height: 18px; margin-top: 4px; accent-color: #187658; flex: none; }
-  .tally { margin-top: 16px; font-size: 0.85rem; color: var(--sub); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
-  .tally button { font: inherit; background: none; border: 1px solid var(--line-strong); border-radius: 999px; padding: 6px 14px; color: var(--sub); cursor: pointer; min-height: 36px; }
-  .tally button:hover { color: var(--navy); border-color: var(--navy); }
-
-  .note { font-size: 0.8rem; color: var(--sub); border-top: 1px solid var(--line); padding-top: 16px; }
-  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .note { font-size: 0.8rem; color: var(--sub); border-top: 1px solid var(--line); padding-top: 16px; margin-top: 24px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 </head>
 <body>
 
 <header>
   <h1>マネージャーの三方向</h1>
-  <p class="lead">中間管理職は、上・横・下の三方向に囲まれた真ん中で判断し続ける。上からは意思を受けて下ろし、下には仕えて力を引き上げ、横とは流れをつなぐ。そのすべてを、ぶれない規律と、関係の厚みが支える。</p>
+  <p class="lead">中間管理職は、上・横・下の三方向に囲まれた真ん中で判断し続ける。上からは意思を受けて下ろし、下ではメンバーとチームの環境を整えて力を引き上げ、横とはその先まで続く流れをつなぐ。そのすべてを、ぶれない規律と、関係の厚みが支える。</p>
 </header>
 
 <div class="container">
 
 <nav class="toc">
-  <a href="#map">全体図</a><a href="#core">中心：Discipline</a><a href="#vertical">縦：Breakdown と Perform Up</a><a href="#side">横：Throughput Up</a><a href="#base">土台：Relation / Engagement</a><a href="#bias">偏ると起きること</a><a href="#compare">既存理論との対応</a><a href="#check">セルフチェック</a>
+  <a href="#map">概念図</a><a href="#core">中心：Discipline</a><a href="#down">縦・下り：Breakdown</a><a href="#up">縦・上り：Perform Up</a><a href="#side">横：Throughput Up</a><a href="#base">土台：Relation / Engagement</a>
 </nav>
 
 <section id="map">
-  <div class="figure">
-    <svg viewBox="0 0 760 540" role="img" aria-labelledby="fig-t">
-      <title id="fig-t">関係図。中心にマネージャー（Discipline）。上位者から左側を通ってメンバーへ下りる Breakdown の流れ、メンバーから外側を回って上位者へ戻る Perform Up の流れ、右の他チームとの Throughput Up。全体を Relation / Engagement の土台が囲む。</title>
-      <defs>
-        <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b4643c"/></marker>
-        <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#fdfdfb"/><line x1="0" y1="0" x2="0" y2="9" stroke="#1b3a5c" stroke-width="2.2" opacity=".35"/></pattern>
-      </defs>
+  <h2>概念図</h2>
+  <p class="desc">各要素を押すと解説に移る。</p>
+  <svg viewBox="0 0 760 540" role="img" aria-labelledby="fig-t">
+    <title id="fig-t">概念図。中心にマネージャー（Discipline）。上位者から左を通ってチーム全体へ下りる Breakdown の流れ。チーム全体の下に引いた線から外側を回って上位者へ戻る Perform Up の流れ。右には複数の他チームとの Throughput Up があり、矢印はその先の組織まで続く。全体を Relation / Engagement の土台が囲む。</title>
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b4643c"/></marker>
+      <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#fdfdfb"/><line x1="0" y1="0" x2="0" y2="9" stroke="#1b3a5c" stroke-width="2.2" opacity=".35"/></pattern>
+    </defs>
 
-      <!-- 土台 -->
+    <!-- 土台 -->
+    <a href="#base">
       <rect x="10" y="10" width="740" height="520" rx="26" fill="#1b3a5c" fill-opacity=".05" stroke="#c9d0d6" stroke-dasharray="6 5"/>
-      <a href="#base">
-        <text class="base" x="728" y="48" text-anchor="end">Relation / Engagement</text>
-        <text class="base2" x="728" y="68" text-anchor="end">三方向すべてを支える土台</text>
-      </a>
+      <text class="base" x="728" y="46" text-anchor="end">Relation / Engagement</text>
+      <text class="base2" x="728" y="66" text-anchor="end">三方向すべてを支える土台</text>
+    </a>
 
-      <!-- つながり -->
-      <line class="link" x1="420" y1="104" x2="420" y2="206"/>
-      <line class="link" x1="362" y1="286" x2="306" y2="390"/>
-      <line class="link" x1="420" y1="294" x2="420" y2="388"/>
-      <line class="link" x1="478" y1="286" x2="534" y2="390"/>
+    <!-- つながり -->
+    <line class="link" x1="400" y1="104" x2="400" y2="206"/>
+    <line class="link" x1="350" y1="288" x2="300" y2="372"/>
+    <line class="link" x1="400" y1="294" x2="400" y2="372"/>
+    <line class="link" x1="450" y1="288" x2="500" y2="372"/>
 
-      <!-- 上 -->
-      <ellipse class="node" cx="420" cy="70" rx="85" ry="34"/>
-      <text class="lbl" x="420" y="75">上位者・経営</text>
+    <!-- 上 -->
+    <ellipse class="node" cx="400" cy="70" rx="85" ry="34"/>
+    <text class="lbl" x="400" y="75">上位者・経営</text>
 
-      <!-- 中心 -->
-      <a href="#core">
-        <ellipse cx="420" cy="250" rx="100" ry="44" fill="url(#hatch)" stroke="#1b3a5c" stroke-width="3"/>
-        <text class="lbl" x="420" y="245" style="font-weight:600;fill:#1b3a5c">マネージャー</text>
-        <text class="tag2 mid" x="420" y="268" style="font-weight:600">Discipline</text>
-      </a>
+    <!-- 中心 -->
+    <a href="#core">
+      <ellipse cx="400" cy="250" rx="100" ry="44" fill="url(#hatch)" stroke="#1b3a5c" stroke-width="3"/>
+      <text class="lbl" x="400" y="245" style="font-weight:600;fill:#1b3a5c">マネージャー</text>
+      <text class="tag2 mid" x="400" y="268" style="font-weight:600">Discipline</text>
+    </a>
 
-      <!-- 横 -->
-      <a href="#side">
-        <ellipse class="node" cx="652" cy="250" rx="78" ry="40"/>
-        <text class="lbl" x="652" y="255">他チーム</text>
-      </a>
-      <line class="flow" x1="528" y1="250" x2="566" y2="250" marker-start="url(#ar)" marker-end="url(#ar)"/>
-      <text class="tag mid" x="547" y="200">Throughput</text>
-      <text class="tag mid" x="547" y="219">Up</text>
-      <text class="tag2 mid" x="547" y="312">横連携</text>
+    <!-- 横：複数の他チームと、その先 -->
+    <a href="#side">
+      <ellipse class="node" cx="646" cy="234" rx="64" ry="32" opacity=".55"/>
+      <ellipse class="node" cx="638" cy="242" rx="64" ry="32" opacity=".8"/>
+      <ellipse class="node" cx="630" cy="250" rx="64" ry="32"/>
+      <text class="lbl" x="630" y="255">他チーム</text>
+      <line class="flow" x1="506" y1="250" x2="560" y2="250" marker-start="url(#ar)" marker-end="url(#ar)"/>
+      <text class="tag mid" x="533" y="196">Throughput</text>
+      <text class="tag mid" x="533" y="215">Up</text>
+      <line class="flow" x1="696" y1="268" x2="744" y2="300" stroke-dasharray="5 5" marker-end="url(#ar)"/>
+      <text class="tag2" x="742" y="324" text-anchor="end">その先の組織へ</text>
+    </a>
 
-      <!-- 下 -->
-      <ellipse class="node" cx="290" cy="420" rx="60" ry="32"/><text class="lbl" x="290" y="425">メンバー</text>
-      <ellipse class="node" cx="420" cy="420" rx="60" ry="32"/><text class="lbl" x="420" y="425">メンバー</text>
-      <ellipse class="node" cx="550" cy="420" rx="60" ry="32"/><text class="lbl" x="550" y="425">メンバー</text>
+    <!-- 下：チームという場 -->
+    <a href="#up">
+      <rect x="208" y="372" width="384" height="88" rx="44" fill="#3f6a95" fill-opacity=".1" stroke="#3f6a95" stroke-width="1.6"/>
+      <ellipse class="node" cx="280" cy="416" rx="54" ry="26"/><text class="lbl" x="280" y="421">メンバー</text>
+      <ellipse class="node" cx="400" cy="416" rx="54" ry="26"/><text class="lbl" x="400" y="421">メンバー</text>
+      <ellipse class="node" cx="520" cy="416" rx="54" ry="26"/><text class="lbl" x="520" y="421">メンバー</text>
+    </a>
 
-      <!-- Breakdown：上から下へ -->
-      <a href="#vertical">
-        <path class="flow" d="M335 70 H130 V420 H224" marker-end="url(#ar)"/>
-        <text class="tag" x="146" y="150">Breakdown ↓</text>
-        <text class="tag2" x="146" y="171">上位の意思を噛み砕き、</text>
-        <text class="tag2" x="146" y="189">メンバーに実行させる</text>
-      </a>
+    <!-- Breakdown：上からチームへ -->
+    <a href="#down">
+      <path class="flow" d="M315 70 H130 V416 H202" marker-end="url(#ar)"/>
+      <text class="tag" x="146" y="150">Breakdown ↓</text>
+      <text class="tag2" x="146" y="171">上位の意思を噛み砕き、</text>
+      <text class="tag2" x="146" y="189">チームに実行させる</text>
+    </a>
 
-      <!-- Perform Up：下から上へ -->
-      <a href="#vertical">
-        <path class="flow" d="M420 452 V492 H96 V44 H356" marker-end="url(#ar)"/>
-        <text class="tag" x="190" y="516">Perform Up ↑</text>
-        <text class="tag2" x="300" y="516">仕えて力を引き上げ、成果を上へ返す</text>
-      </a>
-    </svg>
+    <!-- Perform Up：チーム全体から上へ -->
+    <a href="#up">
+      <path class="flow" d="M592 480 H96 V44 H336" marker-end="url(#ar)"/>
+      <line class="flow" x1="208" y1="474" x2="208" y2="486"/>
+      <line class="flow" x1="592" y1="474" x2="592" y2="486"/>
+      <text class="tag" x="112" y="510">Perform Up ↑</text>
+      <text class="tag2" x="222" y="510">一人ひとりと、チームという場の環境を整え、力を引き上げる</text>
+    </a>
+  </svg>
 
-    <ul class="point">
-      <li><b>中心：Discipline</b><span>相反して見える判断を、ぶれない軸で一貫させる。三方向の誰から見ても一貫していると思わせる。</span></li>
-      <li><b>縦・下り：Breakdown</b><span>上位の意思を噛み砕き、メンバーが動ける形にして実行させる。</span></li>
-      <li><b>縦・上り：Perform Up</b><span>メンバーに仕え、力を出し切れる環境をつくる。育て、成果を上に返す。</span></li>
-      <li><b>横：Throughput Up</b><span>他チームを無視しない。横の流れが悪ければ、自チームだけ速くても全体はうまくいかない。</span></li>
-      <li><b>土台：Relation / Engagement</b><span>どの矢印も、信頼関係と相手の関与があって初めて機能する。</span></li>
-    </ul>
-  </div>
+  <ul class="key">
+    <li><a href="#core"><b>中心</b><span class="en">Discipline</span><span class="t">相反して見える判断を、ぶれない軸で一貫させる</span></a></li>
+    <li><a href="#down"><b>縦・下り</b><span class="en">Breakdown</span><span class="t">上位の意思を噛み砕き、実行させる</span></a></li>
+    <li><a href="#up"><b>縦・上り</b><span class="en">Perform Up</span><span class="t">個人とチームの環境を整え、力を引き上げる</span></a></li>
+    <li><a href="#side"><b>横</b><span class="en">Throughput Up</span><span class="t">他チームとその先まで、流れをつなぐ</span></a></li>
+    <li><a href="#base"><b>土台</b><span class="en">Relation / Engagement</span><span class="t">どの矢印も、信頼と関与で支える</span></a></li>
+  </ul>
 </section>
 
-<section id="core">
-  <h2>中心：規律ある意思決定</h2>
-  <p class="desc">意思決定そのものではなく、意思決定の「規律」。</p>
-  <div class="core">
-    <p class="big">Discipline<small>規律ある意思決定</small></p>
-    <div>
-      <p>中間管理職は、上からの意思、下の現実、横の都合のあいだで、一見すると相反する判断を毎日のように下す。今日は上の方針を優先し、明日はメンバーを守り、明後日は他チームに譲る。一つひとつは正しくても、ばらばらに見えれば三方向すべての信頼を失う。</p>
-      <p>だから、意思決定を規律で縛る。</p>
+<section>
+  <h2>それぞれの解説</h2>
+  <p class="desc">各要素の意味と、裏づけになる考え方。</p>
+
+  <!-- 中心 -->
+  <article class="el" id="core">
+    <div class="side">
+      <p class="pos">中心</p>
+      <h3>Discipline<span class="ja">規律ある意思決定</span></h3>
+    </div>
+    <div class="body">
+      <p>意思決定そのものではなく、意思決定の「規律」。</p>
+      <p>中間管理職は、上からの意思、下の現実、横の都合のあいだで、一見すると相反する判断を毎日のように下す。今日は上の方針を優先し、明日はメンバーを守り、明後日は他チームに譲る。一つひとつは正しくても、ばらばらに見えれば三方向すべての信頼を失う。だから、意思決定を規律で縛る。</p>
       <ol>
         <li><b>軸を持つ</b>：何を優先し、何をやらないかの基準を、自分の言葉で持っておく。</li>
         <li><b>一貫させる</b>：相手や日によって基準を変えない。変えるときは、変えた理由を言う。</li>
-        <li><b>一貫していると思わせる</b>：判断の結果だけでなく理由も伝え、上・横・下の誰から見ても同じ軸で動いていると分かるようにする。</li>
+        <li><b>一貫していると思わせる</b>：結果だけでなく理由も伝え、上・横・下の誰から見ても同じ軸で動いていると分かるようにする。</li>
       </ol>
+      <div class="theory">
+        <p>相反する要求を抱えることは、中間管理職の例外ではなく本質だ。<b>パラドックス理論</b>は、組織には両立しないように見える要求が常にあり、どちらかを選ぶのではなく両方を抱えたまま判断し続ける力が要ると説く。ミドルの役割を研究した<b>フロイドとウルドリッジ</b>も、ミドルは上に向けて案を出し情報をまとめる役割と、下に向けて戦略を実行させる役割を同時に担うと整理している。</p>
+        <p>そのうえで鍵になるのが一貫性だ。<b>手続き的公正</b>の研究では、判断が公正と感じられる条件の筆頭に「人や時によって基準を変えないこと」が挙がる。さらに<b>行動的インテグリティ</b>の研究は、言葉と行動が一致していると「相手に知覚される」ことが信頼を生むと示す。実際に一貫しているだけでなく、そう見えることまでが仕事になる。</p>
+      </div>
+      <p class="miss"><b>欠けると</b>板挟み。声の大きい方向に振り回され、判断が日によって変わる。</p>
+      <p class="refs">参考：W. スミス ＆ M. ルイス（2011）パラドックス理論／S. フロイド ＆ B. ウルドリッジ（1990年代）ミドルの戦略的役割／G. レーベンソール（1980）手続き的公正／T. サイモンズ（2002）行動的インテグリティ／J. コリンズ『ビジョナリー・カンパニー2』（2001）規律の文化</p>
     </div>
-  </div>
-</section>
+  </article>
 
-<section id="vertical">
-  <h2>縦：意思が下り、力が上がる</h2>
-  <p class="desc">縦の上り下りは別々の仕事ではなく、一本のループ。マネージャーは、上には代理人、下には下僕という二つの顔を同時に持つ。</p>
-  <div class="pair">
-    <article class="card">
-      <p class="who">縦・下り　上位者 → 自分 → メンバー</p>
-      <h3>上位の意思を噛み砕き、実行させる</h3>
-      <p class="en">Breakdown（Execution）</p>
+  <!-- 縦・下り -->
+  <article class="el" id="down">
+    <div class="side">
+      <p class="pos">縦・下り　上位者 → 自分 → チーム</p>
+      <h3>Breakdown<span class="ja">上位の意思を噛み砕き、実行させる</span></h3>
       <span class="face">上位の意思の代理人</span>
-      <p>上から降りてくる方針は、抽象的で、現場の言葉になっていないことが多い。その意図を正しく受け取り、メンバーが自分で動ける単位まで噛み砕いて渡し、実行までやり切らせる。</p>
-      <p class="sub">具体的には</p>
+    </div>
+    <div class="body">
+      <p>上の意思を、チームが動ける形にして、やり切らせる。</p>
+      <p>上から降りてくる方針は、抽象的で、現場の言葉になっていないことが多い。その意図を正しく受け取り、メンバーが自分で動ける単位まで噛み砕いて渡し、実行まで見届ける。上位者との関係も、ここでは「意思を受け取る」入口として現れる。</p>
+      <div class="theory">
+        <p><b>野中郁次郎</b>の<b>ミドル・アップダウン・マネジメント</b>は、ミドルをトップのビジョンと現場の現実をつなぐ結節点と位置づける。トップの抽象的な構想を、現場が実行できる具体的な概念に翻訳するのがミドルの役割であり、この要素の考え方とほぼ重なる。</p>
+        <p>軍事の指揮に由来する<b>ミッション・コマンド</b>は、上位の「意図」を共有したうえで、手段は現場に任せて実行させる考え方だ。噛み砕くとは作業を細かく割ることではなく、目的ごと渡して、現場が自分で判断できるようにすることだと分かる。</p>
+      </div>
+      <h4>具体的には</h4>
       <ul>
         <li>上位の意図を、分かるまで問い返して受け取る</li>
         <li>「何をするか」だけでなく「何のためか」を一緒に渡す</li>
         <li>手段は任せ、実行されるまで見届ける</li>
       </ul>
-    </article>
-    <article class="card">
-      <p class="who">縦・上り　メンバー → 自分 → 上位者</p>
-      <h3>メンバーに仕え、力を最大化する</h3>
-      <p class="en">Perform Up</p>
-      <span class="face">メンバーの下僕</span>
-      <p>メンバーの力が出し切れる環境をつくるのがマネージャーの仕事。ある意味ではメンバーの下僕として、障害を取り除き、支え、育てる。そうして上がってきた成果を、上へ返す。</p>
-      <p class="sub">短期：成果を刈り取る</p>
-      <ul>
-        <li>仕事を止めている障害や詰まりを先回りして取り除く</li>
-        <li>安心して相談や失敗の報告ができる状態を保つ</li>
-      </ul>
-      <p class="sub">長期：成長させる</p>
-      <ul>
-        <li>少し背伸びが要る機会を意図して渡す</li>
-        <li>定期的なフィードバックで、本人の伸びしろを言葉にする</li>
-      </ul>
-    </article>
-  </div>
-  <p class="loop">上位の意思が下りて実行され、引き上げられたメンバーの力が成果として上に戻る。この循環を回し続けることが、縦の仕事になる。</p>
-</section>
-
-<section id="side">
-  <h2>横：組織全体の流れを良くする</h2>
-  <p class="desc">他チームを無視しない。</p>
-  <div class="split">
-    <div class="card">
-      <h3>なぜ横が要るか</h3>
-      <p class="en">Throughput Up</p>
-      <p>仕事は部署をまたいで流れる。自チームの効率だけを上げても、受け渡しで詰まれば全体の流れは速くならない。全体の速さは、一番細いところで決まる。マネージャーの成果は、横とのつながりのスループットまで含めて測られる。</p>
+      <p class="miss"><b>欠けると</b>伝書鳩。上の言葉をそのまま流すだけで、チームは納得しないまま動く。</p>
+      <p class="refs">参考：野中郁次郎・竹内弘高『知識創造企業』（1996）ミドル・アップダウン・マネジメント／ミッション・コマンド（任務指揮）</p>
     </div>
-    <div class="card">
-      <h3>具体的には</h3>
+  </article>
+
+  <!-- 縦・上り -->
+  <article class="el" id="up">
+    <div class="side">
+      <p class="pos">縦・上り　チーム → 自分 → 上位者</p>
+      <h3>Perform Up<span class="ja">環境を整え、力を引き上げる</span></h3>
+      <span class="face">メンバーの下僕</span>
+    </div>
+    <div class="body">
+      <p>メンバーが力を出し切れる環境をつくる。一人ひとりも、チームという場も。</p>
+      <p>マネージャーの仕事は、メンバーを動かすことではなく、メンバーが動ける状態をつくることにある。ある意味ではメンバーの下僕として、支え、障害を取り除き、育てる。そのとき見る対象は二つある。</p>
+      <div class="twin">
+        <div><b>一人ひとり</b>それぞれの強み、伸びしろ、詰まっていること。</div>
+        <div><b>チームという場</b>メンバーの集合が置かれた環境。安心して話せるか、目的は共有されているか、仕組みや資源は足りているか。</div>
+      </div>
+      <div class="theory">
+        <p><b>サーバント・リーダーシップ</b>（グリーンリーフ）は、リーダーはまず仕える者であり、人々の成長と幸福を優先することで組織を導くと説く。「メンバーの下僕であれ」という思想そのものだ。</p>
+        <p>場を見る理由は、心理学者<b>レヴィン</b>の「行動は人と環境の関数である（B = f(P, E)）」に集約される。人の力を引き出すには、本人だけでなく環境を変える必要がある。<b>エドモンドソン</b>の<b>心理的安全性</b>は、個人ではなくチームという集団の性質として定義された概念で、Google の調査（Project Aristotle）でも成果を出すチームの最も重要な要因とされた。チーム研究の<b>ハックマン</b>も、リーダーの仕事は個々を指図することより、明確な目的、機能する構造、支援的な組織環境といった「チームが力を発揮できる条件」を整えることだと述べている。</p>
+        <p><b>デミング</b>は、働く人が仕事に誇りを持つことを妨げる障害を取り除くことをマネジメントの責任とした。障害の多くは個人ではなく、仕組みや環境の側にある。</p>
+      </div>
+      <h4>具体的には</h4>
+      <ul>
+        <li><b>一人ひとりに</b>：定期的に話し、進み具合より本人の詰まりを聞く／少し背伸びが要る機会を意図して渡す</li>
+        <li><b>場に</b>：仕事を止めている仕組みの障害を取り除く／失敗や懸念を口にしても安全な空気を保つ／目的と役割をチーム全体で揃える</li>
+      </ul>
+      <p class="miss"><b>欠けると</b>抱え込み。マネージャーが自分で手を動かして回し、メンバーは育たず、チームは疲弊する。</p>
+      <p class="refs">参考：R. グリーンリーフ（1970）サーバント・リーダーシップ／K. レヴィン（1936）B = f(P, E)／A. エドモンドソン（1999）心理的安全性／Google Project Aristotle（2015公表）／J. R. ハックマン『Leading Teams』（2002）／W. E. デミング（1982）マネジメントの14原則</p>
+    </div>
+  </article>
+
+  <!-- 横 -->
+  <article class="el" id="side">
+    <div class="side">
+      <p class="pos">横　自分 ↔ 他チーム ↔ その先</p>
+      <h3>Throughput Up<span class="ja">流れをつなぎ、全体を速くする</span></h3>
+    </div>
+    <div class="body">
+      <p>他チームを無視しない。隣だけでなく、その先まで。</p>
+      <p>仕事は部署をまたいで流れる。自チームの効率だけを上げても、受け渡しで詰まれば全体は速くならない。しかも横にいるのは一つのチームではなく、前後に何チームも連なり、その先には顧客や社外の相手までつながっている。マネージャーの成果は、その連なり全体の流れまで含めて測られる。</p>
+      <div class="theory">
+        <p>「スループット」の考え方は、<b>ゴールドラット</b>の<b>制約理論（TOC）</b>に由来する。全体の流れの速さは一番細いボトルネックで決まり、部分最適を積み上げても全体は速くならない。<b>グローブ</b>は『ハイアウトプット・マネジメント』で、マネージャーのアウトプットを「自分の組織と、自分が影響を及ぼす隣接組織のアウトプットの合計」と定義した。</p>
+        <p>横を無視したときの姿は、<b>テット</b>の『サイロ・エフェクト』が描く縦割りの失敗そのものだ。組織論の古典である<b>ローレンスとローシュ</b>は、専門化が進んだ組織ほど部門をつなぐ統合の働きが要ると示した。<b>マクリスタル</b>の『チーム・オブ・チームス』は、隣のチームだけでなく組織全体で状況認識を共有し、チーム同士をつなぐことで大きな組織が速く動けると説く。</p>
+      </div>
+      <h4>具体的には</h4>
       <ul>
         <li>自チームの都合だけで決めず、前後のチームへの影響を見る</li>
         <li>依頼の受け口と優先順位を、相手と合意して見える形にする</li>
         <li>受け渡しの待ち・手戻り・重複を一緒に減らす</li>
-        <li>外から入ってくる依頼も、流れの一部として受け止める</li>
+        <li>直接の隣だけでなく、その先の流れまで把握しておく</li>
       </ul>
+      <p class="miss"><b>欠けると</b>サイロ。自チームは順調なのに、受け渡しで詰まり、全体は遅れる。</p>
+      <p class="refs">参考：E. ゴールドラット『ザ・ゴール』（1984）制約理論／A. グローブ『ハイアウトプット・マネジメント』（1983）／G. テット『サイロ・エフェクト』（2015）／P. ローレンス ＆ J. ローシュ（1967）分化と統合／S. マクリスタル『チーム・オブ・チームス』（2015）</p>
     </div>
-  </div>
+  </article>
+
+  <!-- 土台 -->
+  <article class="el" id="base">
+    <div class="side">
+      <p class="pos">土台　三方向すべて</p>
+      <h3>Relation / Engagement<span class="ja">関係と関与が矢印を支える</span></h3>
+    </div>
+    <div class="body">
+      <p>三方向の矢印は、どれも人と人との関係そのもの。</p>
+      <div class="twin">
+        <div><b>Relation（信頼関係）</b>上位が意図を預けてくれるのも、メンバーが本音で相談してくれるのも、他チームが無理を聞いてくれるのも、信頼があるから。</div>
+        <div><b>Engagement（関与）</b>指示や依頼が通るだけでは足りない。相手が自分ごととして関わってくれて初めて、矢印に力が乗る。</div>
+      </div>
+      <div class="theory">
+        <p>構造が最も近いのは、<b>コッター</b>によるゼネラル・マネジャーの研究だ。成果を出すマネジャーは、何をやるかのアジェンダを定め、上下左右に関係のネットワークを築き、それを通じて実行していた。アジェンダが中心の Discipline に、ネットワークがこの土台に当たる。<b>マクスウェル</b>の『360度リーダー』も、リーダーシップは地位ではなく影響力であり、上・横・下のどの方向にも関係を通じて影響を与えられると説く。</p>
+        <p>関係の質については、上司と部下一人ひとりの関係の質が成果や定着を左右するという <b>LMX理論</b>、信頼は相手の能力・善意・誠実さの認知から生まれるという<b>メイヤーら</b>の信頼モデルがある。メンバーにとっての Engagement は、<b>シャウフェリら</b>の<b>ワーク・エンゲージメント</b>（活力・熱意・没頭がそろった状態）に当たり、Perform Up の環境づくりとつながっている。</p>
+      </div>
+      <h4>具体的には</h4>
+      <ul>
+        <li>小さな約束を守り続ける</li>
+        <li>用件のない会話をする時間を、上・横・下のそれぞれと持つ</li>
+        <li>誰かの貢献を、はっきり言葉にして認める</li>
+      </ul>
+      <p class="miss"><b>欠けると</b>正しいのに動かない。判断も指示も正しいのに、誰も本気で関わってくれない。</p>
+      <p class="refs">参考：J. コッター『ザ・ゼネラル・マネジャー』（1982）／J. C. マクスウェル『360度リーダー』（2005）／G. グレーン ＆ M. ウール＝ビーン（1995）LMX理論／R. メイヤー、J. デイビス ＆ D. スクールマン（1995）信頼の統合モデル／W. シャウフェリら ワーク・エンゲージメント</p>
+    </div>
+  </article>
 </section>
 
-<section id="base">
-  <h2>土台：関係と関与が三方向を支える</h2>
-  <p class="desc">三方向の矢印は、どれも人と人との関係そのもの。</p>
-  <div class="split">
-    <div class="card">
-      <h3>Relation</h3>
-      <p class="en">信頼関係</p>
-      <p>上位が意図を預けてくれるのも、メンバーが本音で相談してくれるのも、他チームが無理を聞いてくれるのも、信頼があるから。信頼は、能力・善意・誠実さが相手に伝わることで積み上がる。</p>
-    </div>
-    <div class="card">
-      <h3>Engagement</h3>
-      <p class="en">相手が自分ごととして関わる状態</p>
-      <p>指示や依頼が通るだけでは足りない。上位も、メンバーも、他チームも、自分ごととして関わってくれて初めて、矢印に力が乗る。メンバーにとっては、熱意を持って仕事に没頭できる状態でもある。</p>
-    </div>
-  </div>
-</section>
-
-<section id="bias">
-  <h2>偏ると起きること</h2>
-  <p class="desc">どれかが欠けたり、どれかに偏ったりすると、よくある失敗の形になる。</p>
-  <div class="bias">
-    <div><span class="lean">下りだけ</span><b>伝書鳩</b><p>上の言葉をそのまま流すだけ。噛み砕きがなく、チームは納得しないまま動く。</p></div>
-    <div><span class="lean">上りだけ</span><b>御用聞き</b><p>メンバーの要望には応えるが、上位の意思が届かず、チームの向きがずれる。</p></div>
-    <div><span class="lean">横を無視</span><b>サイロ</b><p>自チームは順調なのに、受け渡しで詰まり、全体は遅れる。</p></div>
-    <div><span class="lean">土台が薄い</span><b>正しいのに動かない</b><p>判断も指示も正しいのに、誰も本気で関わってくれない。</p></div>
-    <div><span class="lean">中心が空く</span><b>板挟み</b><p>軸がなく、声の大きい方向に振り回される。判断が日によって変わる。</p></div>
-  </div>
-</section>
-
-<section id="compare">
-  <h2>既存理論との対応</h2>
-  <p class="desc">それぞれの要素は、よく知られた理論で裏づけられる。要約は要点のみ。</p>
-  <div class="cols"><span>理論</span><span>要点</span><span>この図での位置づけ</span></div>
-
-  <div class="group">
-    <h3>中心<span>Discipline</span></h3>
-    <div class="cmp">
-      <div class="row"><div><b>パラドックス理論</b><span class="src">スミス ＆ ルイス（2011）</span></div><div>組織には両立しないように見える要求が常にある。どちらかを選ぶのではなく、両方を抱えたまま判断し続ける力が要る。</div><div class="map">「一見相反する意思決定の繰り返し」が中間管理職の本質であることの裏づけ。</div></div>
-      <div class="row"><div><b>ミドルの戦略的役割</b><span class="src">フロイド ＆ ウルドリッジ（1990年代）</span></div><div>ミドルは、上に向けて代替案を提案し情報をまとめる役割と、下に向けて戦略を実行させ適応を促す役割を同時に担う。</div><div class="map">縦の上り下りが引っ張り合い、中心に判断の負荷が集まることの説明。</div></div>
-      <div class="row"><div><b>手続き的公正</b><span class="src">レーベンソール（1980）</span></div><div>判断が公正と感じられる条件の一つめが「一貫性」。人や時によって基準を変えないこと。</div><div class="map">「一貫させる」の理論的な根拠。</div></div>
-      <div class="row"><div><b>行動的インテグリティ</b><span class="src">サイモンズ（2002）</span></div><div>言葉と行動が一致していると相手に知覚されることが、信頼を生む。</div><div class="map">「一貫していると思わせる」。実際の一貫性だけでなく、見え方まで含める。</div></div>
-      <div class="row"><div><b>規律の文化</b><span class="src">J. コリンズ『ビジョナリー・カンパニー2』（2001）</span></div><div>偉大な企業は、規律ある人材、規律ある考え、規律ある行動を持つ。</div><div class="map">Decision ではなく Discipline という言葉を選ぶ理由。</div></div>
-    </div>
-  </div>
-
-  <div class="group">
-    <h3>縦・下り<span>Breakdown</span></h3>
-    <div class="cmp">
-      <div class="row"><div><b>ミドル・アップダウン・マネジメント</b><span class="src">野中郁次郎</span></div><div>ミドルはトップのビジョンと現場の現実をつなぐ結節点。抽象的な方針を、現場で実行できる具体的な概念に翻訳する。</div><div class="map">「上位の意思を噛み砕いて伝え、実行させる」とほぼ同じ主張。中核の裏づけ。</div></div>
-      <div class="row"><div><b>ミッション・コマンド</b><span class="src">軍事の指揮の考え方</span></div><div>上位の「意図」を共有したうえで、手段は現場に任せて実行させる。</div><div class="map">Breakdown を作業の分解で終わらせず、目的ごと渡すことの裏づけ。</div></div>
-    </div>
-  </div>
-
-  <div class="group">
-    <h3>縦・上り<span>Perform Up</span></h3>
-    <div class="cmp">
-      <div class="row"><div><b>サーバント・リーダーシップ</b><span class="src">R. グリーンリーフ（1970）</span></div><div>リーダーはまず仕える者であり、人々の成長と幸福を優先することで組織を導く。</div><div class="map">「メンバーの下僕であれ」という思想そのもの。</div></div>
-      <div class="row"><div><b>心理的安全性</b><span class="src">A. エドモンドソン（1999）／Google Project Aristotle</span></div><div>対人関係のリスクを取っても安全だと感じられるチームは、学習し成果を上げる。Google の調査でも、成果を出すチームの最も重要な要因とされた。</div><div class="map">力を出し切れる環境づくりの中身。</div></div>
-      <div class="row"><div><b>マネジメントの14原則</b><span class="src">W. E. デミング（1982）</span></div><div>働く人が仕事に誇りを持つことを妨げる障害を取り除くのが、マネジメントの責任。</div><div class="map">短期の「成果の刈り取り」で障害を取り除くことの裏づけ。</div></div>
-    </div>
-  </div>
-
-  <div class="group">
-    <h3>横<span>Throughput Up</span></h3>
-    <div class="cmp">
-      <div class="row"><div><b>制約理論（TOC）</b><span class="src">E. ゴールドラット『ザ・ゴール』（1984）</span></div><div>全体の流れの速さは、一番細いボトルネックで決まる。部分最適を積み上げても全体は速くならない。</div><div class="map">「スループット」という言葉の出どころ。最も直接の裏づけ。</div></div>
-      <div class="row"><div><b>ハイアウトプット・マネジメント</b><span class="src">A. グローブ（1983）</span></div><div>マネージャーのアウトプットは、自分の組織と、自分が影響を及ぼす隣接組織のアウトプットの合計。</div><div class="map">横も自分の成果のうち、という見方。</div></div>
-      <div class="row"><div><b>サイロ・エフェクト</b><span class="src">G. テット（2015）</span></div><div>部門ごとの縦割りが、情報の断絶と組織全体の失敗を生む。</div><div class="map">「他チームを無視するな」の反面教師。</div></div>
-      <div class="row"><div><b>分化と統合</b><span class="src">ローレンス ＆ ローシュ（1967）</span></div><div>専門化（分化）が進んだ組織ほど、部門をつなぐ統合の仕組みが要る。</div><div class="map">横連携が構造的に必要になる理由。</div></div>
-    </div>
-  </div>
-
-  <div class="group">
-    <h3>土台<span>Relation / Engagement</span></h3>
-    <div class="cmp">
-      <div class="row"><div><b>ゼネラル・マネジャー研究</b><span class="src">J. コッター（1982）</span></div><div>成果を出すゼネラル・マネジャーは、アジェンダ（何をやるか）を定め、上下左右に関係のネットワークを築き、それを通じて実行する。</div><div class="map">構造が最も近い。アジェンダが中心の Discipline に、ネットワークが土台に当たる。</div></div>
-      <div class="row"><div><b>360度リーダー</b><span class="src">J. C. マクスウェル（2005）</span></div><div>リーダーシップは地位ではなく影響力。上・横・下のどの方向にも、関係を通じて影響を与えられる。</div><div class="map">三方向すべてが関係で成り立つことの裏づけ。ただし「上をリードする」は上司への影響の話で、この図の縦とは意味が違う。</div></div>
-      <div class="row"><div><b>LMX理論</b><span class="src">グレーン ＆ ウール＝ビーン（1995）</span></div><div>上司と部下一人ひとりの関係の質が、部下の成果や定着を左右する。</div><div class="map">縦の矢印が関係の質に支えられていること。</div></div>
-      <div class="row"><div><b>信頼の統合モデル</b><span class="src">メイヤー、デイビス ＆ スクールマン（1995）</span></div><div>信頼は、相手の能力・善意・誠実さの認知から生まれる。</div><div class="map">Relation を築くために何をすればよいか。</div></div>
-      <div class="row"><div><b>ワーク・エンゲージメント</b><span class="src">W. シャウフェリら</span></div><div>活力・熱意・没頭がそろった状態。成果や定着と結びつく。</div><div class="map">メンバーにとっての Engagement の意味。Perform Up とつながる。</div></div>
-    </div>
-  </div>
-
-  <div class="takeaway">
-    <div><b>既存理論と重なるところ</b>三方向に働きかける骨格（マクスウェル、コッター）、ミドルを意思の翻訳者とみる見方（野中）、仕えるリーダー像（グリーンリーフ）、全体最適（ゴールドラット）は、どれも定番の議論と一致する。</div>
-    <div class="add"><b>この図ならではの点</b>縦を「代理人」と「下僕」という二つの顔の一本のループとして描くこと。そして、相反する判断が集まる真ん中に、意思決定そのものではなく「規律」を置くこと。</div>
-  </div>
-</section>
-
-<section id="check">
-  <h2>セルフチェック</h2>
-  <p class="desc">今週の自分を振り返る問い。チェックはこのブラウザにだけ残る。</p>
-  <form class="check" id="check-form">
-    <fieldset><legend>中心：Discipline</legend>
-      <label><input type="checkbox" id="k-core-1"><span>迷ったときの優先順位を一言で言える</span></label>
-      <label><input type="checkbox" id="k-core-2"><span>判断を変えたとき、理由を伝えた</span></label>
-      <label><input type="checkbox" id="k-core-3"><span>相手によって言うことを変えなかった</span></label>
-    </fieldset>
-    <fieldset><legend>縦・下り：Breakdown</legend>
-      <label><input type="checkbox" id="k-down-1"><span>上位の意図を、問い返して確かめた</span></label>
-      <label><input type="checkbox" id="k-down-2"><span>任せた仕事に「何のためか」を添えた</span></label>
-      <label><input type="checkbox" id="k-down-3"><span>実行されるところまで見届けた</span></label>
-    </fieldset>
-    <fieldset><legend>縦・上り：Perform Up</legend>
-      <label><input type="checkbox" id="k-up-1"><span>メンバーの障害を一つ取り除いた</span></label>
-      <label><input type="checkbox" id="k-up-2"><span>メンバー全員と一度は話した</span></label>
-      <label><input type="checkbox" id="k-up-3"><span>誰かに背伸びの機会を渡した</span></label>
-    </fieldset>
-    <fieldset><legend>横：Throughput Up</legend>
-      <label><input type="checkbox" id="k-side-1"><span>前後のチームへの影響を考えて決めた</span></label>
-      <label><input type="checkbox" id="k-side-2"><span>受け渡しの詰まりを一つ減らした</span></label>
-      <label><input type="checkbox" id="k-side-3"><span>他チームの困りごとを一つ知っている</span></label>
-    </fieldset>
-    <fieldset><legend>土台：Relation / Engagement</legend>
-      <label><input type="checkbox" id="k-base-1"><span>約束したことを守った</span></label>
-      <label><input type="checkbox" id="k-base-2"><span>用件のない会話を誰かとした</span></label>
-      <label><input type="checkbox" id="k-base-3"><span>誰かの貢献をはっきり認めた</span></label>
-    </fieldset>
-  </form>
-  <div class="tally"><span id="tally-text">0 / 15</span><button type="button" id="reset">チェックを外す</button></div>
-</section>
-
-<p class="note">もとは手書きのメモ。中心・上・横・下の関係図に、Discipline、Breakdown（Execution）、Perform Up（能力の引き上げ）、Throughput Up、Relation / Engagement が書き込まれていた。既存理論の要約は要点のみで、原典の表現そのものではない。</p>
+<p class="note">もとは手書きのメモ。中心・上・横・下の関係図に、Discipline、Breakdown（Execution）、Perform Up（能力の引き上げ）、Throughput Up、Relation / Engagement が書き込まれていた。理論の紹介は要点のみで、原典の表現そのものではない。</p>
 
 </div>
-
-<script>
-{
-  const form = document.getElementById('check-form');
-  const boxes = [...form.querySelectorAll('input')];
-  const text = document.getElementById('tally-text');
-  const key = 'manager-three-directions:check-v2';
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
-  boxes.forEach(b => { b.checked = !!saved[b.id]; });
-  const update = () => {
-    const state = {};
-    boxes.forEach(b => { if (b.checked) state[b.id] = 1; });
-    text.textContent = `${Object.keys(state).length} / ${boxes.length}`;
-    try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {}
-  };
-  form.addEventListener('change', update);
-  document.getElementById('reset').addEventListener('click', () => { boxes.forEach(b => { b.checked = false; }); update(); });
-  update();
-}
-</script>
 </body>
 </html>
