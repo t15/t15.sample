@@ -52,18 +52,18 @@
   .lbl { fill: var(--ink); font-size: 15px; text-anchor: middle; }
   .link { stroke: var(--accent); stroke-width: 1.6; fill: none; }
   .flow { stroke: var(--pen); stroke-width: 2.6; fill: none; }
-  .tag { fill: var(--pen); font-size: 15px; font-weight: 600; }
-  .tag2 { fill: var(--pen); font-size: 12.5px; }
-  .base { fill: var(--navy); font-size: 14px; font-weight: 600; }
-  .base2 { fill: var(--sub); font-size: 12.5px; }
-  .mid { text-anchor: middle; }
+  .chip { fill: var(--pen); }
+  .chip.navy { fill: var(--navy); }
+  .chipt { fill: #fff; font-size: 16px; font-weight: 700; text-anchor: middle; letter-spacing: .02em; }
+  .sub { fill: var(--sub); font-size: 13px; }
   svg a:hover .node, svg a:focus-visible .node { stroke-width: 3.5; }
 
   .key { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 0 20px; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
   .key li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 900px) { .key { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
   .key a { text-decoration: none; color: inherit; display: block; }
-  .key b { display: block; color: var(--navy); font-weight: 600; }
-  .key .en { font-size: 0.8rem; color: var(--pen); }
+  .key b { display: block; color: var(--pen); font-weight: 700; font-size: 1.25rem; line-height: 1.3; letter-spacing: .02em; }
+  .key .pos { display: block; font-size: 0.78rem; color: var(--accent); }
   .key span.t { display: block; font-size: 0.86rem; color: var(--sub); margin-top: 4px; }
   .key a:hover b { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -72,8 +72,8 @@
   @media (max-width: 760px) { .el { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
   .el .side { font-size: 0.85rem; color: var(--sub); }
   .el .pos { font-size: 0.8rem; color: var(--accent); margin: 0 0 4px; }
-  .el h3 { margin: 0; font-size: 1.6rem; font-weight: 500; color: var(--navy); line-height: 1.25; letter-spacing: 0.03em; }
-  .el .ja { display: block; font-size: 0.95rem; color: var(--pen); margin-top: 6px; }
+  .el h3 { margin: 0; font-size: 2rem; font-weight: 700; color: var(--pen); line-height: 1.15; letter-spacing: 0.02em; }
+  .el .ja { display: block; font-size: 0.95rem; font-weight: 500; color: var(--navy); margin-top: 8px; line-height: 1.5; }
   .el .face { display: inline-block; font-size: 0.8rem; color: #fff; background: var(--navy); border-radius: 999px; padding: 1px 10px; margin-top: 12px; }
   .el .body > p:first-child { font-size: 1.02rem; color: var(--navy); font-weight: 600; }
   .el h4 { margin: 22px 0 6px; font-size: 0.9rem; color: var(--navy); font-weight: 600; }
@@ -106,31 +106,32 @@
 <div class="container">
 
 <nav class="toc">
-  <a href="#map">概念図</a><a href="#core">中心：Discipline</a><a href="#down">上から下へ：Breakdown</a><a href="#up">下：Perform Up</a><a href="#side">横：Throughput Up</a><a href="#base">土台：Relation / Engagement</a>
+  <a href="#map">概念図</a><a href="#core">中心：Discipline</a><a href="#down">上から下へ：Translate</a><a href="#up">下：Enable</a><a href="#side">横：Connect</a><a href="#base">土台：Engage</a>
 </nav>
 
 <section id="map">
   <h2>概念図</h2>
   <p class="desc">各要素を押すと解説に移る。</p>
   <svg viewBox="0 0 760 540" role="img" aria-labelledby="fig-t">
-    <title id="fig-t">概念図。中心にマネージャー（Discipline）。上位者から左を通ってチーム全体へ下りる Breakdown の流れ。チーム全体の下に引いた線から上へ向かう Perform Up（チームの力の底上げ）。右には複数の他チームとの Throughput Up があり、矢印はその先の組織まで続く。全体を Relation / Engagement の土台が囲む。</title>
+    <title id="fig-t">概念図。中心にマネージャー（Discipline）。左には上位の意思がチームへ下りていく Translate の矢印。チーム全体の下に引いた線から上へ向かう Enable の矢印。右には複数の他チームとつながる Connect の矢印があり、その先の組織まで続く。全体を Engage の土台が囲む。</title>
     <defs>
       <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b4643c"/></marker>
-      <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#fdfdfb"/><line x1="0" y1="0" x2="0" y2="9" stroke="#1b3a5c" stroke-width="2.2" opacity=".35"/></pattern>
+      <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#fdfdfb"/><line x1="0" y1="0" x2="0" y2="9" stroke="#1b3a5c" stroke-width="2.2" opacity=".3"/></pattern>
     </defs>
 
     <!-- 土台 -->
     <a href="#base">
       <rect x="10" y="10" width="740" height="520" rx="26" fill="#1b3a5c" fill-opacity=".05" stroke="#c9d0d6" stroke-dasharray="6 5"/>
-      <text class="base" x="728" y="46" text-anchor="end">Relation / Engagement</text>
-      <text class="base2" x="728" y="66" text-anchor="end">三方向すべてを支える土台</text>
+      <rect class="chip navy" x="612" y="26" width="118" height="32" rx="16"/>
+      <text class="chipt" x="671" y="47">Engage</text>
+      <text class="sub" x="730" y="78" text-anchor="end">関係を築き、巻き込む（土台）</text>
     </a>
 
     <!-- つながり -->
-    <line class="link" x1="400" y1="104" x2="400" y2="206"/>
-    <line class="link" x1="350" y1="288" x2="300" y2="372"/>
-    <line class="link" x1="400" y1="294" x2="400" y2="372"/>
-    <line class="link" x1="450" y1="288" x2="500" y2="372"/>
+    <line class="link" x1="400" y1="104" x2="400" y2="200"/>
+    <line class="link" x1="345" y1="292" x2="300" y2="372"/>
+    <line class="link" x1="400" y1="300" x2="400" y2="372"/>
+    <line class="link" x1="455" y1="292" x2="500" y2="372"/>
 
     <!-- 上 -->
     <ellipse class="node" cx="400" cy="70" rx="85" ry="34"/>
@@ -138,22 +139,24 @@
 
     <!-- 中心 -->
     <a href="#core">
-      <ellipse cx="400" cy="250" rx="100" ry="44" fill="url(#hatch)" stroke="#1b3a5c" stroke-width="3"/>
-      <text class="lbl" x="400" y="245" style="font-weight:600;fill:#1b3a5c">マネージャー</text>
-      <text class="tag2 mid" x="400" y="268" style="font-weight:600">Discipline</text>
+      <ellipse cx="400" cy="250" rx="112" ry="50" fill="url(#hatch)" stroke="#1b3a5c" stroke-width="3"/>
+      <text class="lbl" x="400" y="236" style="font-weight:600;fill:#1b3a5c">マネージャー</text>
+      <rect class="chip navy" x="342" y="248" width="116" height="30" rx="15"/>
+      <text class="chipt" x="400" y="268">Discipline</text>
     </a>
 
-    <!-- 横：複数の他チームと、その先 -->
+    <!-- Connect：複数の他チームと、その先 -->
     <a href="#side">
-      <ellipse class="node" cx="646" cy="234" rx="64" ry="32" opacity=".55"/>
-      <ellipse class="node" cx="638" cy="242" rx="64" ry="32" opacity=".8"/>
-      <ellipse class="node" cx="630" cy="250" rx="64" ry="32"/>
-      <text class="lbl" x="630" y="255">他チーム</text>
-      <line class="flow" x1="506" y1="250" x2="560" y2="250" marker-start="url(#ar)" marker-end="url(#ar)"/>
-      <text class="tag mid" x="533" y="196">Throughput</text>
-      <text class="tag mid" x="533" y="215">Up</text>
-      <line class="flow" x1="696" y1="268" x2="744" y2="300" stroke-dasharray="5 5" marker-end="url(#ar)"/>
-      <text class="tag2" x="742" y="324" text-anchor="end">その先の組織へ</text>
+      <ellipse class="node" cx="652" cy="234" rx="62" ry="32" opacity=".55"/>
+      <ellipse class="node" cx="644" cy="242" rx="62" ry="32" opacity=".8"/>
+      <ellipse class="node" cx="636" cy="250" rx="62" ry="32"/>
+      <text class="lbl" x="636" y="255">他チーム</text>
+      <line class="flow" x1="518" y1="250" x2="568" y2="250" marker-start="url(#ar)" marker-end="url(#ar)"/>
+      <rect class="chip" x="491" y="166" width="104" height="32" rx="16"/>
+      <text class="chipt" x="543" y="187">Connect</text>
+      <text class="sub" x="543" y="216" text-anchor="middle">流れをつなぐ</text>
+      <line class="flow" x1="700" y1="268" x2="744" y2="298" stroke-dasharray="5 5" marker-end="url(#ar)"/>
+      <text class="sub" x="742" y="322" text-anchor="end">その先の組織へ</text>
     </a>
 
     <!-- 下：チームという場 -->
@@ -164,30 +167,32 @@
       <ellipse class="node" cx="520" cy="416" rx="54" ry="26"/><text class="lbl" x="520" y="421">メンバー</text>
     </a>
 
-    <!-- Breakdown：上からチームへ -->
+    <!-- Translate：上位の意思がチームへ下りていく -->
     <a href="#down">
-      <path class="flow" d="M315 70 H130 V416 H202" marker-end="url(#ar)"/>
-      <text class="tag" x="146" y="150">Breakdown ↓</text>
-      <text class="tag2" x="146" y="171">上位の意思を噛み砕き、</text>
-      <text class="tag2" x="146" y="189">チームに実行させる</text>
+      <line class="flow" x1="60" y1="112" x2="60" y2="340" marker-end="url(#ar)"/>
+      <rect class="chip" x="78" y="140" width="118" height="32" rx="16"/>
+      <text class="chipt" x="137" y="161">Translate ↓</text>
+      <text class="sub" x="80" y="196">上位の意思を噛み砕き、</text>
+      <text class="sub" x="80" y="214">チームへ下ろす</text>
     </a>
 
-    <!-- Perform Up：チーム全体を下から引き上げる -->
+    <!-- Enable：チーム全体を下から引き上げる -->
     <a href="#up">
-      <path class="flow" d="M592 480 H96 V378" marker-end="url(#ar)"/>
-      <line class="flow" x1="208" y1="474" x2="208" y2="486"/>
-      <line class="flow" x1="592" y1="474" x2="592" y2="486"/>
-      <text class="tag" x="112" y="510">Perform Up ↑</text>
-      <text class="tag2" x="222" y="510">一人ひとりと、チームという場の環境を整え、力を引き上げる</text>
+      <path class="flow" d="M592 482 H150 V392" marker-end="url(#ar)"/>
+      <line class="flow" x1="208" y1="476" x2="208" y2="488"/>
+      <line class="flow" x1="592" y1="476" x2="592" y2="488"/>
+      <rect class="chip" x="208" y="494" width="104" height="30" rx="15"/>
+      <text class="chipt" x="260" y="514">Enable ↑</text>
+      <text class="sub" x="324" y="514">一人ひとりと、チームという場の環境を整える</text>
     </a>
   </svg>
 
   <ul class="key">
-    <li><a href="#core"><b>中心</b><span class="en">Discipline</span><span class="t">相反して見える判断を、ぶれない軸で一貫させる</span></a></li>
-    <li><a href="#down"><b>上から下へ</b><span class="en">Breakdown</span><span class="t">上位の意思を噛み砕き、実行させる</span></a></li>
-    <li><a href="#up"><b>下</b><span class="en">Perform Up</span><span class="t">個人とチームの環境を整え、力を引き上げる</span></a></li>
-    <li><a href="#side"><b>横</b><span class="en">Throughput Up</span><span class="t">他チームとその先まで、流れをつなぐ</span></a></li>
-    <li><a href="#base"><b>土台</b><span class="en">Relation / Engagement</span><span class="t">どの矢印も、信頼と関与で支える</span></a></li>
+    <li><a href="#core"><span class="pos">中心</span><b>Discipline</b><span class="t">相反して見える判断を、ぶれない軸で一貫させる</span></a></li>
+    <li><a href="#down"><span class="pos">上から下へ</span><b>Translate</b><span class="t">上位の意思を噛み砕き、チームに実行させる</span></a></li>
+    <li><a href="#up"><span class="pos">下</span><b>Enable</b><span class="t">一人ひとりとチームの環境を整え、力を引き上げる</span></a></li>
+    <li><a href="#side"><span class="pos">横</span><b>Connect</b><span class="t">他チームとその先まで、流れをつなぐ</span></a></li>
+    <li><a href="#base"><span class="pos">土台</span><b>Engage</b><span class="t">信頼を築き、相手を巻き込んで三方向を支える</span></a></li>
   </ul>
 </section>
 
@@ -222,7 +227,7 @@
   <article class="el" id="down">
     <div class="side">
       <p class="pos">上から下へ　上位者 → 自分 → チーム</p>
-      <h3>Breakdown<span class="ja">上位の意思を噛み砕き、実行させる</span></h3>
+      <h3>Translate<span class="ja">上位の意思を噛み砕き、実行させる</span></h3>
       <span class="face">上位の意思の代理人</span>
     </div>
     <div class="body">
@@ -230,7 +235,7 @@
       <p>上から降りてくる方針は、抽象的で、現場の言葉になっていないことが多い。その意図を正しく受け取り、メンバーが自分で動ける単位まで噛み砕いて渡し、実行まで見届ける。上位者との関係も、ここでは「意思を受け取る」入口として現れる。</p>
       <div class="theory">
         <p><b>野中郁次郎</b>の<b>ミドル・アップダウン・マネジメント</b>は、ミドルをトップのビジョンと現場の現実をつなぐ結節点と位置づける。トップの抽象的な構想を、現場が実行できる具体的な概念に翻訳するのがミドルの役割であり、この要素の考え方とほぼ重なる。</p>
-        <p>軍事の指揮に由来する<b>ミッション・コマンド</b>は、上位の「意図」を共有したうえで、手段は現場に任せて実行させる考え方だ。噛み砕くとは作業を細かく割ることではなく、目的ごと渡して、現場が自分で判断できるようにすることだと分かる。</p>
+        <p>軍事の指揮に由来する<b>ミッション・コマンド</b>は、上位の「意図」を共有したうえで、手段は現場に任せて実行させる考え方だ。噛み砕く（Translate）とは作業を細かく割ることではなく、目的ごと渡して、現場が自分で判断できるようにすることだと分かる。</p>
       </div>
       <h4>具体的には</h4>
       <ul>
@@ -247,7 +252,7 @@
   <article class="el" id="up">
     <div class="side">
       <p class="pos">下　チーム（一人ひとりと場）</p>
-      <h3>Perform Up<span class="ja">環境を整え、力を引き上げる</span></h3>
+      <h3>Enable<span class="ja">環境を整え、力を引き上げる</span></h3>
       <span class="face">メンバーの下僕</span>
     </div>
     <div class="body">
@@ -276,7 +281,7 @@
   <article class="el" id="side">
     <div class="side">
       <p class="pos">横　自分 ↔ 他チーム ↔ その先</p>
-      <h3>Throughput Up<span class="ja">流れをつなぎ、全体を速くする</span></h3>
+      <h3>Connect<span class="ja">流れをつなぎ、全体のスループットを上げる</span></h3>
     </div>
     <div class="body">
       <p>他チームを無視しない。隣だけでなく、その先まで。</p>
@@ -301,17 +306,17 @@
   <article class="el" id="base">
     <div class="side">
       <p class="pos">土台　三方向すべて</p>
-      <h3>Relation / Engagement<span class="ja">関係と関与が矢印を支える</span></h3>
+      <h3>Engage<span class="ja">関係を築き、巻き込む</span></h3>
     </div>
     <div class="body">
       <p>三方向の矢印は、どれも人と人との関係そのもの。</p>
       <div class="twin">
-        <div><b>Relation（信頼関係）</b>上位が意図を預けてくれるのも、メンバーが本音で相談してくれるのも、他チームが無理を聞いてくれるのも、信頼があるから。</div>
-        <div><b>Engagement（関与）</b>指示や依頼が通るだけでは足りない。相手が自分ごととして関わってくれて初めて、矢印に力が乗る。</div>
+        <div><b>信頼関係を築く</b>上位が意図を預けてくれるのも、メンバーが本音で相談してくれるのも、他チームが無理を聞いてくれるのも、信頼があるから。</div>
+        <div><b>自分ごととして関わってもらう</b>指示や依頼が通るだけでは足りない。相手が自分ごととして関わってくれて初めて、矢印に力が乗る。</div>
       </div>
       <div class="theory">
         <p>構造が最も近いのは、<b>コッター</b>によるゼネラル・マネジャーの研究だ。成果を出すマネジャーは、何をやるかのアジェンダを定め、上下左右に関係のネットワークを築き、それを通じて実行していた。アジェンダが中心の Discipline に、ネットワークがこの土台に当たる。<b>マクスウェル</b>の『360度リーダー』も、リーダーシップは地位ではなく影響力であり、上・横・下のどの方向にも関係を通じて影響を与えられると説く。</p>
-        <p>関係の質については、上司と部下一人ひとりの関係の質が成果や定着を左右するという <b>LMX理論</b>、信頼は相手の能力・善意・誠実さの認知から生まれるという<b>メイヤーら</b>の信頼モデルがある。メンバーにとっての Engagement は、<b>シャウフェリら</b>の<b>ワーク・エンゲージメント</b>（活力・熱意・没頭がそろった状態）に当たり、Perform Up の環境づくりとつながっている。</p>
+        <p>関係の質については、上司と部下一人ひとりの関係の質が成果や定着を左右するという <b>LMX理論</b>、信頼は相手の能力・善意・誠実さの認知から生まれるという<b>メイヤーら</b>の信頼モデルがある。メンバーにとっての関与は、<b>シャウフェリら</b>の<b>ワーク・エンゲージメント</b>（活力・熱意・没頭がそろった状態）に当たり、Enable の環境づくりとつながっている。</p>
       </div>
       <h4>具体的には</h4>
       <ul>
@@ -325,7 +330,7 @@
   </article>
 </section>
 
-<p class="note">もとは手書きのメモ。中心・上・横・下の関係図に、Discipline、Breakdown（Execution）、Perform Up（能力の引き上げ）、Throughput Up、Relation / Engagement が書き込まれていた。理論の紹介は要点のみで、原典の表現そのものではない。</p>
+<p class="note">もとは手書きのメモ。中心・上・横・下の関係図に、Discipline、Breakdown（Execution）、Perform Up（能力の引き上げ）、Throughput Up、Relation / Engagement が書き込まれていた。英語として自然な言い方に合わせ、Breakdown は Translate、Perform Up は Enable、Throughput Up は Connect、Relation / Engagement は Engage と言い換えた。理論の紹介は要点のみで、原典の表現そのものではない。</p>
 
 </div>
 </body>
