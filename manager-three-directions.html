@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>マネージャーの三方向</title>
+<meta name="claude:search" content="中間管理職の仕事を、中心の規律ある意思決定、上から下への意思の展開、メンバーとチームの環境づくり、横の連携の三方向、それを支える関係とエンゲージメントで捉える学習ページ。概念図と、野中郁次郎、サーバント・リーダーシップ、心理的安全性、制約理論、コッターなどの理論を踏まえた要素ごとの解説を載せている。">
+<style>
+  :root {
+    --bg: #f6f6f3;
+    --surface: #fdfdfb;
+    --line: #e2e4e3;
+    --line-strong: #c9d0d6;
+    --ink: #1f2b38;
+    --navy: #1b3a5c;
+    --accent: #3f6a95;
+    --sub: #586472;
+    --pen: #b4643c;
+  }
+  *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+
+  body {
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  /* ────── ヘッダー ────── */
+  header { max-width: 960px; margin: 0 auto; padding: 48px 24px 24px; }
+  header h1 { margin: 0; font-size: 2rem; font-weight: 500; color: var(--navy); letter-spacing: 0.08em; line-height: 1.3; }
+  header .lead { margin: 12px 0 0; font-size: 0.95rem; color: var(--sub); letter-spacing: 0.04em; }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px 96px; }
+
+  nav.toc { display: flex; flex-wrap: wrap; gap: 4px 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; margin-bottom: 40px; font-size: 0.85rem; }
+  nav.toc a { color: var(--sub); text-decoration: none; padding: 6px 0; }
+  nav.toc a:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+
+  h2 { margin: 0 0 6px; font-size: 1.25rem; font-weight: 500; color: var(--navy); letter-spacing: 0.06em; }
+  .desc { font-size: 0.88rem; color: var(--sub); margin: 0 0 24px; }
+  p { margin: 0 0 12px; }
+
+  /* ────── 概念図 ────── */
+  #map { margin-bottom: 72px; }
+  svg { width: 100%; max-width: 820px; height: auto; display: block; margin: 0 auto 24px; }
+  svg text { font-family: inherit; }
+  .node { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+  .lbl { fill: var(--ink); font-size: 15px; text-anchor: middle; }
+  .link { stroke: var(--accent); stroke-width: 1.6; fill: none; }
+  .flow { stroke: var(--pen); stroke-width: 2.6; fill: none; }
+  .chip { fill: var(--pen); }
+  .chip.navy { fill: var(--navy); }
+  .chipt { fill: #fff; font-size: 16px; font-weight: 700; text-anchor: middle; letter-spacing: .02em; }
+  .sub { fill: var(--sub); font-size: 13px; }
+  svg a:hover .node, svg a:focus-visible .node { stroke-width: 3.5; }
+
+  .key { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 0 20px; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+  .key li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 900px) { .key { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  .key a { text-decoration: none; color: inherit; display: block; }
+  .key b { display: block; color: var(--pen); font-weight: 700; font-size: 1.25rem; line-height: 1.3; letter-spacing: .02em; }
+  .key .pos { display: block; font-size: 0.78rem; color: var(--accent); }
+  .key span.t { display: block; font-size: 0.86rem; color: var(--sub); margin-top: 4px; }
+  .key a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ────── 解説 ────── */
+  .el { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 32px; padding: 40px 0; border-top: 1px solid var(--line-strong); }
+  @media (max-width: 760px) { .el { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+  .el .side { font-size: 0.85rem; color: var(--sub); }
+  .el .pos { font-size: 0.8rem; color: var(--accent); margin: 0 0 4px; }
+  .el h3 { margin: 0; font-size: 2rem; font-weight: 700; color: var(--pen); line-height: 1.15; letter-spacing: 0.02em; }
+  .el .ja { display: block; font-size: 0.95rem; font-weight: 500; color: var(--navy); margin-top: 8px; line-height: 1.5; }
+  .el .face { display: inline-block; font-size: 0.8rem; color: #fff; background: var(--navy); border-radius: 999px; padding: 1px 10px; margin-top: 12px; }
+  .el .body > p:first-child { font-size: 1.02rem; color: var(--navy); font-weight: 600; }
+  .el h4 { margin: 22px 0 6px; font-size: 0.9rem; color: var(--navy); font-weight: 600; }
+  .el ul, .el ol { margin: 0 0 8px; padding-left: 1.3em; }
+  .el li { margin: 4px 0; }
+  .el li b { color: var(--navy); }
+  .theory { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; margin: 18px 0 4px; font-size: 0.9rem; }
+  .theory p { margin: 0 0 10px; }
+  .theory p:last-child { margin: 0; }
+  .theory b { color: var(--navy); }
+  .twin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 6px; }
+  @media (max-width: 600px) { .twin { grid-template-columns: minmax(0, 1fr); } }
+  .twin div { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; font-size: 0.9rem; }
+  .twin b { display: block; color: var(--navy); }
+  .miss { margin-top: 16px; font-size: 0.9rem; border-left: 3px solid var(--pen); padding: 2px 0 2px 14px; }
+  .miss b { color: var(--pen); margin-right: 6px; }
+  .refs { margin-top: 14px; font-size: 0.78rem; color: var(--sub); }
+
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 8px 32px; border-top: 1px solid var(--line-strong); padding-top: 16px; }
+  .links h3 { margin: 12px 0 4px; font-size: 0.9rem; color: var(--navy); font-weight: 600; }
+  .links ul { margin: 0; padding-left: 1.1em; font-size: 0.85rem; }
+  .links li { margin: 6px 0; }
+  .links a { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .links a:hover { color: var(--navy); }
+  .note { font-size: 0.8rem; color: var(--sub); border-top: 1px solid var(--line); padding-top: 16px; margin-top: 24px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>マネージャーの三方向</h1>
+  <p class="lead">中間管理職は、上・横・下の三方向に囲まれた真ん中で判断し続ける。上からは意思を受けて下ろし、下ではメンバーとチームの環境を整えて力を引き上げ、横とはその先まで続く流れをつなぐ。そのすべてを、ぶれない規律と、関係の厚みが支える。</p>
+</header>
+
+<div class="container">
+
+<nav class="toc">
+  <a href="#map">概念図</a><a href="#core">中心：Discipline</a><a href="#down">上から下へ：Cascade</a><a href="#up">下：Enable</a><a href="#side">横：Connect</a><a href="#base">土台：Engage</a><a href="#links">参考リンク</a>
+</nav>
+
+<section id="map">
+  <h2>概念図</h2>
+  <p class="desc">各要素を押すと解説に移る。</p>
+  <svg viewBox="0 0 760 540" role="img" aria-labelledby="fig-t">
+    <title id="fig-t">概念図。中心にマネージャー（Discipline）。左には上位の意思がチームへ下りていく Cascade の矢印。チーム全体の下に引いた線から上へ向かう Enable の矢印。右には複数の他チームとつながる Connect の矢印があり、その先の組織まで続く。全体を Engage の土台が囲む。</title>
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b4643c"/></marker>
+      <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#fdfdfb"/><line x1="0" y1="0" x2="0" y2="9" stroke="#1b3a5c" stroke-width="2.2" opacity=".3"/></pattern>
+    </defs>
+
+    <!-- 土台 -->
+    <a href="#base">
+      <rect x="10" y="10" width="740" height="520" rx="26" fill="#1b3a5c" fill-opacity=".05" stroke="#c9d0d6" stroke-dasharray="6 5"/>
+      <rect class="chip navy" x="612" y="26" width="118" height="32" rx="16"/>
+      <text class="chipt" x="671" y="47">Engage</text>
+      <text class="sub" x="730" y="78" text-anchor="end">関係を築き、巻き込む（土台）</text>
+    </a>
+
+    <!-- つながり -->
+    <line class="link" x1="400" y1="104" x2="400" y2="200"/>
+    <line class="link" x1="345" y1="292" x2="300" y2="372"/>
+    <line class="link" x1="400" y1="300" x2="400" y2="372"/>
+    <line class="link" x1="455" y1="292" x2="500" y2="372"/>
+
+    <!-- 上 -->
+    <ellipse class="node" cx="400" cy="70" rx="85" ry="34"/>
+    <text class="lbl" x="400" y="75">上位者・経営</text>
+
+    <!-- 中心 -->
+    <a href="#core">
+      <ellipse cx="400" cy="250" rx="112" ry="50" fill="url(#hatch)" stroke="#1b3a5c" stroke-width="3"/>
+      <text class="lbl" x="400" y="236" style="font-weight:600;fill:#1b3a5c">マネージャー</text>
+      <rect class="chip navy" x="342" y="248" width="116" height="30" rx="15"/>
+      <text class="chipt" x="400" y="268">Discipline</text>
+    </a>
+
+    <!-- Connect：複数の他チームと、その先 -->
+    <a href="#side">
+      <ellipse class="node" cx="652" cy="234" rx="62" ry="32" opacity=".55"/>
+      <ellipse class="node" cx="644" cy="242" rx="62" ry="32" opacity=".8"/>
+      <ellipse class="node" cx="636" cy="250" rx="62" ry="32"/>
+      <text class="lbl" x="636" y="255">他チーム</text>
+      <line class="flow" x1="518" y1="250" x2="568" y2="250" marker-start="url(#ar)" marker-end="url(#ar)"/>
+      <rect class="chip" x="491" y="166" width="104" height="32" rx="16"/>
+      <text class="chipt" x="543" y="187">Connect</text>
+      <text class="sub" x="543" y="216" text-anchor="middle">流れをつなぐ</text>
+      <line class="flow" x1="700" y1="268" x2="744" y2="298" stroke-dasharray="5 5" marker-end="url(#ar)"/>
+      <text class="sub" x="742" y="322" text-anchor="end">その先の組織へ</text>
+    </a>
+
+    <!-- 下：チームという場 -->
+    <a href="#up">
+      <rect x="208" y="372" width="384" height="88" rx="44" fill="#3f6a95" fill-opacity=".1" stroke="#3f6a95" stroke-width="1.6"/>
+      <ellipse class="node" cx="280" cy="416" rx="54" ry="26"/><text class="lbl" x="280" y="421">メンバー</text>
+      <ellipse class="node" cx="400" cy="416" rx="54" ry="26"/><text class="lbl" x="400" y="421">メンバー</text>
+      <ellipse class="node" cx="520" cy="416" rx="54" ry="26"/><text class="lbl" x="520" y="421">メンバー</text>
+    </a>
+
+    <!-- Cascade：上位の意思がチームへ下りていく -->
+    <a href="#down">
+      <line class="flow" x1="60" y1="112" x2="60" y2="340" marker-end="url(#ar)"/>
+      <rect class="chip" x="78" y="140" width="118" height="32" rx="16"/>
+      <text class="chipt" x="137" y="161">Cascade ↓</text>
+      <text class="sub" x="80" y="196">上位の意思を噛み砕き、</text>
+      <text class="sub" x="80" y="214">チームへ下ろす</text>
+    </a>
+
+    <!-- Enable：チーム全体を下から引き上げる -->
+    <a href="#up">
+      <path class="flow" d="M592 482 H150 V392" marker-end="url(#ar)"/>
+      <line class="flow" x1="208" y1="476" x2="208" y2="488"/>
+      <line class="flow" x1="592" y1="476" x2="592" y2="488"/>
+      <rect class="chip" x="208" y="494" width="104" height="30" rx="15"/>
+      <text class="chipt" x="260" y="514">Enable ↑</text>
+      <text class="sub" x="324" y="514">一人ひとりと、チームという場の環境を整える</text>
+    </a>
+  </svg>
+
+  <ul class="key">
+    <li><a href="#core"><span class="pos">中心</span><b>Discipline</b><span class="t">相反して見える判断を、ぶれない軸で一貫させる</span></a></li>
+    <li><a href="#down"><span class="pos">上から下へ</span><b>Cascade</b><span class="t">上位の意思を噛み砕き、チームに実行させる</span></a></li>
+    <li><a href="#up"><span class="pos">下</span><b>Enable</b><span class="t">一人ひとりとチームの環境を整え、力を引き上げる</span></a></li>
+    <li><a href="#side"><span class="pos">横</span><b>Connect</b><span class="t">他チームとその先まで、流れをつなぐ</span></a></li>
+    <li><a href="#base"><span class="pos">土台</span><b>Engage</b><span class="t">信頼を築き、相手を巻き込んで三方向を支える</span></a></li>
+  </ul>
+</section>
+
+<section>
+  <h2>それぞれの解説</h2>
+  <p class="desc">各要素の意味と、裏づけになる考え方。</p>
+
+  <!-- 中心 -->
+  <article class="el" id="core">
+    <div class="side">
+      <p class="pos">中心</p>
+      <h3>Discipline<span class="ja">規律ある意思決定</span></h3>
+    </div>
+    <div class="body">
+      <p>意思決定そのものではなく、意思決定の「規律」。</p>
+      <p>中間管理職は、上からの意思、下の現実、横の都合のあいだで、一見すると相反する判断を毎日のように下す。今日は上の方針を優先し、明日はメンバーを守り、明後日は他チームに譲る。一つひとつは正しくても、ばらばらに見えれば三方向すべての信頼を失う。だから、意思決定を規律で縛る。</p>
+      <ol>
+        <li><b>軸を持つ</b>：何を優先し、何をやらないかの基準を、自分の言葉で持っておく。</li>
+        <li><b>一貫させる</b>：相手や日によって基準を変えない。変えるときは、変えた理由を言う。</li>
+        <li><b>一貫していると思わせる</b>：結果だけでなく理由も伝え、上・横・下の誰から見ても同じ軸で動いていると分かるようにする。</li>
+      </ol>
+      <div class="theory">
+        <p>相反する要求を抱えることは、中間管理職の例外ではなく本質だ。<b>パラドックス理論</b>は、組織には両立しないように見える要求が常にあり、どちらかを選ぶのではなく両方を抱えたまま判断し続ける力が要ると説く。ミドルの役割を研究した<b>フロイドとウルドリッジ</b>も、ミドルは上に向けて案を出し情報をまとめる役割と、下に向けて戦略を実行させる役割を同時に担うと整理している。</p>
+        <p>そのうえで鍵になるのが一貫性だ。<b>手続き的公正</b>の研究では、判断が公正と感じられる条件の一つに「人や時によって基準を変えないこと（一貫性）」が挙がる。さらに<b>行動的インテグリティ</b>の研究は、言葉と行動が一致していると「相手に知覚される」ことが信頼を生むと示す。実際に一貫しているだけでなく、そう見えることまでが仕事になる。</p>
+        <p>Discipline という言葉は、<b>コリンズ</b>が『ビジョナリー・カンパニー2』で描いた「規律の文化」にも通じる。そこでは、何をやるかと同じくらい「何をやめるか」を決め、それを守り続けることが規律とされる。</p>
+      </div>
+      <p class="miss"><b>欠けると</b>板挟み。声の大きい方向に振り回され、判断が日によって変わる。</p>
+      <p class="refs">参考：W. スミス ＆ M. ルイス（2011）パラドックス理論／S. フロイド ＆ B. ウルドリッジ（1992、1996）ミドルの戦略的役割／G. レーベンソール（1980）手続き的公正／T. サイモンズ（2002）行動的インテグリティ／J. コリンズ『ビジョナリー・カンパニー2』（2001）規律の文化</p>
+    </div>
+  </article>
+
+  <!-- 上から下へ -->
+  <article class="el" id="down">
+    <div class="side">
+      <p class="pos">上から下へ　上位者 → 自分 → チーム</p>
+      <h3>Cascade<span class="ja">上位の意思を噛み砕き、実行させる</span></h3>
+      <span class="face">上位の意思の代理人</span>
+    </div>
+    <div class="body">
+      <p>上の意思を、チームが動ける形にして、やり切らせる。</p>
+      <p>上から降りてくる方針は、抽象的で、現場の言葉になっていないことが多い。その意図を正しく受け取り、メンバーが自分で動ける単位まで噛み砕いて渡し、実行まで見届ける。上位者との関係も、ここでは「意思を受け取る」入口として現れる。</p>
+      <div class="theory">
+        <p><b>野中郁次郎</b>の<b>ミドル・アップダウン・マネジメント</b>は、ミドルをトップのビジョンと現場の現実をつなぐ結節点と位置づける。トップの抽象的な構想を、現場が実行できる具体的な概念に翻訳するのがミドルの役割であり、この要素の考え方と重なるところが大きい。ただし野中の主眼は知識創造にあり、ミドルは上意下達の中継役ではなく、上の構想と現場の知を結んで新しい概念を生み出す主体とされる。噛み砕くことは、それ自体が創造的な仕事だということになる。</p>
+        <p>軍事の指揮に由来する<b>ミッション・コマンド</b>は、上位の「意図」を共有したうえで、手段は現場に任せて実行させる考え方だ。噛み砕くとは作業を細かく割ることではなく、目的ごと渡して、現場が自分で判断できるようにすることだと分かる。</p>
+      </div>
+      <h4>具体的には</h4>
+      <ul>
+        <li>上位の意図を、分かるまで問い返して受け取る</li>
+        <li>現場から見て無理や矛盾がある点は、上に返して意図をすり合わせる</li>
+        <li>「何をするか」だけでなく「何のためか」を一緒に渡す</li>
+        <li>手段は任せ、実行されるまで見届ける</li>
+      </ul>
+      <p class="miss"><b>欠けると</b>伝書鳩。上の言葉をそのまま流すだけで、チームは納得しないまま動く。</p>
+      <p class="refs">参考：野中郁次郎「Toward Middle-Up-Down Management」（1988）／野中郁次郎・竹内弘高『知識創造企業』（1996）／ミッション・コマンド（任務指揮）</p>
+    </div>
+  </article>
+
+  <!-- 下 -->
+  <article class="el" id="up">
+    <div class="side">
+      <p class="pos">下　チーム（一人ひとりと場）</p>
+      <h3>Enable<span class="ja">環境を整え、力を引き上げる</span></h3>
+      <span class="face">メンバーの下僕</span>
+    </div>
+    <div class="body">
+      <p>メンバーが力を出し切れる環境をつくる。一人ひとりも、チームという場も。</p>
+      <p>Cascade では上位の意思の代理人として、チームに実行を求める。一方でここでは、ある意味ではメンバーの下僕として、支え、障害を取り除き、育てる。動かすことと、動ける状態をつくること。一見相反するこの二つの顔を同時に持つことが、中心の Discipline が要る理由の一つでもある。</p>
+      <p>動ける状態をつくるとき、見る対象は二つある。</p>
+      <div class="twin">
+        <div><b>一人ひとり</b>それぞれの強み、伸びしろ、詰まっていること。</div>
+        <div><b>チームという場</b>メンバーの集合が置かれた環境。安心して話せるか、目的は共有されているか、仕組みや資源は足りているか。</div>
+      </div>
+      <div class="theory">
+        <p><b>サーバント・リーダーシップ</b>（グリーンリーフ）は、リーダーはまず仕える者であると説く。その良し悪しを測る試金石は、仕えられる人々が人として成長しているかどうかだという。「メンバーの下僕であれ」という思想そのものだ。</p>
+        <p>場を見る理由は、心理学者<b>レヴィン</b>の「行動は人と環境の関数である（B = f(P, E)）」に集約される。人の力を引き出すには、本人だけでなく環境を変える必要がある。<b>エドモンドソン</b>の<b>心理的安全性</b>は、個人ではなくチームという集団の性質として定義された概念で、Google の調査（Project Aristotle）でも成果を出すチームの最も重要な要因とされた。チーム研究の<b>ハックマン</b>も、リーダーの仕事は個々を指図することより、明確な目的、機能する構造、支援的な組織環境といった「チームが力を発揮できる条件」を整えることだと述べている。</p>
+        <p><b>デミング</b>は、働く人が仕事に誇りを持つことを妨げる障害を取り除くことをマネジメントの責任とした。障害の多くは個人ではなく、仕組みや環境の側にある。</p>
+      </div>
+      <h4>具体的には</h4>
+      <ul>
+        <li><b>一人ひとりに</b>：定期的に話し、進み具合より本人の詰まりを聞く／少し背伸びが要る機会を意図して渡す</li>
+        <li><b>場に</b>：仕事を止めている仕組みの障害を取り除く／失敗や懸念を口にしても安全な空気を保つ／目的と役割をチーム全体で揃える</li>
+      </ul>
+      <p class="miss"><b>欠けると</b>抱え込み。マネージャーが自分で手を動かして回し、メンバーは育たず、チームは疲弊する。</p>
+      <p class="refs">参考：R. グリーンリーフ（1970）サーバント・リーダーシップ／K. レヴィン（1936）B = f(P, E)／A. エドモンドソン（1999）心理的安全性／Google Project Aristotle（2015公表）／J. R. ハックマン『Leading Teams』（2002）／W. E. デミング（1982）マネジメントの14原則</p>
+    </div>
+  </article>
+
+  <!-- 横 -->
+  <article class="el" id="side">
+    <div class="side">
+      <p class="pos">横　自分 ↔ 他チーム ↔ その先</p>
+      <h3>Connect<span class="ja">流れをつなぎ、全体のスループットを上げる</span></h3>
+    </div>
+    <div class="body">
+      <p>他チームを無視しない。隣だけでなく、その先まで。</p>
+      <p>仕事は部署をまたいで流れる。自チームの効率だけを上げても、受け渡しで詰まれば全体は速くならない。しかも横にいるのは一つのチームではなく、前後に何チームも連なり、その先には顧客や社外の相手までつながっている。マネージャーは、自チームの成果だけでなく、その連なり全体の流れまで含めて自分の仕事と考えたい。</p>
+      <div class="theory">
+        <p>「スループット」は、<b>ゴールドラット</b>の<b>制約理論（TOC）</b>で中心に置かれる考え方だ。全体の流れの速さは一番細いボトルネックで決まり、部分最適を積み上げても全体は速くならない。<b>グローブ</b>は『ハイアウトプット・マネジメント』で、マネージャーのアウトプットを「自分の組織と、自分が影響を及ぼす隣接組織のアウトプットの合計」と定義した。</p>
+        <p><b>テット</b>の『サイロ・エフェクト』は、専門化が生むサイロそのものは組織に避けられないとしつつ、それが閉じて互いを見なくなったときの失敗を描く。横を無視したときの姿そのものだ。組織論の古典である<b>ローレンスとローシュ</b>は、専門化が進んだ組織ほど部門をつなぐ統合の働きが要ると示した。<b>マクリスタル</b>の『チーム・オブ・チームス』は、隣のチームだけでなく組織全体で状況認識を共有し、チーム同士をつなぐことで大きな組織が速く動けると説く。</p>
+      </div>
+      <h4>具体的には</h4>
+      <ul>
+        <li>自チームの都合だけで決めず、前後のチームへの影響を見る</li>
+        <li>依頼の受け口と優先順位を、相手と合意して見える形にする</li>
+        <li>受け渡しの待ち・手戻り・重複を一緒に減らす</li>
+        <li>直接の隣だけでなく、その先の流れまで把握しておく</li>
+      </ul>
+      <p class="miss"><b>欠けると</b>サイロ。自チームは順調なのに、受け渡しで詰まり、全体は遅れる。</p>
+      <p class="refs">参考：E. ゴールドラット『ザ・ゴール』（1984）制約理論／A. グローブ『ハイアウトプット・マネジメント』（1983）／G. テット『サイロ・エフェクト』（2015）／P. ローレンス ＆ J. ローシュ（1967）分化と統合／S. マクリスタル『チーム・オブ・チームス』（2015）</p>
+    </div>
+  </article>
+
+  <!-- 土台 -->
+  <article class="el" id="base">
+    <div class="side">
+      <p class="pos">土台　三方向すべて</p>
+      <h3>Engage<span class="ja">関係を築き、巻き込む</span></h3>
+    </div>
+    <div class="body">
+      <p>三方向の矢印は、どれも人と人との関係そのもの。</p>
+      <div class="twin">
+        <div><b>信頼関係を築く</b>上位が意図を預けてくれるのも、メンバーが本音で相談してくれるのも、他チームが無理を聞いてくれるのも、信頼があるから。</div>
+        <div><b>自分ごととして関わってもらう</b>指示や依頼が通るだけでは足りない。相手が自分ごととして関わってくれて初めて、矢印に力が乗る。</div>
+      </div>
+      <div class="theory">
+        <p>構造が最も近いのは、<b>コッター</b>によるゼネラル・マネジャーの研究だ。成果を出すマネジャーは、何をやるかのアジェンダを定め、組織図には表れない広い関係のネットワークを築き、それを通じてアジェンダを実行していた。アジェンダが中心の Discipline に、ネットワークがこの土台に当たる。<b>マクスウェル</b>の『360度リーダー』も、リーダーシップは地位ではなく影響力であり、上・横・下のどの方向にも関係を通じて影響を与えられると説く。</p>
+        <p>関係の質については、上司と部下一人ひとりの関係の質に注目する <b>LMX理論</b>（関係の質が、部下の満足や成果、離職意向と結びつくことが、その後の研究で繰り返し示されている）、信頼は相手の能力・善意・誠実さの認知から生まれるという<b>メイヤーら</b>の信頼モデルがある。メンバーにとっての関与は、<b>シャウフェリら</b>の<b>ワーク・エンゲージメント</b>（活力・熱意・没頭がそろった状態）に当たり、Enable の環境づくりとつながっている。</p>
+      </div>
+      <h4>具体的には</h4>
+      <ul>
+        <li>小さな約束を守り続ける</li>
+        <li>用件のない会話をする時間を、上・横・下のそれぞれと持つ</li>
+        <li>誰かの貢献を、はっきり言葉にして認める</li>
+      </ul>
+      <p class="miss"><b>欠けると</b>正しいのに動かない。判断も指示も正しいのに、誰も本気で関わってくれない。</p>
+      <p class="refs">参考：J. コッター『The General Managers』（1982）／J. C. マクスウェル『360度リーダー』（2005）／G. グレーン ＆ M. ウール＝ビーン（1995）LMX理論／R. メイヤー、J. デイビス ＆ D. スクールマン（1995）信頼の統合モデル／W. シャウフェリら（2002）ワーク・エンゲージメント</p>
+    </div>
+  </article>
+</section>
+
+<section id="links">
+  <h2>参考リンク</h2>
+  <p class="desc">各要素の解説で使った理論の、原典または信頼できる解説へのリンク。</p>
+  <div class="links">
+    <div><h3>中心：Discipline</h3><ul><li><a href="https://udspace.udel.edu/items/93c800e9-9d5f-443d-9e9f-2785353b8cd0" target="_blank" rel="noopener">Smith & Lewis (2011) Toward a Theory of Paradox</a></li><li><a href="https://www.cambridge.org/core/journals/journal-of-management-and-organization/article/making-strategy-work-the-role-of-the-middle-manager/67F7764DA9D101095B34DD7A68FFA6A6" target="_blank" rel="noopener">Floyd & Wooldridge のミドルの4つの戦略的役割（解説論文）</a></li><li><a href="https://en.wikipedia.org/wiki/Procedural_justice" target="_blank" rel="noopener">手続き的公正とレーベンソールのルール（Wikipedia）</a></li><li><a href="https://ideas.repec.org/a/inm/ororsc/v13y2002i1p18-35.html" target="_blank" rel="noopener">Simons (2002) Behavioral Integrity</a></li><li><a href="https://jimcollins.com/concepts/a-culture-of-discipline.html" target="_blank" rel="noopener">Jim Collins: A Culture of Discipline</a></li></ul></div>
+    <div><h3>上から下へ：Cascade</h3><ul><li><a href="https://sloanreview.mit.edu/?p=2605" target="_blank" rel="noopener">Nonaka (1988) Toward Middle-Up-Down Management</a></li><li><a href="https://newsroom.haas.berkeley.edu/?p=16755" target="_blank" rel="noopener">野中郁次郎インタビュー（Berkeley Haas）</a></li><li><a href="https://bookplus.nikkei.com/atcl/column/080400108/080400003/" target="_blank" rel="noopener">『知識創造企業』の解説（日経BOOKプラス）</a></li><li><a href="https://irp.fas.org/doddir/army/adp6_0.pdf" target="_blank" rel="noopener">ADP 6-0 Mission Command（米陸軍ドクトリン）</a></li></ul></div>
+    <div><h3>下：Enable</h3><ul><li><a href="https://archive.org/stream/20200601-the-servant-as-leader/20200601_THE%20SERVANT%20AS%20LEADER_djvu.txt" target="_blank" rel="noopener">Greenleaf: The Servant as Leader（Internet Archive）</a></li><li><a href="https://en.wikipedia.org/wiki/Lewin%27s_equation" target="_blank" rel="noopener">Lewin's equation（Wikipedia）</a></li><li><a href="https://dash.harvard.edu/handle/1/37968728" target="_blank" rel="noopener">Edmondson (1999) Psychological Safety and Learning Behavior in Work Teams</a></li><li><a href="https://www.michigan.gov/documents/mdhhs/Google-and-Psychological-Safety_684425_7.pdf" target="_blank" rel="noopener">Google Project Aristotle の報告（re:Work 記事の転載）</a></li><li><a href="https://books.google.com/books/about/Leading_Teams.html?id=SxnLvgVqVtIC" target="_blank" rel="noopener">Hackman: Leading Teams（Google Books）</a></li><li><a href="https://www.ifm.eng.cam.ac.uk/research/dstools/demings-14-points/" target="_blank" rel="noopener">Deming's 14 Points（Cambridge IfM）</a></li></ul></div>
+    <div><h3>横：Connect</h3><ul><li><a href="https://en.wikipedia.org/wiki/The_Goal" target="_blank" rel="noopener">The Goal（Wikipedia）</a></li><li><a href="https://a16z.com/2015/11/13/high-output-management/" target="_blank" rel="noopener">High Output Management（a16z）</a></li><li><a href="https://www.imf.org/external/pubs/ft/fandd/2015/12/book3.htm" target="_blank" rel="noopener">The Silo Effect 書評（IMF Finance & Development）</a></li><li><a href="https://sloanreview.mit.edu/article/integrating-the-enterprise" target="_blank" rel="noopener">Integrating the Enterprise（MIT Sloan Management Review）</a></li><li><a href="https://www.gsb.stanford.edu/insights/gen-stanley-mcchrystal-adapt-win-21st-century" target="_blank" rel="noopener">McChrystal: Team of Teams の講演記事（Stanford GSB）</a></li></ul></div>
+    <div><h3>土台：Engage</h3><ul><li><a href="https://ci.nii.ac.jp/ncid/BA01425053?l=ja" target="_blank" rel="noopener">Kotter: The General Managers（CiNii 書誌）</a></li><li><a href="https://bsc.hks.harvard.edu/files/2023/04/kotter_what_leaders_really_do_hbr_2001.pdf" target="_blank" rel="noopener">Kotter: What Leaders Really Do（HBR 2001）</a></li><li><a href="https://www.maxwellleadership.com/blog/best-practices-of-leading-down/" target="_blank" rel="noopener">Maxwell Leadership: Best Practices of Leading Down</a></li><li><a href="https://www.doi.org/10.1016/1048-9843(95)90036-5" target="_blank" rel="noopener">Graen & Uhl-Bien (1995) LMX（DOI）</a></li><li><a href="https://en.wikipedia.org/wiki/Leader%E2%80%93member_exchange_theory" target="_blank" rel="noopener">Leader–member exchange theory（Wikipedia）</a></li><li><a href="https://typeset.io/pdf/an-integrative-model-of-organizational-trust-past-present-zzxdl4x7uc.pdf" target="_blank" rel="noopener">Mayer, Davis & Schoorman (1995) An Integrative Model of Organizational Trust</a></li><li><a href="https://doi.org/10.1023/a:1015630930326" target="_blank" rel="noopener">Schaufeli et al. (2002) The Measurement of Engagement and Burnout</a></li></ul></div>
+  </div>
+</section>
+
+<p class="note">理論の紹介は要点のみで、原典の表現そのものではない。</p>
+
+</div>
+</body>
+</html>
