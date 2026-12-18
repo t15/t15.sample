@@ -92,6 +92,12 @@
   .miss b { color: var(--pen); margin-right: 6px; }
   .refs { margin-top: 14px; font-size: 0.78rem; color: var(--sub); }
 
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 8px 32px; border-top: 1px solid var(--line-strong); padding-top: 16px; }
+  .links h3 { margin: 12px 0 4px; font-size: 0.9rem; color: var(--navy); font-weight: 600; }
+  .links ul { margin: 0; padding-left: 1.1em; font-size: 0.85rem; }
+  .links li { margin: 6px 0; }
+  .links a { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .links a:hover { color: var(--navy); }
   .note { font-size: 0.8rem; color: var(--sub); border-top: 1px solid var(--line); padding-top: 16px; margin-top: 24px; }
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
@@ -106,7 +112,7 @@
 <div class="container">
 
 <nav class="toc">
-  <a href="#map">概念図</a><a href="#core">中心：Discipline</a><a href="#down">上から下へ：Cascade</a><a href="#up">下：Enable</a><a href="#side">横：Connect</a><a href="#base">土台：Engage</a>
+  <a href="#map">概念図</a><a href="#core">中心：Discipline</a><a href="#down">上から下へ：Cascade</a><a href="#up">下：Enable</a><a href="#side">横：Connect</a><a href="#base">土台：Engage</a><a href="#links">参考リンク</a>
 </nav>
 
 <section id="map">
@@ -331,6 +337,18 @@
       <p class="refs">参考：J. コッター『The General Managers』（1982）／J. C. マクスウェル『360度リーダー』（2005）／G. グレーン ＆ M. ウール＝ビーン（1995）LMX理論／R. メイヤー、J. デイビス ＆ D. スクールマン（1995）信頼の統合モデル／W. シャウフェリら（2002）ワーク・エンゲージメント</p>
     </div>
   </article>
+</section>
+
+<section id="links">
+  <h2>参考リンク</h2>
+  <p class="desc">各要素の解説で使った理論の、原典または信頼できる解説へのリンク。</p>
+  <div class="links">
+    <div><h3>中心：Discipline</h3><ul><li><a href="https://udspace.udel.edu/items/93c800e9-9d5f-443d-9e9f-2785353b8cd0" target="_blank" rel="noopener">Smith & Lewis (2011) Toward a Theory of Paradox</a></li><li><a href="https://www.cambridge.org/core/journals/journal-of-management-and-organization/article/making-strategy-work-the-role-of-the-middle-manager/67F7764DA9D101095B34DD7A68FFA6A6" target="_blank" rel="noopener">Floyd & Wooldridge のミドルの4つの戦略的役割（解説論文）</a></li><li><a href="https://en.wikipedia.org/wiki/Procedural_justice" target="_blank" rel="noopener">手続き的公正とレーベンソールのルール（Wikipedia）</a></li><li><a href="https://ideas.repec.org/a/inm/ororsc/v13y2002i1p18-35.html" target="_blank" rel="noopener">Simons (2002) Behavioral Integrity</a></li><li><a href="https://jimcollins.com/concepts/a-culture-of-discipline.html" target="_blank" rel="noopener">Jim Collins: A Culture of Discipline</a></li></ul></div>
+    <div><h3>上から下へ：Cascade</h3><ul><li><a href="https://sloanreview.mit.edu/?p=2605" target="_blank" rel="noopener">Nonaka (1988) Toward Middle-Up-Down Management</a></li><li><a href="https://newsroom.haas.berkeley.edu/?p=16755" target="_blank" rel="noopener">野中郁次郎インタビュー（Berkeley Haas）</a></li><li><a href="https://bookplus.nikkei.com/atcl/column/080400108/080400003/" target="_blank" rel="noopener">『知識創造企業』の解説（日経BOOKプラス）</a></li><li><a href="https://irp.fas.org/doddir/army/adp6_0.pdf" target="_blank" rel="noopener">ADP 6-0 Mission Command（米陸軍ドクトリン）</a></li></ul></div>
+    <div><h3>下：Enable</h3><ul><li><a href="https://archive.org/stream/20200601-the-servant-as-leader/20200601_THE%20SERVANT%20AS%20LEADER_djvu.txt" target="_blank" rel="noopener">Greenleaf: The Servant as Leader（Internet Archive）</a></li><li><a href="https://en.wikipedia.org/wiki/Lewin%27s_equation" target="_blank" rel="noopener">Lewin's equation（Wikipedia）</a></li><li><a href="https://dash.harvard.edu/handle/1/37968728" target="_blank" rel="noopener">Edmondson (1999) Psychological Safety and Learning Behavior in Work Teams</a></li><li><a href="https://www.michigan.gov/documents/mdhhs/Google-and-Psychological-Safety_684425_7.pdf" target="_blank" rel="noopener">Google Project Aristotle の報告（re:Work 記事の転載）</a></li><li><a href="https://books.google.com/books/about/Leading_Teams.html?id=SxnLvgVqVtIC" target="_blank" rel="noopener">Hackman: Leading Teams（Google Books）</a></li><li><a href="https://www.ifm.eng.cam.ac.uk/research/dstools/demings-14-points/" target="_blank" rel="noopener">Deming's 14 Points（Cambridge IfM）</a></li></ul></div>
+    <div><h3>横：Connect</h3><ul><li><a href="https://en.wikipedia.org/wiki/The_Goal" target="_blank" rel="noopener">The Goal（Wikipedia）</a></li><li><a href="https://a16z.com/2015/11/13/high-output-management/" target="_blank" rel="noopener">High Output Management（a16z）</a></li><li><a href="https://www.imf.org/external/pubs/ft/fandd/2015/12/book3.htm" target="_blank" rel="noopener">The Silo Effect 書評（IMF Finance & Development）</a></li><li><a href="https://sloanreview.mit.edu/article/integrating-the-enterprise" target="_blank" rel="noopener">Integrating the Enterprise（MIT Sloan Management Review）</a></li><li><a href="https://www.gsb.stanford.edu/insights/gen-stanley-mcchrystal-adapt-win-21st-century" target="_blank" rel="noopener">McChrystal: Team of Teams の講演記事（Stanford GSB）</a></li></ul></div>
+    <div><h3>土台：Engage</h3><ul><li><a href="https://ci.nii.ac.jp/ncid/BA01425053?l=ja" target="_blank" rel="noopener">Kotter: The General Managers（CiNii 書誌）</a></li><li><a href="https://bsc.hks.harvard.edu/files/2023/04/kotter_what_leaders_really_do_hbr_2001.pdf" target="_blank" rel="noopener">Kotter: What Leaders Really Do（HBR 2001）</a></li><li><a href="https://www.maxwellleadership.com/blog/best-practices-of-leading-down/" target="_blank" rel="noopener">Maxwell Leadership: Best Practices of Leading Down</a></li><li><a href="https://www.doi.org/10.1016/1048-9843(95)90036-5" target="_blank" rel="noopener">Graen & Uhl-Bien (1995) LMX（DOI）</a></li><li><a href="https://en.wikipedia.org/wiki/Leader%E2%80%93member_exchange_theory" target="_blank" rel="noopener">Leader–member exchange theory（Wikipedia）</a></li><li><a href="https://typeset.io/pdf/an-integrative-model-of-organizational-trust-past-present-zzxdl4x7uc.pdf" target="_blank" rel="noopener">Mayer, Davis & Schoorman (1995) An Integrative Model of Organizational Trust</a></li><li><a href="https://doi.org/10.1023/a:1015630930326" target="_blank" rel="noopener">Schaufeli et al. (2002) The Measurement of Engagement and Burnout</a></li></ul></div>
+  </div>
 </section>
 
 <p class="note">理論の紹介は要点のみで、原典の表現そのものではない。</p>
