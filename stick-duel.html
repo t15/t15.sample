@@ -2,7 +2,7 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>木の棒からの決闘</title>
+<title>きのぼうからのけっとう</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#111427;color:#fff4da;font:16px system-ui}
@@ -13,7 +13,7 @@ a,small,footer{color:#bac1db;font-size:13px}
 b,summary{color:#ffd475}
 article,details{background:#212641;border:1px solid #454b6b;border-radius:16px;overflow:hidden;margin:10px 0}
 section,details{padding:14px}
-section div{width:46%}
+section b{white-space:nowrap}section div{flex:1;min-width:0}
 section div:last-child{text-align:right}
 meter{display:block;width:100%}
 i{display:block;background:#101427;border-radius:8px;margin:6px 0;overflow:hidden}
@@ -34,17 +34,34 @@ details nav{padding:12px 0 6px}
 details button{font-size:14px}
 footer button{flex:none;background:none;color:#bac1db;box-shadow:none;font-size:12px}
 [hidden]{display:none}
+#help{flex:none;background:#303956;color:#ffdb89;box-shadow:none;padding:8px 12px;font-size:14px}
+dialog{background:#212641;color:inherit;border:2px solid #ffce70;border-radius:18px;width:min(92%,420px);padding:20px;max-height:90dvh}
+dialog::backdrop{background:#080b20cf}
+dialog h2{text-align:center;margin:0;color:#ffce70}
+dialog p{text-align:left;line-height:1.7}
+dialog button{width:100%;margin-bottom:5px}
+#gear{font-size:14px}
+@media(max-width:420px){section{padding:10px;gap:4px;font-size:14px}nav button{font-size:14px}#gear,footer span{font-size:12px}#intent,#log{font-size:14px}}
 </style>
 <main>
-<a href="index.html">‹ 一覧へ</a>
-<header><h1>木の棒からの決闘</h1><b id="gold"></b></header>
+<header><a href="index.html">‹ いちらんへ</a><button id="help">？ あそびかた</button></header>
+<dialog id="guide" aria-labelledby="guideTitle">
+<h2 id="guideTitle">あそびかた</h2>
+<p>きのぼうで はじめよう！<br>あいての たいりょくを 0 にしたら かち。<br>9にんに かって おうさまに なろう！</p>
+<p><b>こうげき</b>　あいての たいりょくを へらすよ。</p>
+<p><b>まもる</b>　あいての こうげきを ふせぐよ。つよい こうげきが くるときに おすすめ！</p>
+<p><b>おおわざ</b>　こうげきを ふせいだ すぐあとに つかえるよ。つよさは いつもの 3ばい！</p>
+<p>かったら おかねが もらえるよ。おみせで けんや たてを かって つよくなろう！</p>
+<form method="dialog"><button autofocus>わかった！</button></form>
+</dialog>
+<header><h1>きのぼうからのけっとう</h1><b id="gold"></b></header>
 <article>
 <section>
 <div>あなた<i><em id="bar"></em></i><small id="life"></small></div>
-<b>VS</b>
+<b>たい</b>
 <div id="foe"><span id="nameplate"></span><i><em id="enemyBar"></em></i><small id="enemyLife"></small></div>
 </section>
-<svg viewBox="0 0 640 214" role="img" aria-label="夕暮れの城で向かい合う二人の騎士">
+<svg viewBox="0 0 640 214" role="img" aria-label="ゆうぐれの おしろで むかいあう ふたりの きし">
 <defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#775499"/><stop offset="1" stop-color="#ff9866"/></linearGradient>
 <g id="tower" fill="#45385e"><path d="M0 180V58H-6V34H6V44H16V34H28V44H38V34H50V58H44V180Z"/><path fill="#ffc670" d="M18 90V72Q22 64 26 72V90Z"/></g>
@@ -66,23 +83,23 @@ footer button{flex:none;background:none;color:#bac1db;box-shadow:none;font-size:
 <p id="log" aria-live="polite"></p>
 <p><b id="intent"></b></p>
 <nav id="actions">
-<button id="attack"></button><button id="heavy">大技<small>集中を消費</small></button><button id="guard">ガード<small>防いで集中</small></button>
+<button id="attack"></button><button id="heavy">おおわざ<small>つよさ 3ばい</small></button><button id="guard">まもる<small>ふせぐ</small></button>
 </nav>
 <nav id="again" hidden><button id="next"></button></nav>
 </article>
 <details open>
 <summary id="gear"></summary>
 <nav><button id="weapon"></button><button id="shield"></button></nav>
-<small>購入するとすぐ装備。盾は毎回のダメージを軽減します。ガードで攻撃を完全に防ぐと、次のターンに大技が使えます。</small>
+<small>かったら すぐに つかえるよ。けんで こうげきが つよくなるよ。たてが あると たいりょくが へりにくくなるよ。</small>
 </details>
-<footer><span id="record"></span><button id="reset">最初から</button></footer>
+<footer><span id="record"></span><button id="reset">はじめから</button></footer>
 </main>
 <script>
 const $=id=>document.getElementById(id)
-const weapons=['木の棒','銅の剣','鋼の剣','星の剣']
-const shields=['盾なし','木の盾','鉄の盾','星の盾']
+const weapons=['きのぼう','どうのけん','はがねのけん','ほしのけん']
+const shields=['たてなし','きのたて','てつのたて','ほしのたて']
 const costs=[30,70,120]
-const names=['見習い','野盗','門番','傭兵','剣士','近衛兵','将軍','黒騎士','決闘王']
+const names=['みならい','やとう','もんばん','ようへい','けんし','このえへい','しょうぐん','くろきし','けっとうおう']
 const key='stick-duel-v1'
 let coins=0,wins=0,w=0,s=0,saved=true
 try{
@@ -113,34 +130,34 @@ function start(){
  enemy=max=46+level*21
  turn=0
  focus=false
- render(level===8?'王座をかけた決闘！':'相手の動きを読んで戦おう')
+ render(level===8?'おうさまに ちょうせん！':'あいての つぎの てを みよう')
 }
 function render(message){
  power=[1,2,0,1,2][turn%5]*(10+level*3)
  const damage=power?Math.max(1,power-s*3):0
  const over=!hp||!enemy
- $('gold').textContent='● '+coins+' G'
- $('life').textContent=hp+' / 100 HP'
- $('enemyLife').textContent=enemy+' / '+max+' HP'
+ $('gold').textContent='● '+coins+' まい'
+ $('life').textContent='たいりょく '+hp+' / 100'
+ $('enemyLife').textContent='たいりょく '+enemy+' / '+max
  $('bar').style.width=hp+'%'
  $('enemyBar').style.width=enemy/max*100+'%'
  $('nameplate').textContent=names[level]
  $('hero').innerHTML=knight(w,s)
  $('rival').innerHTML=knight(Math.min(3,Math.floor(level/2)),Math.floor(level/3))
  $('log').textContent=message
- $('intent').textContent=over?(hp?'装備を整えて次の戦いへ':'全回復して再挑戦できます'):power?'相手の次の手　'+(turn%5===1||turn%5===4?'強打':'攻撃')+'  −'+damage+' HP':'相手は休憩中！ 攻撃のチャンス'
+ $('intent').textContent=over?(hp?'おみせで つよくなろう！':'たいりょくを もどして もういちど！'):power?'つぎは　'+(turn%5===1||turn%5===4?'つよい こうげき':'こうげき')+'  −'+damage:'あいては おやすみ！ いまだ！'
  $('actions').hidden=over
  $('again').hidden=!over
- $('next').textContent=!hp?'再挑戦':wins>=9?'王座防衛戦へ':'次の決闘へ'
- $('attack').innerHTML='攻撃<small>'+ (12+w*6)+' ダメージ</small>'
+ $('next').textContent=!hp?'もういちど':wins>=9?'おうざを まもる':'つぎの たたかいへ'
+ $('attack').innerHTML='こうげき<small>'+ (12+w*6)+' へらす</small>'
  $('heavy').disabled=!focus
- $('heavy').innerHTML='大技<small>'+(focus?(12+w*6)*3+' ダメージ':'要集中')+'</small>'
- $('gear').textContent='武具屋　'+weapons[w]+' / '+shields[s]
- for(const [id,n,list,bonus] of [['weapon',w,weapons,'攻撃 +6'],['shield',s,shields,'防御 +3']]){
+ $('heavy').innerHTML='おおわざ<small>'+(focus?(12+w*6)*3+' へらす':'まもったあと')+'</small>'
+ $('gear').textContent='おみせ　'+weapons[w]+' / '+shields[s]
+ for(const [id,n,list,bonus] of [['weapon',w,weapons,'こうげき +6'],['shield',s,shields,'まもり +3']]){
   $(id).disabled=n===3||coins<costs[n]
-  $(id).innerHTML=n===3?list[n]+' 装備済み':list[n+1]+' '+costs[n]+' G<small>'+bonus+'</small>'
+  $(id).innerHTML=n===3?list[n]+'  そうびずみ':list[n+1]+' '+costs[n]+' まい<small>'+bonus+'</small>'
  }
- $('record').textContent=wins+'勝　'+(saved?'戦績・装備を自動保存':'保存できません')
+ $('record').textContent=wins+'かい かった　'+(saved?'じどうほぞん':'ほぞんできません')
 }
 function play(move){
  if(!hp||!enemy||move==='heavy'&&!focus)return
@@ -152,14 +169,14 @@ function play(move){
  hp=Math.max(0,hp-hurt)
  focus=guard&&power>0
  turn++
- let msg=guard?(focus?'防御成功！ 次は大技を使える':'攻撃が来なかった…'):hit+' 与えた　／　'+hurt+' 受けた'
+ let msg=guard?(focus?'ふせいだ！ おおわざが つかえるよ':'こうげきが こなかった…'):hit+' あたえた　／　'+hurt+' うけた'
  if(!enemy){
   const reward=40+level*5
   coins+=reward
   wins++
   save()
-  msg=(wins===9?'王座獲得！':wins>9?'防衛成功！':'勝利！')+' ＋'+reward+' G'
- }else if(!hp)msg='敗北…　装備とお金はそのままです'
+  msg=(wins===9?'おうさまに なった！':wins>9?'おうざを まもった！':'かった！')+' ＋'+reward+' まい'
+ }else if(!hp)msg='まけた… おかねと どうぐは のこるよ'
  render(msg)
  for(const [id,x] of [['hero',guard?-8:85],['rival',incoming&&enemy?75:-6]]){
   $(id).animate([{transform:'translateX(0)'},{transform:'translateX('+x+'px)'},{transform:'translateX(0)'}],260)
@@ -173,18 +190,27 @@ function buy(type){
  if(type==='weapon')w++
  else s++
  save()
- render((type==='weapon'?weapons[w]:shields[s])+'を装備した！')
+ render((type==='weapon'?weapons[w]:shields[s])+'を そうびした！')
 }
 $('weapon').onclick=()=>buy('weapon')
 $('shield').onclick=()=>buy('shield')
 $('next').onclick=start
 $('reset').onclick=()=>{
- if(confirm('お金・装備・勝利数を消して最初から遊びますか？')){
+ if(confirm('おかねも どうぐも かった かずも ぜんぶ けして はじめから あそぶ？')){
   coins=wins=w=s=0
   save()
   start()
  }
 }
 start()
+const guide=$('guide')
+$('help').onclick=()=>guide.showModal()
+guide.onclose=()=>{
+ try{localStorage.setItem(key+'-guide','1')}catch{}
+}
+try{
+ if(!localStorage.getItem(key+'-guide'))guide.showModal()
+}catch{guide.showModal()}
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "92e0d1cad21d41a6a085a45900fa1972"}'></script><!-- End Cloudflare Web Analytics -->
 </html>
