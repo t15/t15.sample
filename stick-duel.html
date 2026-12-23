@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>木の棒からの決闘</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111427;color:#fff4da;font:16px system-ui}
+main{max-width:760px;margin:auto;padding:16px}
+header,section,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:clamp(18px,4vw,28px)}
+a,small,footer{color:#bac1db;font-size:13px}
+b,summary{color:#ffd475}
+article,details{background:#212641;border:1px solid #454b6b;border-radius:16px;overflow:hidden;margin:10px 0}
+section,details{padding:14px}
+section div{width:46%}
+section div:last-child{text-align:right}
+meter{display:block;width:100%}
+i{display:block;background:#101427;border-radius:8px;margin:6px 0;overflow:hidden}
+em{display:block;background:#52e4c4;height:10px;transition:width .2s}
+#enemyBar{background:#ff816f;margin-left:auto}
+svg{display:block;width:100%}
+p{text-align:center;margin:12px 0}
+nav{display:flex;gap:8px;padding:0 12px 14px}
+button{flex:1;border:none;background:#ffce70;color:#271c31;font:bold 16px system-ui;padding:12px 2px;border-radius:9px;box-shadow:0 4px #a36546;cursor:pointer;touch-action:manipulation}
+button:hover{filter:brightness(1.1)}
+button:active{transform:translateY(2px)}
+button:disabled{opacity:.52;cursor:default}
+button small{display:block;color:inherit;font-size:12px}
+#guard{background:#80dddb;box-shadow:0 4px #317a92}
+#heavy{background:#ff9682;box-shadow:0 4px #ab5365}
+summary{cursor:pointer;font-weight:bold}
+details nav{padding:12px 0 6px}
+details button{font-size:14px}
+footer button{flex:none;background:none;color:#bac1db;box-shadow:none;font-size:12px}
+[hidden]{display:none}
+</style>
+<main>
+<a href="index.html">‹ 一覧へ</a>
+<header><h1>木の棒からの決闘</h1><b id="gold"></b></header>
+<article>
+<section>
+<div>あなた<i><em id="bar"></em></i><small id="life"></small></div>
+<b>VS</b>
+<div id="foe"><span id="nameplate"></span><i><em id="enemyBar"></em></i><small id="enemyLife"></small></div>
+</section>
+<svg viewBox="0 0 640 214" role="img" aria-label="夕暮れの城で向かい合う二人の騎士">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#775499"/><stop offset="1" stop-color="#ff9866"/></linearGradient>
+<g id="tower" fill="#45385e"><path d="M0 180V58H-6V34H6V44H16V34H28V44H38V34H50V58H44V180Z"/><path fill="#ffc670" d="M18 90V72Q22 64 26 72V90Z"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H640V214H0Z"/>
+<circle cx="320" cy="110" r="72" fill="#ffe3a1"/>
+<path fill="#a16280" d="M0 100L92 52 209 127 260 95 350 144 472 60 640 122V180H0Z"/>
+<path fill="#685078" d="M0 145L118 92 299 160 404 113 466 138 600 77 640 120V180H0Z"/>
+<use href="#tower" x="24"/><use href="#tower" x="572"/>
+<path stroke="#45385e" stroke-width="4" d="M46 40V0M594 40V0"/>
+<path fill="#51dec6" d="M48 2h55L88 12l15 11H48Z"/>
+<path fill="#ff7869" d="M592 2h-55l15 10-15 11h55Z"/>
+<path fill="#342d50" d="M0 157H640V214H0Z"/>
+<path fill="#88708a" d="M0 167H640V196H0Z"/>
+<path stroke="#d79789" stroke-width="4" d="M0 167H640M0 195H640"/>
+<g transform="translate(194 178)" color="#47dcc7"><g id="hero"></g></g>
+<g transform="translate(446 178) scale(-1 1)" color="#ff7365"><g id="rival"></g></g>
+</svg>
+<p id="log" aria-live="polite"></p>
+<p><b id="intent"></b></p>
+<nav id="actions">
+<button id="attack"></button><button id="heavy">大技<small>集中を消費</small></button><button id="guard">ガード<small>防いで集中</small></button>
+</nav>
+<nav id="again" hidden><button id="next"></button></nav>
+</article>
+<details open>
+<summary id="gear"></summary>
+<nav><button id="weapon"></button><button id="shield"></button></nav>
+<small>購入するとすぐ装備。盾は毎回のダメージを軽減します。ガードで攻撃を完全に防ぐと、次のターンに大技が使えます。</small>
+</details>
+<footer><span id="record"></span><button id="reset">最初から</button></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const weapons=['木の棒','銅の剣','鋼の剣','星の剣']
+const shields=['盾なし','木の盾','鉄の盾','星の盾']
+const costs=[30,70,120]
+const names=['見習い','野盗','門番','傭兵','剣士','近衛兵','将軍','黒騎士','決闘王']
+const key='stick-duel-v1'
+let coins=0,wins=0,w=0,s=0,saved=true
+try{
+ const data=JSON.parse(localStorage.getItem(key))
+ if(Array.isArray(data)&&data.length===4&&data.every(n=>Number.isSafeInteger(n)&&n>=0)&&data[2]<=3&&data[3]<=3)
+   [coins,wins,w,s]=data
+}catch{saved=false}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify([coins,wins,w,s]))}catch{saved=false}
+}
+function knight(blade,shield){
+ const metal=['#a66641','#ffab63','#def4ff','#ffe35c']
+ return '<ellipse rx="49" ry="8" fill="#392e52" opacity=".6"/><g stroke="#211e37" stroke-width="5" stroke-linejoin="round">'+
+ '<path fill="currentColor" d="M-17-68L-62-22-28-15 9-47Z"/><path fill="#514969" d="M-21-35H20L33-3H9L1-21-9-3H-32Z"/>'+
+ '<rect x="-23" y="-71" width="46" height="46" rx="10" fill="currentColor"/>'+
+ '<path fill="currentColor" d="M-7-105Q-23-141-53-106L-29-110-19-90Z"/>'+
+ '<path fill="#dad9ea" d="M-31-59V-86Q-29-111 0-111Q27-111 29-83V-59Z"/>'+
+ '<path fill="#302d49" d="M-6-85H32V-72H-6Z"/><path stroke="currentColor" d="M6-80H22"/>'+
+ '<g transform="translate(34 -43) rotate(40)"><path stroke="#50334a" stroke-width="10" d="M0 12V-20"/>'+
+ (blade?'<path fill="'+metal[blade]+'" d="M-9-13V-72L0-87 9-72V-13Z"/><path stroke="#ffd172" stroke-width="8" d="M-18-14H18"/>':'<rect x="-6" y="-74" width="12" height="83" rx="5" fill="#bf8054"/>')+
+ '</g><circle cx="30" cy="-43" r="10" fill="#817897"/>'+
+ (shield?'<path fill="'+metal[shield]+'" d="M-42-62L-21-68 0-62V-36L-21-20-42-36Z"/><path fill="currentColor" d="M-21-55L-12-44-21-33-30-44Z"/>':'')+'</g>'
+}
+let hp,enemy,max,turn,focus,power,level
+function start(){
+ level=Math.min(wins,8)
+ hp=100
+ enemy=max=46+level*21
+ turn=0
+ focus=false
+ render(level===8?'王座をかけた決闘！':'相手の動きを読んで戦おう')
+}
+function render(message){
+ power=[1,2,0,1,2][turn%5]*(10+level*3)
+ const damage=power?Math.max(1,power-s*3):0
+ const over=!hp||!enemy
+ $('gold').textContent='● '+coins+' G'
+ $('life').textContent=hp+' / 100 HP'
+ $('enemyLife').textContent=enemy+' / '+max+' HP'
+ $('bar').style.width=hp+'%'
+ $('enemyBar').style.width=enemy/max*100+'%'
+ $('nameplate').textContent=names[level]
+ $('hero').innerHTML=knight(w,s)
+ $('rival').innerHTML=knight(Math.min(3,Math.floor(level/2)),Math.floor(level/3))
+ $('log').textContent=message
+ $('intent').textContent=over?(hp?'装備を整えて次の戦いへ':'全回復して再挑戦できます'):power?'相手の次の手　'+(turn%5===1||turn%5===4?'強打':'攻撃')+'  −'+damage+' HP':'相手は休憩中！ 攻撃のチャンス'
+ $('actions').hidden=over
+ $('again').hidden=!over
+ $('next').textContent=!hp?'再挑戦':wins>=9?'王座防衛戦へ':'次の決闘へ'
+ $('attack').innerHTML='攻撃<small>'+ (12+w*6)+' ダメージ</small>'
+ $('heavy').disabled=!focus
+ $('heavy').innerHTML='大技<small>'+(focus?(12+w*6)*3+' ダメージ':'要集中')+'</small>'
+ $('gear').textContent='武具屋　'+weapons[w]+' / '+shields[s]
+ for(const [id,n,list,bonus] of [['weapon',w,weapons,'攻撃 +6'],['shield',s,shields,'防御 +3']]){
+  $(id).disabled=n===3||coins<costs[n]
+  $(id).innerHTML=n===3?list[n]+' 装備済み':list[n+1]+' '+costs[n]+' G<small>'+bonus+'</small>'
+ }
+ $('record').textContent=wins+'勝　'+(saved?'戦績・装備を自動保存':'保存できません')
+}
+function play(move){
+ if(!hp||!enemy||move==='heavy'&&!focus)return
+ const incoming=power
+ const guard=move==='guard'
+ const hit=guard?0:(12+w*6)*(move==='heavy'?3:1)
+ enemy=Math.max(0,enemy-hit)
+ const hurt=guard||!enemy||!power?0:Math.max(1,power-s*3)
+ hp=Math.max(0,hp-hurt)
+ focus=guard&&power>0
+ turn++
+ let msg=guard?(focus?'防御成功！ 次は大技を使える':'攻撃が来なかった…'):hit+' 与えた　／　'+hurt+' 受けた'
+ if(!enemy){
+  const reward=40+level*5
+  coins+=reward
+  wins++
+  save()
+  msg=(wins===9?'王座獲得！':wins>9?'防衛成功！':'勝利！')+' ＋'+reward+' G'
+ }else if(!hp)msg='敗北…　装備とお金はそのままです'
+ render(msg)
+ for(const [id,x] of [['hero',guard?-8:85],['rival',incoming&&enemy?75:-6]]){
+  $(id).animate([{transform:'translateX(0)'},{transform:'translateX('+x+'px)'},{transform:'translateX(0)'}],260)
+ }
+}
+for(const move of ['attack','heavy','guard'])$(move).onclick=()=>play(move)
+function buy(type){
+ const cost=costs[type==='weapon'?w:s]
+ if(!cost||coins<cost)return
+ coins-=cost
+ if(type==='weapon')w++
+ else s++
+ save()
+ render((type==='weapon'?weapons[w]:shields[s])+'を装備した！')
+}
+$('weapon').onclick=()=>buy('weapon')
+$('shield').onclick=()=>buy('shield')
+$('next').onclick=start
+$('reset').onclick=()=>{
+ if(confirm('お金・装備・勝利数を消して最初から遊びますか？')){
+  coins=wins=w=s=0
+  save()
+  start()
+ }
+}
+start()
+</script>
+</html>
