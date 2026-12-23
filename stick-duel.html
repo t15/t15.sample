@@ -42,12 +42,16 @@ dialog p{text-align:left;line-height:1.7}
 dialog button{width:100%;margin-bottom:5px}
 #gear{font-size:14px}
 @media(max-width:420px){section{padding:10px;gap:4px;font-size:14px}nav button{font-size:14px}#gear,footer span{font-size:12px}#intent,#log{font-size:14px}}
+aside{border-left:3px solid #ffce70;padding:0 10px;font-size:14px;line-height:1.6}
+#story{color:#e0e4ff}
+#nameplate{font-size:14px}
+@media(max-width:380px){#gear,#nameplate{font-size:12px}h1{font-size:16px}}
 </style>
 <main>
 <header><a href="index.html">‹ いちらんへ</a><button id="help">？ あそびかた</button></header>
 <dialog id="guide" aria-labelledby="guideTitle">
 <h2 id="guideTitle">あそびかた</h2>
-<p>きのぼうで はじめよう！<br>あいての たいりょくを 0 にしたら かち。<br>9にんに かって おうさまに なろう！</p>
+<p>きのぼうで はじめよう！<br>あいての たいりょくを 0 にしたら かち。<br>ぜんぶで 27せん！ おうさまに なって、そらの ほしを とりもどそう。</p>
 <p><b>こうげき</b>　あいての たいりょくを へらすよ。</p>
 <p><b>まもる</b>　あいての こうげきを ふせぐよ。つよい こうげきが くるときに おすすめ！</p>
 <p><b>おおわざ</b>　こうげきを ふせいだ すぐあとに つかえるよ。つよさは いつもの 3ばい！</p>
@@ -55,6 +59,7 @@ dialog button{width:100%;margin-bottom:5px}
 <form method="dialog"><button autofocus>わかった！</button></form>
 </dialog>
 <header><h1>きのぼうからのけっとう</h1><b id="gold"></b></header>
+<aside><b id="chapter"></b><div id="story"></div></aside>
 <article>
 <section>
 <div>あなた<i><em id="bar"></em></i><small id="life"></small></div>
@@ -70,6 +75,7 @@ dialog button{width:100%;margin-bottom:5px}
 <circle cx="320" cy="110" r="72" fill="#ffe3a1"/>
 <path fill="#a16280" d="M0 100L92 52 209 127 260 95 350 144 472 60 640 122V180H0Z"/>
 <path fill="#685078" d="M0 145L118 92 299 160 404 113 466 138 600 77 640 120V180H0Z"/>
+<g id="scenery"></g>
 <use href="#tower" x="24"/><use href="#tower" x="572"/>
 <path stroke="#45385e" stroke-width="4" d="M46 40V0M594 40V0"/>
 <path fill="#51dec6" d="M48 2h55L88 12l15 11H48Z"/>
@@ -96,22 +102,39 @@ dialog button{width:100%;margin-bottom:5px}
 </main>
 <script>
 const $=id=>document.getElementById(id)
-const weapons=['きのぼう','どうのけん','はがねのけん','ほしのけん']
-const shields=['たてなし','きのたて','てつのたて','ほしのたて']
-const costs=[30,70,120]
-const names=['みならい','やとう','もんばん','ようへい','けんし','このえへい','しょうぐん','くろきし','けっとうおう']
+const weapons=['きのぼう','どうのけん','はがねのけん','ほしのけん','もりのけん','つきのけん','にじのけん']
+const shields=['たてなし','きのたて','てつのたて','ほしのたて','もりのたて','つきのたて','にじのたて']
+const costs=[30,70,120,180,240,300]
+const names=['みならい','やとう','もんばん','ようへい','けんし','このえへい','しょうぐん','くろきし','けっとうおう',
+ 'もりのばんにん','こけのきし','つたのけんし','きりのかりうど','はなのきし','いばらのへい','おおきなき','ふくろうきし','もりのぬし',
+ 'くものへいし','かぜのけんし','つきのうさぎ','ほしのかりうど','よぞらのきし','かみなりおう','かげのけんし','りゅうきし','よるのおう']
+const chapters=['おしろの たいかい','ほしふる もり','そらの とう']
+const tales=[
+ 'あるよる、ほしが ぜんぶ きえた。きのぼうを にぎって、おしろへ はしった。',
+ '「おうさまなら ほしを さがしに いけるよ」もんばんが みちを あけた。',
+ 'あと すこしで おうさまだ。むらの みんなの こえが きこえる。',
+ 'おうさまに なった きみに、ふくろうが てがみを とどけた。「もりに ほしが おちたよ」',
+ 'きりの なかで きらり。ほしの かけらが こみちを てらしている。',
+ 'もりの ぬしが そらへ のびる はしごを まもっている。ちからを みせよう！',
+ 'はしごの うえは くもの せかい。とうの てっぺんで ほしが ないている。',
+ '「よるのおうは ひとりぼっち。ほしを あつめて いるんだ」と うさぎが いった。',
+ '「ぼくが ともだちに なるよ」「ならば しょうぶだ！」とうの てっぺんまで あとすこし。'
+]
+const patterns=[[1,2,0,1,2],[2,0,1,2,0],[1,1,2,0],[2,1,2,0,1,0],[2,2,0,1,2,0]]
+let stage=0
 const key='stick-duel-v1'
 let coins=0,wins=0,w=0,s=0,saved=true
 try{
  const data=JSON.parse(localStorage.getItem(key))
- if(Array.isArray(data)&&data.length===4&&data.every(n=>Number.isSafeInteger(n)&&n>=0)&&data[2]<=3&&data[3]<=3)
-   [coins,wins,w,s]=data
+ if(Array.isArray(data)&&[4,5].includes(data.length)&&data.every(n=>Number.isSafeInteger(n)&&n>=0)&&data[2]<=6&&data[3]<=6){
+   [coins,wins,w,s,stage=Math.min(data[1],9)]=data
+ }
 }catch{saved=false}
 function save(){
- try{localStorage.setItem(key,JSON.stringify([coins,wins,w,s]))}catch{saved=false}
+ try{localStorage.setItem(key,JSON.stringify([coins,wins,w,s,stage]))}catch{saved=false}
 }
 function knight(blade,shield){
- const metal=['#a66641','#ffab63','#def4ff','#ffe35c']
+ const metal=['#a66641','#ffab63','#def4ff','#ffe35c','#80ffa0','#92dfff','#ff96ef']
  return '<ellipse rx="49" ry="8" fill="#392e52" opacity=".6"/><g stroke="#211e37" stroke-width="5" stroke-linejoin="round">'+
  '<path fill="currentColor" d="M-17-68L-62-22-28-15 9-47Z"/><path fill="#514969" d="M-21-35H20L33-3H9L1-21-9-3H-32Z"/>'+
  '<rect x="-23" y="-71" width="46" height="46" rx="10" fill="currentColor"/>'+
@@ -123,17 +146,32 @@ function knight(blade,shield){
  '</g><circle cx="30" cy="-43" r="10" fill="#817897"/>'+
  (shield?'<path fill="'+metal[shield]+'" d="M-42-62L-21-68 0-62V-36L-21-20-42-36Z"/><path fill="currentColor" d="M-21-55L-12-44-21-33-30-44Z"/>':'')+'</g>'
 }
-let hp,enemy,max,turn,focus,power,level
+let hp,enemy,max,turn,focus,power,level,pattern,strength
 function start(){
- level=Math.min(wins,8)
+ level=stage<27?stage:(stage*7+4)%27
+ const chapter=Math.floor(level/9)
+ const finale=level%9===8
+ $('chapter').textContent=stage>=27?'ほしぞら たいかい　'+(stage-26)+'せんめ':(chapter+1)+'しょう　'+chapters[chapter]+'　'+(level%9+1)+' / 9'
+ $('story').textContent=stage>=27?'ほしが もどった そらの した、なかまたちと うでくらべ！':tales[Math.floor(level/3)]
+ const colors=[['#775499','#ff9866','#ffe3a1','#ff7365'],['#123449','#42bc99','#d4ffad','#a8ed55'],['#171544','#7860bc','#ecedff','#eb82e8']][chapter]
+ document.querySelectorAll('#sky stop').forEach((stop,i)=>stop.setAttribute('stop-color',colors[i]))
+ document.querySelector('svg circle').setAttribute('fill',colors[2])
+ $('rival').parentNode.setAttribute('color',colors[3])
+ const trees=[86,126,162,212,428,478,514,554].map((x,i)=>
+  '<path transform="translate('+x+' 160) scale('+(1-i%4*.16)+')" fill="#214356" d="M-6 0V-16H-42L-20-56H-33L-14-90H-24L0-138 24-90H14L33-56H20L42-16H6V0Z"/>').join('')
+ const stars=Array.from({length:30},(_,i)=>
+  '<circle fill="#fff7cd" cx="'+(i*83%640)+'" cy="'+(6+i*i*17%82)+'" r="'+(1+i%3*.5)+'"/>').join('')
+ $('scenery').innerHTML=chapter===1?trees:chapter===2||stage>=27?stars:''
+ pattern=patterns[stage>=27?stage%5:level<9?0:finale?4:1+level%3]
+ strength=stage>=27?46:level<9?10+level*3:31+Math.floor(level/2)
  hp=100
- enemy=max=46+level*21
+ enemy=max=stage>=27?470+level*3:level<9?46+level*21:235+(level-9)*15+(finale?42:0)
  turn=0
  focus=false
- render(level===8?'おうさまに ちょうせん！':'あいての つぎの てを みよう')
+ render(finale?names[level]+'に ちょうせん！':'あいての つぎの てを みよう')
 }
 function render(message){
- power=[1,2,0,1,2][turn%5]*(10+level*3)
+ power=pattern[turn%pattern.length]*strength
  const damage=power?Math.max(1,power-s*3):0
  const over=!hp||!enemy
  $('gold').textContent='● '+coins+' まい'
@@ -143,19 +181,19 @@ function render(message){
  $('enemyBar').style.width=enemy/max*100+'%'
  $('nameplate').textContent=names[level]
  $('hero').innerHTML=knight(w,s)
- $('rival').innerHTML=knight(Math.min(3,Math.floor(level/2)),Math.floor(level/3))
+ $('rival').innerHTML=knight(Math.min(6,Math.floor(level/2)),Math.min(6,Math.floor(level/3)))
  $('log').textContent=message
- $('intent').textContent=over?(hp?'おみせで つよくなろう！':'たいりょくを もどして もういちど！'):power?'つぎは　'+(turn%5===1||turn%5===4?'つよい こうげき':'こうげき')+'  −'+damage:'あいては おやすみ！ いまだ！'
+ $('intent').textContent=over?(hp?'おみせで つよくなろう！':'たいりょくを もどして もういちど！'):power?'つぎは　'+(power===2*strength?'つよい こうげき':'こうげき')+'  −'+damage:'あいては おやすみ！ いまだ！'
  $('actions').hidden=over
  $('again').hidden=!over
- $('next').textContent=!hp?'もういちど':wins>=9?'おうざを まもる':'つぎの たたかいへ'
+ $('next').textContent=!hp?'もういちど':stage>=27?'ほしぞら たいかいへ':stage%9===0?'つぎの しょうへ':'つぎの たたかいへ'
  $('attack').innerHTML='こうげき<small>'+ (12+w*6)+' へらす</small>'
  $('heavy').disabled=!focus
  $('heavy').innerHTML='おおわざ<small>'+(focus?(12+w*6)*3+' へらす':'まもったあと')+'</small>'
  $('gear').textContent='おみせ　'+weapons[w]+' / '+shields[s]
  for(const [id,n,list,bonus] of [['weapon',w,weapons,'こうげき +6'],['shield',s,shields,'まもり +3']]){
-  $(id).disabled=n===3||coins<costs[n]
-  $(id).innerHTML=n===3?list[n]+'  そうびずみ':list[n+1]+' '+costs[n]+' まい<small>'+bonus+'</small>'
+  $(id).disabled=n===costs.length||coins<costs[n]
+  $(id).innerHTML=n===costs.length?list[n]+'  そうびずみ':list[n+1]+' '+costs[n]+' まい<small>'+bonus+'</small>'
  }
  $('record').textContent=wins+'かい かった　'+(saved?'じどうほぞん':'ほぞんできません')
 }
@@ -174,8 +212,13 @@ function play(move){
   const reward=40+level*5
   coins+=reward
   wins++
+  stage++
+  if(stage===27){
+   $('chapter').textContent='おしまい　★　ほしの やくそく'
+   $('story').textContent='ふたりで ほしを そらに かえした。きのぼうを ふると、よるのおうが ほしを ひとつ またたかせた。'
+  }
   save()
-  msg=(wins===9?'おうさまに なった！':wins>9?'おうざを まもった！':'かった！')+' ＋'+reward+' まい'
+  msg=(stage===9?'おうさまに なった！':stage===18?'はしごを みつけた！':stage===27?'ほしが もどった！':'かった！')+' ＋'+reward+' まい'
  }else if(!hp)msg='まけた… おかねと どうぐは のこるよ'
  render(msg)
  for(const [id,x] of [['hero',guard?-8:85],['rival',incoming&&enemy?75:-6]]){
@@ -197,7 +240,7 @@ $('shield').onclick=()=>buy('shield')
 $('next').onclick=start
 $('reset').onclick=()=>{
  if(confirm('おかねも どうぐも かった かずも ぜんぶ けして はじめから あそぶ？')){
-  coins=wins=w=s=0
+  stage=coins=wins=w=s=0
   save()
   start()
  }
