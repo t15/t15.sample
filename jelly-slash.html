@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>ゼリーすくい合戦</title>
-<meta name="claude:search" content="スプーンの斬撃をよけるアクションゲーム。ゼリーを左右に動かして大スプーンの斬撃をかわしながらお客さんに近づき、25秒耐えると反撃する。食べる側になって斬撃を飛ばす遊び方も選べる。赤白チェックのテーブルクロスが敷かれた食堂を3Dで描いている。">
+<meta name="claude:search" content="スプーンの斬撃をよけるアクションゲーム。ゼリーを左右に動かして大スプーンの斬撃をかわしながらお客さんに近づき、25秒耐えると反撃する。食べる側になって斬撃を飛ばす遊び方も選べる。赤白チェックのテーブルクロスが敷かれた食堂を3Dで描いている。くまおさん作「斬撃豆腐」のオマージュ作品（非公式）。">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 :root{--bg:#e9e4f2;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -11,8 +11,10 @@ html,body{margin:0;height:100%}
 body{background:var(--bg);display:flex;align-items:center;justify-content:center}
 #w{position:relative;width:min(100%,calc((100vh - 8px)*.6));aspect-ratio:3/5;border-radius:8px;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none;user-select:none;cursor:pointer}
+#credit{position:absolute;left:3.5%;right:3.5%;bottom:1%;min-height:36px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:6px;background:#2a1410d9;color:#fff;font:12px/1.4 sans-serif}
+#credit[hidden]{display:none}
 </style></head><body>
-<div id="w"><canvas id="v"></canvas><canvas id="c" width="1080" height="1800" tabindex="0" aria-label="ゼリー斬りゲーム。左右キーで移動、スペースで開始"></canvas></div>
+<div id="w"><canvas id="v"></canvas><canvas id="c" width="1080" height="1800" tabindex="0" aria-label="ゼリー斬りゲーム。左右キーで移動、スペースで開始"></canvas><a id="credit" href="https://zangeki-tofu.kumao.app/" target="_blank" rel="noopener">くまおさん作「斬撃豆腐」のオマージュ作品です（非公式）↗</a></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const cv=document.getElementById('c'),g=cv.getContext('2d');g.scale(3,3);
@@ -171,6 +173,7 @@ function roles(y){['よける側','切る側'].forEach((n,i)=>{const on=(role=='
 function buttons(){roles(state=='dead'?408:286);MODES.forEach((m,i)=>{g.fillStyle=['#1470a8','#b01e52','#52249e'][i];g.fillRect(24+i*106,478,100,58);g.strokeStyle=mode==i+1?'#ffd45c':'#fff6';g.lineWidth=3;g.strokeRect(24+i*106,478,100,58);text(m,507,21,'#fff',74+i*106);text((role=='cut'?['ソーダ・易','いちご・中','ぶどう・難']:['かんたん','ふつう','むずい'])[i],527,12,'#fff',74+i*106)})}
 const GUEST=['やさしいおばあちゃん','腹ぺこ会社員','大食い王'];
 function draw(){
+ document.getElementById('credit').hidden=state!='title';
  if(built!=mode)buildGuest(mode);
  const k=L+','+Rt+','+ti();for(const o of splat.children)o.material.color.set(TASTE[ti()][0]);if(k!=key){key=k;if(jm){me.remove(jm);jm.geometry.dispose()}jm=jelly(L,Rt,me)}
  fx.clear();
