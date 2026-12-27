@@ -19,7 +19,7 @@ const cv=document.getElementById('c'),g=cv.getContext('2d');g.scale(3,3);
 const W=360,H=600,A={x0:16,x1:344,y0:240,y1:580},SIZE=20;
 const MODES=['一匙流','二匙流','三匙流'],SC=1.9,cx=()=>p.x+(L+Rt)/2*SC;
 let L=-18,Rt=18,R=SIZE,hp=100,inv=0,lost=0,bits=[],mode=1,state='title',p,S=[],t=0,next,count,shake=0,best=0,deadT=0,cut=0,tries=0,boom=false,swing=0,dir=1,drag=null,keys={},last=0;
-try{best=+localStorage.getItem('pudBest')||0}catch(e){}
+try{best=+localStorage.getItem('jellyBest')||0}catch(e){}
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function start(){state='play';p={x:180,y:660,vx:0};tries++;eaten=0;boom=false;hp=100;L=-18;Rt=18;inv=0;bits=[];S=[];t=0;next=.8;count=0}
 function add(tx,delay,o={}){S.push({tx,t:0,delay,sx:o.sx,aim:o.aim,feint:o.feint,w:16,on:false,col:['#8b3dff','#ff3355','#14c98a'][S.length%mode]})}
@@ -68,7 +68,7 @@ const SAY=[
  [['まだまだねぇ','もっとがんばりなさいな','おいしくいただいたよ'],['あら、危なかったわ','ひやひやしたねぇ']],
  [['まだまだだな','昼休みに余裕で完食','出直してこい'],['危なかった…！','残業より手ごわかった']],
  [['前菜にもならん！','まだまだだな！','おかわりはまだか！'],['ぬう、危なかった…','この俺が焦るとは…']]];
-function die(s){const near=SAY[mode-1][t>GOAL*.65?1:0];p.say=near[Math.random()*near.length|0];state='dead';deadT=0;cut=s.a;shake=14;if(t>best){best=t;p.record=true;try{localStorage.setItem('pudBest',t)}catch(e){}}}
+function die(s){const near=SAY[mode-1][t>GOAL*.65?1:0];p.say=near[Math.random()*near.length|0];state='dead';deadT=0;cut=s.a;shake=14;if(t>best){best=t;p.record=true;try{localStorage.setItem('jellyBest',t)}catch(e){}}}
 function update(d){
  shake*=.88;swing=Math.max(0,swing-d*5);
  for(const b of bits){b.age=(b.age||0)+d;if(b.age<.5){b.vy+=600*d;b.x+=b.vx*d;b.y=Math.min(p.y+20,b.y+b.vy*d);b.a+=d*b.va}}
@@ -83,7 +83,7 @@ function update(d){
  const kx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0);
  const ox=p.x;
  if(role=='cut')aimX=clamp(aimX-kx*260*d,30,330);else p.x=clamp(p.x+kx*310*d,A.x0-L*SC,A.x1-Rt*SC);p.y=660-375*Math.min(1,t/GOAL);
- if(t>=GOAL){state='win';t=GOAL;deadT=0;S=[];best=GOAL;try{localStorage.setItem('pudBest',GOAL)}catch(e){}return}
+ if(t>=GOAL){state='win';t=GOAL;deadT=0;S=[];best=GOAL;try{localStorage.setItem('jellyBest',GOAL)}catch(e){}return}
  p.vx=p.vx*.8+(p.x-ox)*.2;
  if(role=='cut'){cool-=d;flee(d);if(down&&t-down.t>.22&&cool<=0){down.held=true;fire(aimAt(down.x),0)}}
  else if(t>=next)attack();
