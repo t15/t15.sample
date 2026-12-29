@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>わたしの友人グラフ</title>
+<meta name="claude:search" content="自分を中心に、友人のつながりを描くソーシャルグラフ。親しさの輪に友人を並べ、グループを色の島で示す。友人の追加、線でつなぐ、ドラッグで親しさを変える、共通の友人やつなぎ役を見つける、といった操作ができる。黄色い帯と白い図の画面。friend graph, social network map, sociogram.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#191919);--ink:light-dark(#221d14,#f1eee6);--sub:light-dark(#6a6355,#aaa495);
+--line:light-dark(#e4dfd2,#38352e);--bar:light-dark(#ffd43b,#3b310c);--soft:light-dark(#fff6d1,#29251a);
+--ring:light-dark(#cfc7b2,#4a463b);
+--c0:light-dark(#257de0,#338ced);--c1:light-dark(#f47230,#e76624);--c2:light-dark(#00b894,#00a888);--c3:light-dark(#f2a600,#d28e05);
+--c4:light-dark(#ee7fac,#e24d8b);--c5:light-dark(#008a17,#0aac23);--c6:light-dark(#6a4ce2,#9887ef);--c7:light-dark(#ec4647,#eb6263)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 350px}
+header{grid-column:1/-1;background:var(--bar);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px 20px}
+h1{font-size:25px;font-weight:900;line-height:1.1;margin:0 auto 0 0}
+h2{font-size:17px;font-weight:900;margin:26px 0 6px}
+p{margin:0 0 10px}small,.sub{font-size:13px;color:var(--sub)}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:12px;border:1.5px solid var(--ring);background:var(--bg);min-height:44px;padding:6px 13px}
+input,select,textarea{width:100%}
+button{cursor:pointer;font-weight:700}button:hover:not(:disabled){border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--c0);outline-offset:2px}
+#add{display:flex;gap:8px}#add input{width:190px}#add button{flex:none}
+#stage{position:relative;overflow:hidden}
+svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.n{cursor:pointer;outline:none}.n circle{stroke:var(--bg);stroke-width:2}
+.n text{text-anchor:middle;font-weight:700}
+.nm,.gn{fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;font-size:13px}
+.gn{font-weight:900;font-size:15px;text-anchor:middle;pointer-events:none}
+.n.on circle,.n:focus-visible circle{stroke:var(--ink);stroke-width:3.5}
+.rg{fill:none;stroke:var(--ring);stroke-width:1.2;stroke-dasharray:2 6;stroke-linecap:round}
+.rg.hot{stroke:var(--ink);stroke-width:2.5}
+.rt{fill:var(--sub);font-size:13px;text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+#zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}#zoom button{min-width:44px}
+#mode{position:absolute;left:12px;right:12px;top:12px;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px}
+#mode button{color:var(--ink);flex:none}[hidden]{display:none!important}
+aside{border-left:1.5px solid var(--line);overflow-y:auto;padding:18px 20px 32px}
+aside h2:first-child{margin-top:0}
+.note{background:var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:20px}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px}.row>span{flex:1}
+.who{display:flex;width:100%;gap:9px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 2px;background:none}
+.who:hover{background:var(--soft)}.who b{font-weight:700}.who small{margin-left:auto;text-align:right}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{display:inline-flex;gap:7px;align-items:center;font-size:15px}
+label{display:block;font-size:13px;color:var(--sub);margin:12px 0 4px}
+label+*{color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#toast{position:fixed;left:50%;bottom:20px;translate:-50%;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 18px;max-width:90vw;z-index:3}
+@media(max-width:820px){html,body{height:auto}body{display:block}#stage{height:62vh;height:62svh;border-bottom:1.5px solid var(--line)}
+aside{border:0;overflow:visible;padding-inline:16px}header{padding:12px 16px}#add{flex:1 1 230px}#add input{width:auto;flex:1}}
+</style>
+</head>
+<body>
+<header>
+  <h1>わたしの友人グラフ</h1>
+  <form id="add"><input id="newName" aria-label="追加する友人の名前" placeholder="友人の名前" maxlength="24" autocomplete="off"><button class="main">追加</button></form>
+  <button id="undo" disabled>元に戻す</button>
+</header>
+<main id="stage">
+  <svg id="svg" aria-label="友人のつながりの図"></svg>
+  <div id="mode" hidden><span id="modeText"></span><button id="modeEnd">終わる</button></div>
+  <div id="zoom"><button id="zi" aria-label="拡大">＋</button><button id="zo" aria-label="縮小">−</button><button id="zf">全体</button></div>
+</main>
+<aside id="panel"></aside>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const $ = id => document.getElementById(id), svg = $('svg'), panel = $('panel');
+const KEY = 'friend-graph-v1', CLOSE = ['', '親友', '友だち', '知り合い'], RAD = [0, .36, .66, .95];
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const cv = c => c >= 0 && c < 8 ? `var(--c${c})` : 'var(--sub)';
+
+/* ---------- データ ---------- */
+function sample() {
+  const groups = ['高校', '大学', '職場', 'ボルダリング', 'ご近所'].map((name, i) => ({ id: 'g' + i, name, c: i }));
+  // 名前, グループ, 親しさ(1=親友)
+  const raw = [['あかり',0,1],['そうた',0,2],['みさき',0,2],['たくみ',0,3],['ゆづき',0,3],
+    ['けんと',1,1],['りこ',1,2],['はるか',1,2],['しょう',1,3],['まお',1,3],
+    ['佐野さん',2,2],['りょうじ',2,1],['千葉さん',2,3],['ミナ',2,2],['大友さん',2,3],['ひろ',2,3],
+    ['ナギサ',3,2],['テツ',3,2],['カイ',3,3],['ゆうこ',3,3],
+    ['森さん',4,3],['アンナ',4,2],['パン屋の健さん',4,3]];
+  const people = raw.map(([name, g, close], i) => ({ id: 'p' + i, name, g: 'g' + g, close, memo: '' }));
+  people[0].memo = '毎年いっしょに花火を見に行く。';
+  people[16].memo = 'ミナの紹介でジムに通い始めた。';
+  const links = '0-1 0-2 0-3 1-2 1-3 2-4 0-4 5-6 5-7 6-7 5-8 7-9 6-9 10-11 10-12 11-13 11-14 12-14 13-15 10-14 16-17 16-18 17-18 17-19 20-21 21-22 0-5 2-6 13-16 13-17 11-5 21-16'
+    .split(' ').map(s => s.split('-').map(n => 'p' + n));
+  return { sample: true, groups, people, links, no: [] };
+}
+const blank = () => ({ sample: false, groups: ['学校', '仕事', '趣味'].map((name, i) => ({ id: 'g' + i, name, c: i })), people: [], links: [], no: [] });
+// 外から来たデータは形を整えてから使う
+function clean(d) {
+  if (!d || !Array.isArray(d.people) || !Array.isArray(d.groups) || !d.groups.length) throw 0;
+  const groups = d.groups.map((g, i) => ({ id: String(g.id), name: String(g.name).slice(0, 20), c: Number.isInteger(g.c) ? g.c : i }));
+  const gs = new Set(groups.map(g => g.id));
+  const people = d.people.map(p => ({ id: String(p.id), name: String(p.name).slice(0, 24), g: gs.has(String(p.g)) ? String(p.g) : groups[0].id,
+    close: [1, 2, 3].includes(p.close) ? p.close : 2, memo: String(p.memo || '') }));
+  const ps = new Set(people.map(p => p.id));
+  if (ps.size !== people.length || gs.size !== groups.length) throw 0;
+  const seen = new Set(), pairs = a => (Array.isArray(a) ? a : []).filter(l => Array.isArray(l)).map(l => [String(l[0]), String(l[1])])
+    .filter(([a, b]) => a !== b && ps.has(a) && ps.has(b));
+  return { sample: !!d.sample, groups, people, no: pairs(d.no),
+    links: pairs(d.links).filter(l => { const k = [...l].sort().join('|'); return !seen.has(k) && seen.add(k); }) };
+}
+let db, sel = null, grp = null, q = '', linking = false, view = 'home', past = [], saveOk = true;
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const P = id => db.people.find(p => p.id === id), G = id => db.groups.find(g => g.id === id);
+const nb = id => db.links.flatMap(([a, b]) => a === id ? [b] : b === id ? [a] : []);
+const same = (l, a, b) => l[0] === a && l[1] === b || l[0] === b && l[1] === a;
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(db)); saveOk = true; } catch { saveOk = false; } $('undo').disabled = !past.length; }
+function edit(fn, { panel: re = true, move = true } = {}) {
+  past.push(JSON.stringify(db)); if (past.length > 60) past.shift();
+  fn(); persist(); if (move) heat(); else paint(); if (re) side();
+}
+let tt; function toast(s) { $('toast').textContent = s; $('toast').hidden = false; clearTimeout(tt); tt = setTimeout(() => $('toast').hidden = true, 2600); }
+function toggleLink(a, b) {
+  const has = db.links.some(l => same(l, a, b));
+  edit(() => { db.links = has ? db.links.filter(l => !same(l, a, b)) : [...db.links, [a, b]]; });
+  toast(`${P(a).name} と ${P(b).name} ${has ? 'の線を外しました' : 'をつなぎました'}`);
+}
+
+/* ---------- 配置：輪＝親しさ、方角＝グループ ---------- */
+const pos = {}; let W = 800, H = 600, RX = 300, RY = 240, R = 19, alpha = 0, raf = 0, k = 1, tx = 0, ty = 0, drag = null;
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+function sectors() {
+  const s = {}, act = db.groups.filter(g => db.people.some(p => p.g === g.id));
+  const size = g => db.people.filter(p => p.g === g.id).length + 1.5, tot = act.reduce((a, g) => a + size(g), 0);
+  let a = -Math.PI * .8;
+  for (const g of act) { const w = size(g) / tot * 2 * Math.PI; s[g.id] = { a: a + w / 2, w }; a += w; }
+  return s;
+}
+const wrap = d => Math.atan2(Math.sin(d), Math.cos(d));
+function step() {
+  const S = sectors(), ps = db.people;
+  ps.forEach(p => {
+    if (pos[p.id]) return;
+    const m = ps.filter(o => o.g === p.g), i = m.indexOf(p), s = S[p.g], a = s.a + ((i + .5) / m.length - .5) * s.w * .8;
+    pos[p.id] = { x: Math.cos(a) * RX * RAD[p.close], y: Math.sin(a) * RY * RAD[p.close] };
+  });
+  for (const [a, b] of db.links) {
+    const u = pos[a], v = pos[b], f = (P(a).g === P(b).g ? .02 : .006) * alpha;
+    const dx = v.x - u.x, dy = v.y - u.y; u.x += dx * f; u.y += dy * f; v.x -= dx * f; v.y -= dy * f;
+  }
+  const cx = R * 3.4, cy = R * 2.7;
+  for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) {
+    const u = pos[ps[i].id], v = pos[ps[j].id]; let dx = (v.x - u.x) / cx, dy = (v.y - u.y) / cy, d = Math.hypot(dx, dy);
+    if (d >= 1) continue; if (d < .01) { dx = .01 * (i % 2 ? 1 : -1); dy = .01; d = .014; }
+    const f = (1 - d) / d * .35; u.x -= dx * f * cx; u.y -= dy * f * cy; v.x += dx * f * cx; v.y += dy * f * cy;
+  }
+  for (const p of ps) {
+    const o = pos[p.id], s = S[p.g]; let r = Math.hypot(o.x / RX, o.y / RY) || .01, a = Math.atan2(o.y / RY, o.x / RX);
+    const d = wrap(a - s.a), lim = s.w * .36;
+    if (Math.abs(d) > lim) a -= (d - Math.sign(d) * lim) * .3;
+    r += (RAD[p.close] - r) * .3;
+    o.x = Math.cos(a) * r * RX; o.y = Math.sin(a) * r * RY;
+  }
+  if (drag?.id && drag.moved && pos[drag.id]) { pos[drag.id].x = drag.x; pos[drag.id].y = drag.y; }
+}
+function heat() {
+  for (const id in pos) if (!P(id)) delete pos[id];
+  alpha = 1; if (still.matches) { for (let i = 0; i < 160; i++) step(); alpha = 0; paint(); return; }
+  if (!raf) raf = requestAnimationFrame(tick);
+}
+function tick() { raf = 0; step(); alpha *= .97; paint(); if (alpha > .02 || drag?.id && drag.moved) raf = requestAnimationFrame(tick); }
+
+/* ---------- 描画 ---------- */
+function hull(pts) {
+  pts = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]); if (pts.length < 3) return pts;
+  const half = a => { const h = []; for (const p of a) { while (h.length > 1) { const [u, v] = h.slice(-2); if ((v[0] - u[0]) * (p[1] - u[1]) - (v[1] - u[1]) * (p[0] - u[0]) > 0) break; h.pop(); } h.push(p); } h.pop(); return h; };
+  return [...half(pts), ...half([...pts].reverse())];
+}
+const X = x => W / 2 + tx + x * k, Y = y => H / 2 + ty + y * k, f1 = n => n.toFixed(1);
+function lit() {
+  if (q) return new Set(db.people.filter(p => p.name.includes(q) || p.memo.includes(q)).map(p => p.id));
+  if (linking) return null;
+  if (sel) return new Set([sel, ...nb(sel)]);
+  if (grp) return new Set(db.people.filter(p => p.g === grp).map(p => p.id));
+  return null;
+}
+const els = new Map();
+svg.innerHTML = '<g id="back"></g><g id="nodes"></g><g id="front" pointer-events="none"></g>';
+function nodeEl(id) {
+  let g = els.get(id);
+  if (!g) {
+    g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('tabindex', 0); g.setAttribute('role', 'button'); g.dataset.id = id;
+    g.innerHTML = '<circle r="24" style="fill:transparent;stroke:none"/><circle/><text dy=".36em"/><text class="nm"/>';
+    $('nodes').append(g); els.set(id, g);
+  }
+  return g;
+}
+function paint() {
+  const L = lit(), on = id => !L || L.has(id), at = id => [X(pos[id].x), Y(pos[id].y)];
+  for (const p of db.people) if (!pos[p.id]) { step(); break; }
+  let b = '';
+  for (const g of db.groups) {
+    const m = db.people.filter(p => p.g === g.id); if (!m.length) continue;
+    const h = hull(m.map(p => at(p.id))), dim = L && !m.some(p => L.has(p.id));
+    b += `<path d="M${h.map(p => p.map(f1).join()).join('L')}${h.length < 3 ? 'l.1 0' : 'Z'}" style="fill:${cv(g.c)};stroke:${cv(g.c)};stroke-width:${R * 3.2};stroke-linejoin:round;stroke-linecap:round;opacity:${dim ? .05 : .16}"/>`;
+  }
+  const hot = drag?.id && drag.moved ? ringOf(drag.x, drag.y) : 0;
+  for (const c of [3, 2, 1]) b += `<ellipse class="rg${hot === c ? ' hot' : ''}" cx="${f1(X(0))}" cy="${f1(Y(0))}" rx="${f1(RX * RAD[c] * k)}" ry="${f1(RY * RAD[c] * k)}"/>`;
+  if (sel && P(sel)) { const [x, y] = at(sel); b += `<path d="M${X(0)} ${Y(0)}L${x} ${y}" style="stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 5"/>`; }
+  for (const [u, v] of db.links) {
+    const a = P(u), c = P(v), [x1, y1] = at(u), [x2, y2] = at(v), inn = a.g === c.g;
+    const strong = sel ? u === sel || v === sel : !L || L.has(u) && L.has(v);
+    const mx = X((pos[u].x + pos[v].x) / 2 * (inn ? 1 : .7)), my = Y((pos[u].y + pos[v].y) / 2 * (inn ? 1 : .7));
+    b += `<path d="M${f1(x1)} ${f1(y1)}Q${f1(mx)} ${f1(my)} ${f1(x2)} ${f1(y2)}" style="fill:none;stroke:${inn ? cv(G(a.g).c) : 'var(--ink)'};stroke-width:${sel && strong ? 3.5 : 2};opacity:${strong || linking ? inn ? .75 : .6 : .1}"/>`;
+  }
+  $('back').innerHTML = b;
+
+  for (const [id, g] of els) if (id !== 'me' && !P(id)) { g.remove(); els.delete(id); }
+  const boxes = [], hit = r => boxes.some(o => r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1]);
+  const wide = (s, z) => [...s].reduce((a, c) => a + (c.charCodeAt(0) < 256 ? .6 : 1), 0) * z;
+  const all = [{ id: 'me', name: '自分' }, ...db.people];
+  const xy = p => p.id === 'me' ? [X(0), Y(0)] : at(p.id), rad = p => p.id === 'me' ? R * 1.35 : p.close === 1 ? R * 1.15 : p.close === 2 ? R : R * .85;
+  for (const p of all) { const [x, y] = xy(p), r = rad(p) - 2; boxes.push([x - r, y - r, x + r, y + r]); }
+  // グループ名は島の上端に置く
+  let fr = '';
+  for (const g of db.groups) {
+    const m = db.people.filter(p => p.g === g.id); if (!m.length) continue;
+    const t = m.map(p => at(p.id)).sort((a, b) => a[1] - b[1]), w = wide(g.name, 15) / 2;
+    const spots = t.flatMap(([x, y]) => [[x, y - R * 1.7], [x - w - R, y - R], [x + w + R, y - R]]);
+    const box = ([x, y]) => [x - w, y - 13, x + w, y + 4];
+    const s = spots.find(s => !hit(box(s)) && s[0] - w > 2 && s[0] + w < W - 2 && s[1] > 14) || spots[0];
+    boxes.push(box(s));
+    fr += `<text class="gn" x="${f1(s[0])}" y="${f1(s[1])}" style="opacity:${L && !m.some(p => L.has(p.id)) ? .25 : 1}">${esc(g.name)}</text>`;
+  }
+  const rank = p => p.id === sel ? 0 : L && L.has(p.id) ? 1 : 1 + (p.close || 0);
+  for (const p of [...all].sort((a, b) => rank(a) - rank(b))) {
+    const g = nodeEl(p.id), me = p.id === 'me', [x, y] = xy(p), r = rad(p), [, c, t, n] = g.children, col = me ? -1 : G(p.g).c;
+    g.setAttribute('class', 'n' + (p.id === sel ? ' on' : '')); g.setAttribute('transform', `translate(${f1(x)} ${f1(y)})`);
+    g.setAttribute('aria-label', me ? '自分（全体表示に戻る）' : `${p.name}、${G(p.g).name}、${CLOSE[p.close]}`);
+    g.style.opacity = me || on(p.id) ? 1 : .22;
+    c.setAttribute('r', f1(r)); c.style.fill = me ? 'var(--ink)' : cv(col);
+    t.textContent = me ? '自分' : [...p.name][0]; t.style.fontSize = (me ? r * .62 : r * .85) + 'px';
+    t.style.fill = me ? 'var(--bg)' : col === 5 || col === 6 ? 'light-dark(#fff,#111)' : '#111';
+    n.textContent = me ? '' : p.name; n.setAttribute('y', f1(r + 14));
+    const w = wide(p.name, 13) / 2, bx = [x - w, y + r + 3, x + w, y + r + 17], show = me || p.id === sel || !hit(bx);
+    n.style.display = show ? '' : 'none'; if (show && !me) boxes.push(bx);
+  }
+  // 輪の名前は空いている方角に
+  for (const c of [1, 2, 3]) for (let i = 0; i < 48; i++) {
+    const a = Math.PI / 2 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * Math.PI / 24, x = X(Math.cos(a) * RX * RAD[c]), y = Y(Math.sin(a) * RY * RAD[c]) + 5, w = wide(CLOSE[c], 13) / 2 + 3;
+    const bx = [x - w, y - 13, x + w, y + 4]; if (hit(bx) || x - w < 0 || x + w > W || y > H - 4) continue;
+    fr += `<text class="rt" x="${f1(x)}" y="${f1(y)}">${CLOSE[c]}</text>`; boxes.push(bx); break;
+  }
+  $('front').innerHTML = fr;
+  $('mode').hidden = !linking; if (linking) $('modeText').textContent = `${P(sel).name} とつなぐ人を選ぶ（もう一度で外す）`;
+}
+
+/* ---------- 横のパネル ---------- */
+const dot = p => `<i class="dot" style="background:${cv(G(p.g).c)}"></i>`;
+const who = (p, note) => `<button class="who" data-a="pick" data-v="${esc(p.id)}">${dot(p)}<b>${esc(p.name)}</b><small>${esc(note)}</small></button>`;
+function listAll() {
+  const hits = db.people.filter(p => !q || p.name.includes(q) || p.memo.includes(q));
+  return hits.length ? hits.map(p => who(p, `${G(p.g).name}・${nb(p.id).length}本`)).join('') : '<p class="sub">見つかりません。</p>';
+}
+function guesses() {
+  const out = [], ps = db.people;
+  for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) {
+    const a = ps[i].id, b = ps[j].id; if (db.links.some(l => same(l, a, b)) || db.no.some(l => same(l, a, b))) continue;
+    const nbB = nb(b), c = nb(a).filter(x => nbB.includes(x)); if (c.length > 1) out.push({ a, b, c });
+  }
+  return out.sort((x, y) => y.c.length - x.c.length).slice(0, 3);
+}
+function side() {
+  let h = '';
+  if (view === 'data') {
+    h = `<h2>データの書き出しと読み込み</h2><p>下の文字をコピーして保存しておくと、別の端末でも貼り付けて復元できます。</p>
+    <textarea id="json" rows="12" aria-label="グラフのデータ" spellcheck="false">${esc(JSON.stringify(db))}</textarea>
+    <div class="chips" style="margin-top:10px"><button class="main" data-a="copy">コピー</button><button data-a="load">この内容を読み込む</button><button data-a="home">閉じる</button></div>`;
+  } else if (sel && P(sel)) {
+    const p = P(sel), ns = nb(sel), rest = db.people.filter(o => o.id !== sel && !ns.includes(o.id));
+    h = `<div class="row"><span class="sub">友人の詳細</span><button data-a="home">閉じる</button></div>
+    <input id="pname" aria-label="名前" value="${esc(p.name)}" maxlength="24" style="font-size:22px;font-weight:900">
+    <label>親しさ</label><div class="seg">${[1, 2, 3].map(c => `<button data-a="close" data-v="${c}" aria-pressed="${p.close === c}">${CLOSE[c]}</button>`).join('')}</div>
+    <label for="pgroup">グループ</label><select id="pgroup">${db.groups.map(g => `<option value="${esc(g.id)}"${g.id === p.g ? ' selected' : ''}>${esc(g.name)}</option>`).join('')}<option value="+">新しいグループを作る</option></select>
+    <label for="pmemo">メモ</label><textarea id="pmemo" rows="2" placeholder="出会った場所、誕生日、好きなものなど">${esc(p.memo)}</textarea>
+    <h2>つながっている人 ${ns.length}人</h2>
+    ${ns.map(P).map(o => `<div class="row" style="margin:0"><span>${who(o, G(o.g).name)}</span><button data-a="cut" data-v="${esc(o.id)}" aria-label="${esc(o.name)}との線を外す">外す</button></div>`).join('') || '<p class="sub">まだ線がありません。</p>'}
+    ${rest.length ? `<div class="row" style="margin-top:12px"><button class="main" data-a="linkmode" style="flex:none">図の上でつなぐ</button><select id="plink" aria-label="つなぐ相手を選ぶ"><option value="">名前から選ぶ</option>${rest.map(o => `<option value="${esc(o.id)}">${esc(o.name)}</option>`).join('')}</select></div>` : ''}
+    <button data-a="del" style="margin-top:22px">この人をグラフから外す</button>`;
+  } else if (grp && G(grp)) {
+    const g = G(grp), m = db.people.filter(p => p.g === grp);
+    h = `<div class="row"><span class="sub">グループ</span><button data-a="home">閉じる</button></div>
+    <input id="gname" aria-label="グループ名" value="${esc(g.name)}" maxlength="20" style="font-size:22px;font-weight:900">
+    <h2>${m.length}人</h2>${m.map(p => who(p, CLOSE[p.close])).join('') || '<p class="sub">まだ誰もいません。上の欄から追加すると、このグループに入ります。</p>'}
+    ${!m.length && db.groups.length > 1 ? '<button data-a="gdel" style="margin-top:14px">グループを削除</button>' : ''}`;
+  } else {
+    const bridge = db.people.map(p => ({ p, g: new Set(nb(p.id).map(i => P(i).g).filter(g => g !== p.g)).size, n: nb(p.id).length })).filter(o => o.g).sort((a, b) => b.g - a.g || b.n - a.n).slice(0, 3);
+    const gs = guesses(), lone = db.people.filter(p => !nb(p.id).length);
+    if (db.sample) h += `<div class="note"><p>いま表示しているのは架空のサンプルです。</p><button class="main" data-a="blank">自分の友人で始める</button></div>`;
+    if (!saveOk) h += `<div class="note">このブラウザには保存できませんでした。閉じる前に「データ」からコピーしてください。</div>`;
+    if (!db.people.length) h += `<h2>最初のひとりを追加</h2><p>上の欄に名前を入れて「追加」を押すと、輪の上に現れます。中心に近い輪ほど親しい人です。</p>`;
+    h += `<h2>グループ</h2><div class="chips">${db.groups.map(g => `<button data-a="group" data-v="${esc(g.id)}"><i class="dot" style="background:${cv(g.c)}"></i>${esc(g.name)} ${db.people.filter(p => p.g === g.id).length}</button>`).join('')}</div>`;
+    if (bridge.length) h += `<h2>グループをまたぐ、つなぎ役</h2>${bridge.map(o => who(o.p, `ほか${o.g}グループとつながる`)).join('')}`;
+    if (gs.length) h += `<h2>もしかして知り合い？</h2>${gs.map(o => `<p style="margin:10px 0 4px"><b>${esc(P(o.a).name)}</b> と <b>${esc(P(o.b).name)}</b><br><small>共通の友人：${o.c.map(i => esc(P(i).name)).join('、')}</small></p><div class="chips"><button data-a="yes" data-v="${esc(o.a)}" data-w="${esc(o.b)}">つなぐ</button><button data-a="no" data-v="${esc(o.a)}" data-w="${esc(o.b)}">ちがう</button></div>`).join('')}`;
+    if (lone.length) h += `<h2>まだ線がない人</h2>${lone.map(p => who(p, G(p.g).name)).join('')}`;
+    if (db.people.length) h += `<h2>全員 ${db.people.length}人</h2><input id="find" type="search" aria-label="名前やメモで探す" placeholder="名前やメモで探す" value="${esc(q)}"><div id="all">${listAll()}</div>`;
+    h += `<h2>使い方</h2><p class="sub">人を押すと、つながりだけが浮かびます。人を別の輪へドラッグすると親しさが変わります。データはこのブラウザの中だけに保存されます。</p><button data-a="data">データの書き出しと読み込み</button>`;
+  }
+  panel.innerHTML = h;
+}
+function go(s) { sel = null; grp = null; q = ''; linking = false; view = 'home'; if (s) ({ sel = null, grp = null, view = 'home' } = s); side(); panel.scrollTop = 0; paint(); }
+
+panel.addEventListener('click', async e => {
+  const t = e.target.closest('[data-a]'); if (!t) return; const v = t.dataset.v, w = t.dataset.w;
+  const act = {
+    home: () => go(), pick: () => go({ sel: v }), group: () => go({ grp: v }), data: () => go({ view: 'data' }),
+    close: () => edit(() => P(sel).close = +v), cut: () => toggleLink(sel, v), yes: () => toggleLink(v, w),
+    no: () => edit(() => db.no.push([v, w]), { move: false }),
+    linkmode: () => { linking = true; paint(); $('stage').scrollIntoView({ block: 'nearest' }); },
+    del: () => { const id = sel, n = P(id).name; sel = null; linking = false; edit(() => { db.people = db.people.filter(p => p.id !== id); for (const f of ['links', 'no']) db[f] = db[f].filter(l => !l.includes(id)); }); toast(`${n} を外しました。「元に戻す」で戻せます`); },
+    gdel: () => { const id = grp; grp = null; edit(() => db.groups = db.groups.filter(g => g.id !== id)); },
+    blank: () => { edit(() => db = blank()); $('newName').focus(); },
+    load: () => { let d; try { d = clean(JSON.parse($('json').value)); } catch { return toast('読み込めませんでした。書き出した文字がすべて入っているか確かめてください'); } edit(() => db = d); go(); toast('読み込みました'); },
+    copy: async () => { try { await navigator.clipboard.writeText($('json').value); toast('コピーしました'); } catch { $('json').select(); toast('選択しました。手動でコピーしてください'); } }
+  }[t.dataset.a]; act?.();
+});
+panel.addEventListener('input', e => { if (e.target.id === 'find') { q = e.target.value.trim(); $('all').innerHTML = listAll(); paint(); } });
+panel.addEventListener('change', e => {
+  const { id, value } = e.target, s = value.trim(), quiet = { panel: false, move: false };
+  if (id === 'pname') s ? edit(() => P(sel).name = s, quiet) : e.target.value = P(sel).name;
+  if (id === 'pmemo') edit(() => P(sel).memo = value, quiet);
+  if (id === 'gname') s ? edit(() => G(grp).name = s, quiet) : e.target.value = G(grp).name;
+  if (id === 'plink' && value) toggleLink(sel, value);
+  if (id === 'pgroup') {
+    if (value !== '+') return edit(() => P(sel).g = value);
+    const g = uid(), used = db.groups.map(x => x.c); let c = 0; while (used.includes(c)) c++;
+    const who = sel; edit(() => { db.groups.push({ id: g, name: '新しいグループ', c }); P(who).g = g; }); go({ grp: g }); $('gname').select();
+  }
+});
+$('add').addEventListener('submit', e => {
+  e.preventDefault(); const name = $('newName').value.trim(); if (!name) return $('newName').focus();
+  const id = uid(), g = grp || (sel && P(sel)?.g) || db.groups[0].id;
+  edit(() => db.people.push({ id, name, g, close: 2, memo: '' }), { panel: false }); $('newName').value = ''; go({ sel: id });
+});
+$('undo').onclick = () => { if (!past.length) return; db = JSON.parse(past.pop()); persist(); if (!P(sel)) { sel = null; linking = false; } if (!G(grp)) grp = null; heat(); side(); };
+$('modeEnd').onclick = () => { linking = false; paint(); };
+
+/* ---------- 図の操作 ---------- */
+function ringOf(x, y) { const r = Math.hypot(x / RX, y / RY); return r < (RAD[1] + RAD[2]) / 2 ? 1 : r < (RAD[2] + RAD[3]) / 2 ? 2 : 3; }
+function tap(id) {
+  if (id === 'me') return go(); if (!id) return linking ? 0 : go();
+  if (linking) return id !== sel && toggleLink(sel, id); go(id === sel ? null : { sel: id });
+}
+function zoom(m, x = W / 2, y = H / 2) { const n = Math.min(5, Math.max(.5, k * m)), r = n / k; tx = x - W / 2 - (x - W / 2 - tx) * r; ty = y - H / 2 - (y - H / 2 - ty) * r; k = n; paint(); }
+const pts = new Map(), loc = e => { const b = svg.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+svg.addEventListener('pointerdown', e => {
+  svg.setPointerCapture(e.pointerId); pts.set(e.pointerId, loc(e));
+  drag = pts.size > 1 ? null : { id: e.target.closest('.n')?.dataset.id, s: loc(e), tx, ty, moved: false };
+});
+svg.addEventListener('pointermove', e => {
+  if (!pts.has(e.pointerId)) return; const n = loc(e);
+  if (pts.size === 2) {
+    const [a, b] = [...pts.values()], d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); pts.set(e.pointerId, n);
+    const [c, d] = [...pts.values()]; return zoom(Math.hypot(c[0] - d[0], c[1] - d[1]) / (d0 || 1), (c[0] + d[0]) / 2, (c[1] + d[1]) / 2);
+  }
+  pts.set(e.pointerId, n); if (!drag) return;
+  const dx = n[0] - drag.s[0], dy = n[1] - drag.s[1]; if (!drag.moved && Math.hypot(dx, dy) < 6) return; drag.moved = true;
+  if (drag.id && drag.id !== 'me') { drag.x = (n[0] - W / 2 - tx) / k; drag.y = (n[1] - H / 2 - ty) / k; if (still.matches) { pos[drag.id].x = drag.x; pos[drag.id].y = drag.y; paint(); } else if (!raf) raf = requestAnimationFrame(tick); }
+  else { tx = drag.tx + dx; ty = drag.ty + dy; paint(); }
+});
+const up = e => {
+  if (!pts.delete(e.pointerId)) return; const d = drag; drag = null; if (!d) return;
+  if (!d.moved) return e.type === 'pointerup' && tap(d.id);
+  if (!d.id || d.id === 'me') return;
+  const p = P(d.id), c = ringOf(d.x, d.y);
+  if (e.type === 'pointerup' && c !== p.close) { edit(() => p.close = c); toast(`${p.name} を「${CLOSE[c]}」に移しました`); } else heat();
+};
+svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+svg.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * .0015), ...loc(e)); }, { passive: false });
+svg.addEventListener('keydown', e => { const n = e.target.closest('.n'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tap(n.dataset.id); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') linking ? (linking = false, paint()) : go(); });
+$('zi').onclick = () => zoom(1.35); $('zo').onclick = () => zoom(1 / 1.35); $('zf').onclick = () => { k = 1; tx = ty = 0; paint(); };
+
+/* ---------- 起動 ---------- */
+function start(d) {
+  try { db = clean(d?.db || JSON.parse(localStorage.getItem(KEY))); } catch { db = sample(); }
+  if (d?.draft) $('newName').value = d.draft;
+  const ro = new ResizeObserver(() => {
+    const w = $('stage').clientWidth, h = $('stage').clientHeight; if (!w || !h) return;
+    const ox = RX, oy = RY; W = w; H = h - (w < 700 ? 58 : 0); R = Math.max(13, Math.min(23, Math.min(W, H) / 30)); RX = W / 2 - Math.max(R * 2.2, 46); RY = H / 2 - R * 2.4;
+    for (const id in pos) { pos[id].x *= RX / ox; pos[id].y *= RY / oy; }
+    alpha = 1; for (let i = 0; i < 160; i++) { step(); alpha *= .97; } paint();
+  });
+  ro.observe($('stage')); side();
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ db, draft: $('newName').value }));
+hot?.ready ? hot.ready(start) : start(hot?.data);
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "92e0d1cad21d41a6a085a45900fa1972"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
